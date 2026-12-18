@@ -305,18 +305,12 @@ async function rpc(fn, args){
   if (data && data.error) throw new Error(data.error);
   return data;
 }
-/* Tableau de bord : session compte si token, sinon code+PIN.
-   Repli sur les anciennes RPC PIN si le SQL v3 n'est pas encore recollé. */
+/* Tableau de bord : session compte si token (RPC *_auth), sinon code+PIN
+   (RPC legacy). Chaque variante ne reçoit que ses paramètres réels. */
 async function rpcAuth(fn, legacyFn, args){
-  try { return await rpc(fn, args); }
-  catch(e) {
-    if (!args.p_token && legacyFn &&
-        /mt_\w+_auth|schema cache|Could not find/i.test(e.message || "")) {
-      const { p_token, ...rest } = args;
-      return rpc(legacyFn, rest);
-    }
-    throw e;
-  }
+  const { p_token, p_pin, ...rest } = args;
+  if (p_token) return rpc(fn, { p_token, ...rest });
+  return rpc(legacyFn, { p_pin, ...rest });
 }
 async function osmSearch(q, near){
   const p = new URLSearchParams({ q, format:"jsonv2", limit:"8", addressdetails:"1",
@@ -442,7 +436,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=10" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=11" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -585,7 +579,7 @@ async function viewHome(focusSearch){
   $("#changeCity").onclick = e => { e.preventDefault(); viewSetup(); };
   $("#codeBtn").onclick = () => { const c = $("#codeInput").value.trim().toUpperCase();
     if (c) location.hash = "#/e/" + c; };
-  rpc("mt_search_businesses", { p_q:"", p_city: state.city }).then(list => {
+  rpc("mt_search_businesses", { p_query: state.city }).then(list => {
     $("#bizList").innerHTML = list.length ? list.map(b => `
       <button class="suggestion" data-code="${esc(b.code)}" style="border:1px solid #edf1fa;border-radius:12px;margin:6px 0">
         <span style="font-size:22px">🏢</span><span><strong>${esc(b.name)}</strong><br>
@@ -601,7 +595,7 @@ async function viewHome(focusSearch){
     if (q.trim().length < 2) { ss.classList.add("hidden"); return; }
     const near = state.lat ? { lat: state.lat, lon: state.lon } : null;
     const [mine, places] = await Promise.all([
-      rpc("mt_search_businesses", { p_q: q, p_city: "" }).catch(() => []),
+      rpc("mt_search_businesses", { p_query: q }).catch(() => []),
       osmSearch(`${q}, ${state.city}`, near).catch(() => []) ]);
     const mineHtml = mine.map(b => `<button class="suggestion" data-code="${esc(b.code)}">
       <span style="font-size:22px">🎟️</span><span><strong>${esc(b.name)}</strong><br>
@@ -647,7 +641,7 @@ function viewPlace(){
 async function viewBusiness(code){
   app.innerHTML = `<section class="card" style="margin-top:26px"><p class="muted">…</p></section>`;
   let biz;
-  try { biz = await rpc("mt_business_public", { p_code: code }); }
+  try { biz = await rpc("mt_business_by_code", { p_code: code }); }
   catch(e) { biz = null; }
   if (!biz) { app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>${t("notFound")}</h2><a class="btn btn-blue" href="./">MonTour</a></section>`; return; }
@@ -686,7 +680,7 @@ async function viewBusiness(code){
       $("#takeBtn").disabled = true;
       try {
         const r = await rpc("mt_take_ticket",
-          { p_code: biz.code, p_service: selected, p_name: name, p_whatsapp: wa });
+          { p_code: biz.code, p_service_id: selected, p_client_name: name, p_whatsapp: wa });
         localStorage.setItem("montour-ticket", r.secret);
         location.hash = "#/ticket/" + r.secret;
       } catch(e) { toast(friendlyError(e)); $("#takeBtn").disabled = false; }
@@ -778,8 +772,7 @@ function viewAccount(msg, mode){
           throw new Error(t("codeMismatch"));
         r = await rpc("mt_account_register", {
           p_full_name: $("#accName").value.trim(),
-          p_email: $("#accEmail").value.trim(),
-          p_phone: $("#accPhone").value.trim(),
+          p_identifier: $("#accEmail").value.trim() || $("#accPhone").value.trim(),
           p_password: $("#accPass").value });
         saveAccount(r.token, r.account);
         toast(t("accountCreated", { name: r.account.name }));
@@ -1103,28 +1096,29 @@ async function viewDashboard(code, pin, preloaded, token){
       </div></section>`;
     document.querySelectorAll("[data-call]").forEach(b => b.onclick = () =>
       load(() => rpcAuth("mt_call_next_auth", "mt_call_next",
-        { p_code: code, p_pin: pin || "", p_token: token || "", p_service: b.dataset.call })));
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_service_id: b.dataset.call })));
     document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
       const [id, status] = b.dataset.set.split(":");
       load(() => rpcAuth("mt_set_ticket_auth", "mt_set_ticket",
-        { p_code: code, p_pin: pin || "", p_token: token || "", p_ticket: id, p_status: status })); });
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_ticket_id: id, p_status: status })); });
     document.querySelectorAll("[data-addwalkin]").forEach(b => b.onclick = () => {
       const input = document.querySelector(`[data-walkin="${b.dataset.addwalkin}"]`);
       load(() => rpcAuth("mt_add_walkin_auth", "mt_add_walkin",
         { p_code: code, p_pin: pin || "", p_token: token || "",
-          p_service: b.dataset.addwalkin, p_name: input.value.trim() })); });
+          p_service_id: b.dataset.addwalkin, p_client_name: input.value.trim(),
+          p_whatsapp: "" })); });
     document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () =>
       load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
         { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "toggle",
-          p_service: b.dataset.toggle, p_name: "" })));
+          p_service_id: b.dataset.toggle, p_name: "", p_avg_minutes: null })));
     $("#addServiceBtn").onclick = () =>
       load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
         { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "add",
-          p_service: null, p_name: $("#newService").value.trim() }));
+          p_service_id: null, p_name: $("#newService").value.trim(), p_avg_minutes: 10 }));
     $("#closeDayBtn").onclick = () => { if (confirm(t("closeDay") + " ?"))
       load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
         { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "close_day",
-          p_service: null, p_name: "" })); };
+          p_service_id: null, p_name: "", p_avg_minutes: null })); };
     $("#posterBtn").onclick = () => viewCreated(code, biz.name);
     $("#lockBtn").onclick = () => { clearInterval(dashTimer); closeDashSession();
       if (token) { accountLocked = true; viewAccount(t("lockedAccount"), "login"); }
