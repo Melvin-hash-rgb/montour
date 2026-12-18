@@ -402,3 +402,18 @@ body.intro-mode #bottomNav{display:none!important}
 @media print{.bottom-nav{display:none!important}body{padding-bottom:0}}
 @media (prefers-reduced-motion:reduce){
 .bottom-nav a,.bottom-nav a .nav-ic,.bottom-nav a .nav-label{transition:none}}
+
+/* ---------- Partager MonTour ---------- */
+.share-box{margin-top:14px}
+.share-fallback{display:flex;gap:10px;flex-wrap:wrap}
+.share-fallback .btn{flex:1 1 150px;justify-content:center;text-align:center}
+.btn-share{background:linear-gradient(135deg,#2ee06f 0%,#12b76a 55%,#0a8a4d 100%);color:#04240f;
+box-shadow:0 14px 30px rgba(18,183,106,.45),inset 0 1.5px 0 rgba(255,255,255,.65),inset 0 -2px 0 rgba(0,70,35,.3);
+font-weight:900}
+.btn-share-copy{background:linear-gradient(135deg,#3b82f6 0%,#1d4ed8 100%);color:#fff;
+box-shadow:0 14px 30px rgba(37,99,235,.4),inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -2px 0 rgba(10,30,90,.35);
+font-weight:900}
+.share-ic{display:inline-grid;place-items:center;width:26px;height:26px;margin-right:8px;border-radius:50%;
+background:rgba(255,255,255,.35);font-size:15px;line-height:1;vertical-align:-7px}
+.intro-panel .share-box{margin-top:12px}
+.hero .share-box{max-width:520px}
