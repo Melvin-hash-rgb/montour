@@ -113,7 +113,7 @@ install:"Installer l'application",downloadApp:"Télécharger l'application",
  callNext:"Appeler le suivant",nobodyWaiting:"Personne en attente",servedBtn:"Servi",absentBtn:"Absent",recall:"Rappeler",
  notify:"Prévenir sur WhatsApp",addWalkin:"Ajouter un client sans téléphone",add:"Ajouter",addService:"Ajouter un guichet",
  closeDay:"Clore la journée",statsWaiting:"En attente",statsCalled:"Appelés",statsServed:"Servis aujourd'hui",statsAbsent:"Absents",
- error:"Une erreur est survenue. Réessayez.",notFound:"Établissement introuvable. Vérifiez le code.",
+ error:"Un problème technique est survenu. Réessayez dans un instant.", errCodePin:"Code ou PIN incorrect.",errSession:"Session expirée. Reconnectez-vous.",errAccess:"Accès refusé ou session expirée. Reconnectez-vous.",errAccountNotFound:"Compte introuvable. Vérifiez l'email ou le numéro, ou créez un compte.",errAccountLockedMin:"Compte verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errCodeWrongLocked:"Code de sécurité incorrect. Compte verrouillé 15 minutes.",errCodeWrongAttempts:"Code de sécurité incorrect. Plus que {n} essai(s).",errAlreadyLinked:"Cet établissement est déjà lié à un autre compte.",errAccessLockedMin:"Accès verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errNameShort:"Nom trop court.",errPinShort:"PIN trop court (4 chiffres minimum).",errServiceClosed:"Guichet fermé ou introuvable.",errFullNameRequired:"Votre nom complet est obligatoire.",errEmailOrPhoneRequired:"Email ou numéro de téléphone obligatoire.",errEmailInvalid:"Adresse email invalide.",errPhoneInvalid:"Numéro de téléphone invalide.",errCodeTooShort:"Code de sécurité trop court (6 caractères minimum).",errEmailExists:"Un compte existe déjà avec cet email. Connectez-vous.",errPhoneExists:"Un compte existe déjà avec ce numéro. Connectez-vous.",notFound:"Établissement introuvable. Vérifiez le code.",
  clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
 en:{welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
  ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
@@ -175,7 +175,7 @@ install:"Install the app",downloadApp:"Download the app",
  callNext:"Call next",nobodyWaiting:"Nobody waiting",servedBtn:"Served",absentBtn:"Absent",recall:"Recall",
  notify:"Warn on WhatsApp",addWalkin:"Add a client without a phone",add:"Add",addService:"Add a counter",
  closeDay:"Close the day",statsWaiting:"Waiting",statsCalled:"Called",statsServed:"Served today",statsAbsent:"Absent",
- error:"Something went wrong. Try again.",notFound:"Business not found. Check the code.",
+ error:"A technical problem occurred. Please try again in a moment.", errCodePin:"Wrong code or PIN.",errSession:"Session expired. Please log in again.",errAccess:"Access denied or session expired. Please log in again.",errAccountNotFound:"Account not found. Check the email or number, or create an account.",errAccountLockedMin:"Account locked after too many attempts. Try again in {n} minute(s).",errCodeWrongLocked:"Wrong security code. Account locked for 15 minutes.",errCodeWrongAttempts:"Wrong security code. {n} attempt(s) left.",errAlreadyLinked:"This business is already linked to another account.",errAccessLockedMin:"Access locked after too many attempts. Try again in {n} minute(s).",errNameShort:"Name too short.",errPinShort:"PIN too short (at least 4 digits).",errServiceClosed:"Counter closed or not found.",errFullNameRequired:"Your full name is required.",errEmailOrPhoneRequired:"Email or phone number required.",errEmailInvalid:"Invalid email address.",errPhoneInvalid:"Invalid phone number.",errCodeTooShort:"Security code too short (at least 6 characters).",errEmailExists:"An account already exists with this email. Please log in.",errPhoneExists:"An account already exists with this number. Please log in.",notFound:"Business not found. Check the code.",
  clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
 es:{welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
  ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
@@ -237,7 +237,7 @@ install:"Instalar la aplicación",downloadApp:"Descargar la aplicación",
  callNext:"Llamar al siguiente",nobodyWaiting:"Nadie esperando",servedBtn:"Atendido",absentBtn:"Ausente",recall:"Volver a llamar",
  notify:"Avisar por WhatsApp",addWalkin:"Añadir un cliente sin teléfono",add:"Añadir",addService:"Añadir una ventanilla",
  closeDay:"Cerrar el día",statsWaiting:"Esperando",statsCalled:"Llamados",statsServed:"Atendidos hoy",statsAbsent:"Ausentes",
- error:"Algo salió mal. Inténtelo de nuevo.",notFound:"Negocio no encontrado. Verifique el código.",
+ error:"Ocurrió un problema técnico. Inténtelo de nuevo en un momento.", errCodePin:"Código o PIN incorrecto.",errSession:"Sesión expirada. Inicie sesión de nuevo.",errAccess:"Acceso denegado o sesión expirada. Inicie sesión de nuevo.",errAccountNotFound:"Cuenta no encontrada. Verifique el email o el número, o cree una cuenta.",errAccountLockedMin:"Cuenta bloqueada tras demasiados intentos. Reinténtelo en {n} minuto(s).",errCodeWrongLocked:"Código de seguridad incorrecto. Cuenta bloqueada 15 minutos.",errCodeWrongAttempts:"Código de seguridad incorrecto. Quedan {n} intento(s).",errAlreadyLinked:"Este negocio ya está vinculado a otra cuenta.",errAccessLockedMin:"Acceso bloqueado tras demasiados intentos. Reinténtelo en {n} minuto(s).",errNameShort:"Nombre demasiado corto.",errPinShort:"PIN demasiado corto (mínimo 4 dígitos).",errServiceClosed:"Ventanilla cerrada o no encontrada.",errFullNameRequired:"Su nombre completo es obligatorio.",errEmailOrPhoneRequired:"Email o número de teléfono obligatorio.",errEmailInvalid:"Dirección de email inválida.",errPhoneInvalid:"Número de teléfono inválido.",errCodeTooShort:"Código de seguridad demasiado corto (mínimo 6 caracteres).",errEmailExists:"Ya existe una cuenta con este email. Inicie sesión.",errPhoneExists:"Ya existe una cuenta con este número. Inicie sesión.",notFound:"Negocio no encontrado. Verifique el código.",
  clinic:"Clínicas",school:"Escuelas",office:"Oficinas",salon:"Salones",garage:"Talleres",shop:"Comercios",change:"Cambiar"}
 };
 const RTL = ["ar","ur","fa","he"];
@@ -252,6 +252,45 @@ function applyLang(){
   document.querySelectorAll("[data-i18n]").forEach(el => el.textContent = t(el.dataset.i18n));
   const c = COUNTRIES.find(x => x.code === state.countryCode);
   $("#countryBtn").textContent = c ? `${c.flag} ${c.name}` : "🌍";
+}
+
+/* Erreurs affichées : seuls les messages métier connus (traduits FR/EN/ES)
+   passent ; toute erreur technique brute (Supabase/PostgREST, réseau...)
+   devient un message simple dans la langue de l'interface. */
+function friendlyError(e){
+  const msg = String((e && e.message) || e || "").trim();
+  if (!msg) return t("error");
+  for (const dict of Object.values(I18N))
+    if (Object.values(dict).includes(msg)) return msg;
+  const rules = [
+    [/^Code ou PIN incorrect\.?$/, "errCodePin"],
+    [/^Session expirée\. Reconnectez-vous\.?$/, "errSession"],
+    [/^Accès refusé ou session expirée\.( Reconnectez-vous\.)?$/, "errAccess"],
+    [/^Compte introuvable\./, "errAccountNotFound"],
+    [/^Compte verrouillé après trop d'essais\. Réessayez dans (\d+) minute/, "errAccountLockedMin"],
+    [/^Code de sécurité incorrect\. Compte verrouillé/, "errCodeWrongLocked"],
+    [/^Code de sécurité incorrect\. Plus que (\d+) essai/, "errCodeWrongAttempts"],
+    [/^Cet établissement est déjà lié à un autre compte\.?$/, "errAlreadyLinked"],
+    [/^Accès verrouillé après trop d'essais\. Réessayez dans (\d+) minute/, "errAccessLockedMin"],
+    [/^Nom trop court\.?$/, "errNameShort"],
+    [/^PIN trop court/, "errPinShort"],
+    [/^Votre nom est obligatoire\.?$/, "nameRequired"],
+    [/^Votre numéro WhatsApp est obligatoire\.?$/, "waRequired"],
+    [/^Établissement introuvable\.?$/, "notFound"],
+    [/^Guichet fermé ou introuvable\.?$/, "errServiceClosed"],
+    [/^Votre nom complet est obligatoire\.?$/, "errFullNameRequired"],
+    [/^Email ou numéro de téléphone obligatoire\.?$/, "errEmailOrPhoneRequired"],
+    [/^Adresse email invalide\.?$/, "errEmailInvalid"],
+    [/^Numéro de téléphone invalide\.?$/, "errPhoneInvalid"],
+    [/^Code de sécurité trop court/, "errCodeTooShort"],
+    [/^Un compte existe déjà avec cet email\./, "errEmailExists"],
+    [/^Un compte existe déjà avec ce numéro\./, "errPhoneExists"]
+  ];
+  for (const [re, key] of rules) {
+    const m = msg.match(re);
+    if (m) return t(key, { n: m[1] ?? "" });
+  }
+  return t("error");
 }
 
 /* ---------- API Supabase (RPC) + OpenStreetMap ---------- */
@@ -403,7 +442,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=9" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=10" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -650,7 +689,7 @@ async function viewBusiness(code){
           { p_code: biz.code, p_service: selected, p_name: name, p_whatsapp: wa });
         localStorage.setItem("montour-ticket", r.secret);
         location.hash = "#/ticket/" + r.secret;
-      } catch(e) { toast(e.message || t("error")); $("#takeBtn").disabled = false; }
+      } catch(e) { toast(friendlyError(e)); $("#takeBtn").disabled = false; }
     };
   }
   render();
@@ -752,7 +791,7 @@ function viewAccount(msg, mode){
         toast(t("welcomeBack", { name: r.account.name }));
       }
       viewAccountHome(r.account);
-    } catch(e) { toast(e.message || t("error")); btn.disabled = false; }
+    } catch(e) { toast(friendlyError(e)); btn.disabled = false; }
   };
 }
 function viewAccountHome(acc){
@@ -802,7 +841,7 @@ function viewAccountHome(acc){
         p_code: $("#linkCode").value.trim().toUpperCase(),
         p_pin: $("#linkPin").value });
       toast("✓"); viewAccountHome(r.account);
-    } catch(e) { toast(e.message || t("error")); btn.disabled = false; }
+    } catch(e) { toast(friendlyError(e)); btn.disabled = false; }
   };
 }
 async function viewCommerceEntry(){
@@ -818,7 +857,7 @@ async function viewCommerceEntry(){
     viewAccountHome(r.account);
   } catch(e) {
     clearAccount();
-    viewAccount(e.message || t("sessionExpired"), "login");
+    viewAccount(friendlyError(e), "login");
   }
 }
 
@@ -858,7 +897,7 @@ function viewCreate(){
         p_services: services });
       openDashSession(r.code, $("#bizPin").value, account.token);
       viewCreated(r.code, $("#bizName").value.trim());
-    } catch(e) { toast(e.message || t("error")); $("#createBtn").disabled = false; }
+    } catch(e) { toast(friendlyError(e)); $("#createBtn").disabled = false; }
   };
 }
 
@@ -983,7 +1022,7 @@ function viewCommerceLogin(msg){
         localStorage.setItem("montour-pin-fails", 0);
       }
       toast(fails >= 5 ? t("pinLockedClient", { s: 60 })
-                       : (e.message || t("pinAttempts", { n: 5 - fails })));
+                       : friendlyError(e));
       $("#dashPin").value = "";
       btn.disabled = false; applyLock();
     }
@@ -1001,9 +1040,9 @@ async function viewDashboard(code, pin, preloaded, token){
       const d = action ? await action() : await rpcAuth("mt_dashboard_auth", "mt_dashboard",
         { p_code: code, p_pin: pin || "", p_token: token || "" });
       render(d);
-    } catch(e) { toast(e.message || t("error")); clearInterval(dashTimer);
+    } catch(e) { toast(friendlyError(e)); clearInterval(dashTimer);
       closeDashSession();
-      if (token) { clearAccount(); viewAccount(e.message, "login"); }
+      if (token) { clearAccount(); viewAccount(friendlyError(e), "login"); }
       else viewCommerceLogin(); }
   }
   function render(d){
