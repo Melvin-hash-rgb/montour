@@ -1,6 +1,6 @@
-const CACHE = "montour-v27";
-const ASSETS = ["./", "./index.html", "./styles.css?v=27", "./app.js?v=27", "./config.js?v=27",
-  "./manifest.webmanifest?v=27", "./icons/icon-180.png?v=27", "./icons/icon-192.png?v=27", "./icons/icon-512.png?v=27"];
+const CACHE = "montour-v28";
+const ASSETS = ["./", "./index.html", "./styles.css?v=28", "./app.js?v=28", "./config.js?v=28",
+  "./manifest.webmanifest?v=28", "./icons/icon-180.png?v=28", "./icons/icon-192.png?v=28", "./icons/icon-512.png?v=28"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
@@ -12,7 +12,7 @@ self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return; // API = réseau direct
   if (url.pathname.endsWith(".apk")) return; // APK = téléchargement direct, jamais en cache
-  /* Fichiers versionnés (?v=27) : cache d'abord, zéro retéléchargement.
+  /* Fichiers versionnés (?v=28) : cache d'abord, zéro retéléchargement.
      C'est ce qui rend l'ouverture et le défilement rapides. */
   if (url.search.includes("v=")) {
     e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {

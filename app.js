@@ -522,7 +522,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=27" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=28" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -538,7 +538,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=27" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=28" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -1448,10 +1448,10 @@ const isOwnerAccount = acc => !!acc &&
    à 10 puis 20 établissements, les prix affichés et les messages
    WhatsApp montent automatiquement. Comptage impossible = lancement. */
 const PLAN_TIERS = [
-  { min: 0,  simpleCm: "5 000 FCFA", simpleCa: "40 $",
-             premiumCm: "10 000 FCFA", premiumCa: "75 $" },
-  { min: 10, simpleCm: "10 000 FCFA", simpleCa: "80 $",
-             premiumCm: "20 000 FCFA", premiumCa: "150 $" },
+  { min: 0,  simpleCm: "5 000 FCFA", simpleCa: "80 $",
+             premiumCm: "10 000 FCFA", premiumCa: "150 $" },
+  { min: 10, simpleCm: "10 000 FCFA", simpleCa: "100 $",
+             premiumCm: "20 000 FCFA", premiumCa: "180 $" },
   { min: 20, simpleCm: "15 000 FCFA", simpleCa: "120 $",
              premiumCm: "30 000 FCFA", premiumCa: "220 $" }
 ];
