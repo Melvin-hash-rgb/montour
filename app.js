@@ -1,5 +1,5 @@
 "use strict";
-/* MonTour — version publique (PWA). Aucun prix affiché dans l'application. */
+/* MonTour — version publique (PWA). Prix sur la page Formules (#/formules). */
 const CFG = window.MONTOUR_CONFIG;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
@@ -192,7 +192,16 @@ install:"Installer l'application",downloadApp:"Télécharger l'application",
  notify:"Prévenir sur WhatsApp",addWalkin:"Ajouter un client sans téléphone",add:"Ajouter",addService:"Ajouter un guichet",
  closeDay:"Clore la journée",statsWaiting:"En attente",statsCalled:"Appelés",statsServed:"Servis aujourd'hui",statsAbsent:"Absents",
  error:"Un problème technique est survenu. Réessayez dans un instant.", errCodePin:"Code ou PIN incorrect.",errSession:"Session expirée. Reconnectez-vous.",errAccess:"Accès refusé ou session expirée. Reconnectez-vous.",errAccountNotFound:"Compte introuvable. Vérifiez l'email ou le numéro, ou créez un compte.",errAccountLockedMin:"Compte verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errCodeWrongLocked:"Code de sécurité incorrect. Compte verrouillé 15 minutes.",errCodeWrongAttempts:"Code de sécurité incorrect. Plus que {n} essai(s).",errAlreadyLinked:"Cet établissement est déjà lié à un autre compte.",errAccessLockedMin:"Accès verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errNameShort:"Nom trop court.",errPinShort:"PIN trop court (4 chiffres minimum).",errServiceClosed:"Guichet fermé ou introuvable.",errFullNameRequired:"Votre nom complet est obligatoire.",errEmailOrPhoneRequired:"Email ou numéro de téléphone obligatoire.",errEmailInvalid:"Adresse email invalide.",errPhoneInvalid:"Numéro de téléphone invalide.",errCodeTooShort:"Code de sécurité trop court (6 caractères minimum).",errEmailExists:"Un compte existe déjà avec cet email. Connectez-vous.",errPhoneExists:"Un compte existe déjà avec ce numéro. Connectez-vous.",notFound:"Établissement introuvable. Vérifiez le code.",
- clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
+plans:"Formules",plansTitle:"Nos formules",plansP:"Choisissez la formule qui convient à votre établissement. Écrivez-nous sur WhatsApp, on active tout avec vous.",
+ planSimple:"Simple",planPremium:"Premium",perMonth:"/ mois",cameroon:"Cameroun",montreal:"Montréal",
+ planSimple1:"1 établissement",planSimple2:"Guichets illimités",planSimple3:"Tickets par QR code",planSimple4:"Appel du suivant en un clic",
+ planPremium1:"Plusieurs établissements",planPremium2:"Statistiques de votre file",planPremium3:"Alertes WhatsApp pour vos clients",planPremium4:"Support prioritaire",
+ chooseWhatsApp:"Choisir sur WhatsApp",planMsg:"Bonjour, je veux la formule {plan} MonTour ({price}).",
+ patronTitle:"Tableau de bord du patron",patronBiz:"Établissements",patronWaiting:"En attente maintenant",patronCountries:"Pays",
+ patronList:"Tous les établissements",patronDenied:"Cette page est réservée au patron de MonTour. Connectez-vous avec le compte du patron.",
+ patronNote:"Note honnête : les RPC actuels donnent la liste des établissements et le nombre de clients en attente maintenant. Le total des tickets du jour (servis, absents) n'est pas encore disponible côté base : il faudra une fonction de statistiques dédiée. La recherche peut aussi limiter le nombre de résultats affichés.",
+ patronLoading:"Chargement des établissements…",patronEmpty:"Aucun établissement trouvé pour l'instant.",patronOpen:"Ouvrir",
+  clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
 en:{welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
  ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
  iAmClient:"I am a client",iAmClientP:"I look for a place and take my ticket with my name and my number.",
@@ -254,7 +263,16 @@ install:"Install the app",downloadApp:"Download the app",
  notify:"Warn on WhatsApp",addWalkin:"Add a client without a phone",add:"Add",addService:"Add a counter",
  closeDay:"Close the day",statsWaiting:"Waiting",statsCalled:"Called",statsServed:"Served today",statsAbsent:"Absent",
  error:"A technical problem occurred. Please try again in a moment.", errCodePin:"Wrong code or PIN.",errSession:"Session expired. Please log in again.",errAccess:"Access denied or session expired. Please log in again.",errAccountNotFound:"Account not found. Check the email or number, or create an account.",errAccountLockedMin:"Account locked after too many attempts. Try again in {n} minute(s).",errCodeWrongLocked:"Wrong security code. Account locked for 15 minutes.",errCodeWrongAttempts:"Wrong security code. {n} attempt(s) left.",errAlreadyLinked:"This business is already linked to another account.",errAccessLockedMin:"Access locked after too many attempts. Try again in {n} minute(s).",errNameShort:"Name too short.",errPinShort:"PIN too short (at least 4 digits).",errServiceClosed:"Counter closed or not found.",errFullNameRequired:"Your full name is required.",errEmailOrPhoneRequired:"Email or phone number required.",errEmailInvalid:"Invalid email address.",errPhoneInvalid:"Invalid phone number.",errCodeTooShort:"Security code too short (at least 6 characters).",errEmailExists:"An account already exists with this email. Please log in.",errPhoneExists:"An account already exists with this number. Please log in.",notFound:"Business not found. Check the code.",
- clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
+plans:"Plans",plansTitle:"Our plans",plansP:"Choose the plan that fits your business. Message us on WhatsApp and we activate everything with you.",
+ planSimple:"Simple",planPremium:"Premium",perMonth:"/ month",cameroon:"Cameroon",montreal:"Montreal",
+ planSimple1:"1 business",planSimple2:"Unlimited counters",planSimple3:"QR-code tickets",planSimple4:"Call the next in one click",
+ planPremium1:"Several businesses",planPremium2:"Queue statistics",planPremium3:"WhatsApp alerts for your clients",planPremium4:"Priority support",
+ chooseWhatsApp:"Choose on WhatsApp",planMsg:"Hello, I want the MonTour {plan} plan ({price}).",
+ patronTitle:"Owner dashboard",patronBiz:"Businesses",patronWaiting:"Waiting now",patronCountries:"Countries",
+ patronList:"All businesses",patronDenied:"This page is reserved for the MonTour owner. Log in with the owner account.",
+ patronNote:"Honest note: the current RPCs provide the business list and how many clients are waiting now. Today's ticket total (served, absent) is not available from the database yet: a dedicated statistics function is needed. Search may also cap the number of results shown.",
+ patronLoading:"Loading businesses…",patronEmpty:"No business found yet.",patronOpen:"Open",
+  clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
 es:{welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
  ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
  iAmClient:"Soy cliente",iAmClientP:"Busco un lugar y tomo mi turno con mi nombre y mi número.",
@@ -316,7 +334,16 @@ install:"Instalar la aplicación",downloadApp:"Descargar la aplicación",
  notify:"Avisar por WhatsApp",addWalkin:"Añadir un cliente sin teléfono",add:"Añadir",addService:"Añadir una ventanilla",
  closeDay:"Cerrar el día",statsWaiting:"Esperando",statsCalled:"Llamados",statsServed:"Atendidos hoy",statsAbsent:"Ausentes",
  error:"Ocurrió un problema técnico. Inténtelo de nuevo en un momento.", errCodePin:"Código o PIN incorrecto.",errSession:"Sesión expirada. Inicie sesión de nuevo.",errAccess:"Acceso denegado o sesión expirada. Inicie sesión de nuevo.",errAccountNotFound:"Cuenta no encontrada. Verifique el email o el número, o cree una cuenta.",errAccountLockedMin:"Cuenta bloqueada tras demasiados intentos. Reinténtelo en {n} minuto(s).",errCodeWrongLocked:"Código de seguridad incorrecto. Cuenta bloqueada 15 minutos.",errCodeWrongAttempts:"Código de seguridad incorrecto. Quedan {n} intento(s).",errAlreadyLinked:"Este negocio ya está vinculado a otra cuenta.",errAccessLockedMin:"Acceso bloqueado tras demasiados intentos. Reinténtelo en {n} minuto(s).",errNameShort:"Nombre demasiado corto.",errPinShort:"PIN demasiado corto (mínimo 4 dígitos).",errServiceClosed:"Ventanilla cerrada o no encontrada.",errFullNameRequired:"Su nombre completo es obligatorio.",errEmailOrPhoneRequired:"Email o número de teléfono obligatorio.",errEmailInvalid:"Dirección de email inválida.",errPhoneInvalid:"Número de teléfono inválido.",errCodeTooShort:"Código de seguridad demasiado corto (mínimo 6 caracteres).",errEmailExists:"Ya existe una cuenta con este email. Inicie sesión.",errPhoneExists:"Ya existe una cuenta con este número. Inicie sesión.",notFound:"Negocio no encontrado. Verifique el código.",
- clinic:"Clínicas",school:"Escuelas",office:"Oficinas",salon:"Salones",garage:"Talleres",shop:"Comercios",change:"Cambiar"}
+plans:"Planes",plansTitle:"Nuestros planes",plansP:"Elija el plan adecuado para su negocio. Escríbanos por WhatsApp y activamos todo con usted.",
+ planSimple:"Simple",planPremium:"Premium",perMonth:"/ mes",cameroon:"Camerún",montreal:"Montreal",
+ planSimple1:"1 negocio",planSimple2:"Ventanillas ilimitadas",planSimple3:"Turnos por código QR",planSimple4:"Llamar al siguiente en un clic",
+ planPremium1:"Varios negocios",planPremium2:"Estadísticas de su fila",planPremium3:"Alertas WhatsApp para sus clientes",planPremium4:"Soporte prioritario",
+ chooseWhatsApp:"Elegir por WhatsApp",planMsg:"Hola, quiero el plan {plan} de MonTour ({price}).",
+ patronTitle:"Panel del dueño",patronBiz:"Negocios",patronWaiting:"Esperando ahora",patronCountries:"Países",
+ patronList:"Todos los negocios",patronDenied:"Esta página está reservada al dueño de MonTour. Inicie sesión con la cuenta del dueño.",
+ patronNote:"Nota honesta: los RPC actuales dan la lista de negocios y cuántos clientes esperan ahora. El total de turnos del día (atendidos, ausentes) aún no está disponible en la base: hace falta una función de estadísticas dedicada. La búsqueda también puede limitar los resultados mostrados.",
+ patronLoading:"Cargando negocios…",patronEmpty:"Aún no se encontró ningún negocio.",patronOpen:"Abrir",
+  clinic:"Clínicas",school:"Escuelas",office:"Oficinas",salon:"Salones",garage:"Talleres",shop:"Comercios",change:"Cambiar"}
 };
 const RTL = ["ar","ur","fa","he"];
 let state = JSON.parse(localStorage.getItem("montour-state") || "{}");
@@ -514,7 +541,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=14" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=15" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -836,6 +863,7 @@ function viewAccount(msg, mode){
     <p class="center" style="margin-top:14px">
       <a href="#" id="legacyLink">🔑 ${t("legacyAccess")}</a></p>
     <p class="muted center">${t("legacyP")}</p>
+    <p class="center" style="margin-top:14px"><a href="#/formules" style="font-weight:800">💎 ${t("plans")}</a></p>
     ${securityCard()}
   </section>`;
   setNav("biz");
@@ -893,6 +921,10 @@ function viewAccountHome(acc){
     <label>${t("pin")}</label>
     <input id="linkPin" class="input" type="password" inputmode="numeric">
     <button id="linkBtn" class="btn btn-blue btn-block" type="button">${t("linkBtn")}</button>
+  </section>
+  <section class="card center">
+    <a class="btn btn-blue btn-block" href="#/formules">💎 ${t("plans")}</a>
+    ${isOwnerAccount(acc) ? `<a class="btn btn-gold btn-block" href="#/patron" style="margin-top:10px">👑 ${t("patronTitle")}</a>` : ""}
   </section>
   ${securityCard()}`;
   setNav("biz");
@@ -1256,6 +1288,86 @@ async function viewDashboard(code, pin, preloaded, token){
   dashTimer = setInterval(() => load(), 8000);
 }
 
+
+/* ---------- Formules + patron ---------- */
+const OWNER_EMAIL = "bamenmelvinjunior@gmail.com";
+const isOwnerAccount = acc => !!acc &&
+  String(acc.email || "").trim().toLowerCase() === OWNER_EMAIL;
+function viewPlans(){
+  setNav("biz");
+  const wa = (num, plan, price) =>
+    `https://wa.me/${num}?text=${encodeURIComponent(t("planMsg", { plan, price }))}`;
+  const card = (name, cm, ca, feats, cls) => `
+  <section class="card plan-card ${cls}">
+    <h2>${name}</h2>
+    <p class="plan-price">🇨🇲 ${cm} <small>${t("perMonth")} · ${t("cameroon")}</small></p>
+    <p class="plan-price">🇨🇦 ${ca} <small>${t("perMonth")} · ${t("montreal")}</small></p>
+    <ul class="plan-feats">${feats.map(f => `<li>✓ ${t(f)}</li>`).join("")}</ul>
+    <a class="btn btn-green btn-block" target="_blank" rel="noopener"
+       href="${wa("237654304312", name, cm + " " + t("perMonth"))}">💬 ${t("chooseWhatsApp")} · ${t("cameroon")} 654 30 43 12</a>
+    <a class="btn btn-blue btn-block" target="_blank" rel="noopener" style="margin-top:10px"
+       href="${wa("14382217846", name, ca + " " + t("perMonth"))}">💬 ${t("chooseWhatsApp")} · ${t("montreal")} 438-221-7846</a>
+  </section>`;
+  app.innerHTML = `<section class="card" style="margin-top:26px">
+      <h2>💎 ${t("plansTitle")}</h2><p class="muted">${t("plansP")}</p></section>
+    ${card(t("planSimple"), "10 000 FCFA", "80 $",
+      ["planSimple1","planSimple2","planSimple3","planSimple4"], "plan-simple")}
+    ${card(t("planPremium"), "20 000 FCFA", "150 $",
+      ["planPremium1","planPremium2","planPremium3","planPremium4"], "plan-premium")}`;
+}
+async function viewPatron(){
+  setNav("biz");
+  const denied = () => { app.innerHTML = `<section class="card center" style="margin-top:26px">
+    <div class="empty"><div class="empty-ic">👑</div><p>${t("patronDenied")}</p>
+    <a class="btn btn-blue" href="#/commerce">🏪 ${t("navBiz")}</a></div></section>`; };
+  if (!account || accountLocked || accountIdleExpired() || !isOwnerAccount(account))
+    return denied();
+  app.innerHTML = `<section class="card" style="margin-top:26px">
+    <h2>👑 ${t("patronTitle")}</h2><p class="muted">${t("patronLoading")}</p></section>`;
+  try {
+    /* Vérification serveur : le compte connecté doit être celui du patron. */
+    const me = await rpc("mt_account_me", { p_token: account.token });
+    if (!isOwnerAccount(me.account)) return denied();
+    saveAccount(account.token, me.account);
+    let list = await rpc("mt_search_businesses", { p_query: "" }).catch(() => []);
+    if (!Array.isArray(list)) list = pick(list, ["businesses","results","data"]) || [];
+    const seen = new Map();
+    for (const b of list) if (b && b.code) seen.set(String(b.code).toUpperCase(), b);
+    const businesses = [...seen.values()];
+    /* En attente maintenant, guichet par guichet, via mt_business_by_code. */
+    let waitingTotal = 0;
+    await Promise.all(businesses.map(async b => {
+      try {
+        const full = await rpc("mt_business_by_code", { p_code: b.code });
+        b._waiting = bizServices(full).reduce((n, s) => n + svcWaiting(s), 0);
+        b.city = b.city || full.city; b.country = b.country || full.country;
+        b.type = b.type || full.type;
+      } catch(e) { b._waiting = null; }
+      if (typeof b._waiting === "number") waitingTotal += b._waiting;
+    }));
+    const countries = new Set(businesses.map(b => b.country).filter(Boolean));
+    app.innerHTML = `<section class="card" style="margin-top:26px">
+      <h2>👑 ${t("patronTitle")}</h2>
+      <div class="grid">
+        <div class="stat" style="background:var(--blue)"><b>${businesses.length}</b>${t("patronBiz")}</div>
+        <div class="stat" style="background:var(--orange);color:var(--navy)"><b>${waitingTotal}</b>${t("patronWaiting")}</div>
+        <div class="stat" style="background:var(--violet)"><b>${countries.size}</b>${t("patronCountries")}</div>
+      </div>
+      <p class="muted" style="margin-top:14px">${t("patronNote")}</p></section>
+    <section class="card"><h2>🏪 ${t("patronList")}</h2>
+      ${businesses.length ? businesses.map(b => `
+      <div class="queue-row"><span style="font-size:22px">🏪</span>
+        <span><strong>${esc(b.name || "")}</strong><br>
+        <span class="muted">${esc(b.type || "")} · 📍 ${esc(b.city || "")}${b.country ? ", " + esc(b.country) : ""} · ${esc(b.code)}</span></span>
+        <span class="row-actions">
+          ${typeof b._waiting === "number" ? `<span class="badge b-orange">${b._waiting} ${t("waiting")}</span>` : ""}
+          <a class="btn btn-blue btn-small" href="#/e/${esc(b.code)}">${t("patronOpen")}</a>
+        </span></div>`).join("")
+      : `<div class="empty"><div class="empty-ic">🏪</div><p>${t("patronEmpty")}</p></div>`}
+    </section>`;
+  } catch(e) { toast(friendlyError(e)); denied(); }
+}
+
 /* ---------- Routeur ---------- */
 function route(){
   clearInterval(ticketTimer); clearInterval(dashTimer);
@@ -1265,6 +1377,8 @@ function route(){
   if (mBiz) { setNav("home"); viewBusiness(mBiz[1].toUpperCase()); }
   else if (mTicket) viewTicket(mTicket[1]);
   else if (h.startsWith("#/bienvenue")) viewWelcome();
+  else if (h.startsWith("#/formules")) viewPlans();
+  else if (h.startsWith("#/patron")) viewPatron();
   else if (h.startsWith("#/creer")) { setNav("biz");
     if (account && !accountLocked && !accountIdleExpired()) viewCreate();
     else viewAccount(t("needAccountFirst"), "register"); }

@@ -140,3 +140,11 @@ body{padding-bottom:78px}
 border-radius:14px;padding:13px 10px;font-size:16px;font-weight:800;cursor:pointer}
 .tab.active{background:linear-gradient(135deg,#6d28a8,var(--violet));border-color:transparent;color:#fff}
 #legacyLink{color:#1b5fd9;font-weight:800}
+
+/* Formules */
+.plan-card{border:3px solid #d7e0f2}
+.plan-premium{border-color:var(--gold);background:linear-gradient(180deg,#fff8ea,#fff)}
+.plan-price{font-size:26px;font-weight:900;color:var(--navy);margin:6px 0}
+.plan-price small{font-size:14px;color:var(--muted);font-weight:700}
+.plan-feats{list-style:none;padding:0;margin:14px 0;display:grid;gap:9px;font-size:16px;font-weight:700}
+.footer a{color:var(--muted);font-weight:800}
