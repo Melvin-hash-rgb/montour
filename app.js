@@ -131,11 +131,11 @@ const COUNTRIES = [
 
 /* ---------- Langues (interface) ---------- */
 const I18N = {
-fr:{welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:"Qui êtes-vous ?",cabinet:"Cabinets",welcomeP:"Votre ticket d'attente, sans faire la queue. Prenez votre place depuis votre téléphone, suivez la file en direct et revenez quand votre tour approche.",
+fr:{intro1Title:"Bienvenue dans MonTour",intro1P:"Plus jamais une longue file d'attente. Cette application est pour vous.",introNext:"Suivant",introSkip:"Passer",introSkipAll:"Passer l'introduction",introBack:"Retour",introStart:"Commencer",intro2Title:"Connectez-vous ou inscrivez-vous",intro2P:"Mettez directement vos informations, sans mot de passe. Elles restent sur votre téléphone et rempliront vos tickets automatiquement.",intro2Note:"🔒 Aucun mot de passe. Vos informations restent sur ce téléphone.",intro3Title:"Comment ça marche ?",intro3P:"Trois étapes simples, et vous attendez où vous voulez.",step1Title:"Scannez le QR code",step1P:"À l'accueil de la clinique ou du commerce, scannez le QR code MonTour avec votre téléphone.",step2Title:"Voyez votre place en direct",step2P:"Prenez votre ticket et suivez votre place dans la file, sans rester debout.",step3Title:"Soyez appelé à votre tour",step3P:"Quand votre tour approche, MonTour vous prévient. Présentez-vous simplement au guichet.",intro4P:"Choisissez comment vous allez utiliser MonTour. Vous pourrez toujours changer plus tard.",welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:"Qui êtes-vous ?",cabinet:"Cabinets",welcomeP:"Votre ticket d'attente, sans faire la queue. Prenez votre place depuis votre téléphone, suivez la file en direct et revenez quand votre tour approche.",
  ben1:"Votre ticket en quelques secondes, par QR code",ben2:"Votre place en direct, sans rester debout",ben3:"Prévenu quand votre tour approche",
  iAmClient:"Je suis client",iAmClientP:"Je cherche un établissement et je prends mon ticket avec mon nom et mon numéro.",
  iAmBiz:"Je suis un commerce",iAmBizP:"Je reçois du public et je gère ma file d'attente depuis mon tableau de bord.",
- welcomeAgain:"Revoir l'écran de bienvenue",navHome:"Accueil",navSearch:"Rechercher",navTicket:"Mon ticket",navBiz:"Commerce",
+ welcomeAgain:"Revoir l'introduction",navHome:"Accueil",navSearch:"Rechercher",navTicket:"Mon ticket",navBiz:"Commerce",
  secTitle:"Vos données sont protégées",secBiz:"Votre compte commerce est protégé par votre code de sécurité personnel. Sans lui, personne ne peut voir vos clients ni votre file. Après plusieurs essais incorrects, l'accès se verrouille automatiquement.",
  secClient:"Le client n'a pas de compte : il voit seulement son propre ticket, jamais ceux des autres, jamais vos données.",
  lock:"Verrouiller",locked:"Espace commerce verrouillé. Entrez votre PIN pour rouvrir.",
@@ -203,11 +203,11 @@ plans:"Formules",plansTitle:"Nos formules",plansP:"Choisissez la formule qui con
  patronNote:"Note honnête : les RPC actuels donnent la liste des établissements et le nombre de clients en attente maintenant. Le total des tickets du jour (servis, absents) n'est pas encore disponible côté base : il faudra une fonction de statistiques dédiée. La recherche peut aussi limiter le nombre de résultats affichés.",
  patronLoading:"Chargement des établissements…",patronEmpty:"Aucun établissement trouvé pour l'instant.",patronOpen:"Ouvrir",
   clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
-en:{welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
+en:{intro1Title:"Welcome to MonTour",intro1P:"Never a long waiting line again. This app is for you.",introNext:"Next",introSkip:"Skip",introSkipAll:"Skip the introduction",introBack:"Back",introStart:"Get started",intro2Title:"Log in or sign up",intro2P:"Enter your details directly, with no password. They stay on your phone and will fill in your tickets automatically.",intro2Note:"🔒 No password. Your details stay on this phone.",intro3Title:"How does it work?",intro3P:"Three simple steps, and you wait wherever you want.",step1Title:"Scan the QR code",step1P:"At the clinic or business reception, scan the MonTour QR code with your phone.",step2Title:"See your place live",step2P:"Take your ticket and follow your place in the queue, without standing.",step3Title:"Get called on your turn",step3P:"When your turn approaches, MonTour warns you. Simply come to the counter.",intro4P:"Choose how you will use MonTour. You can always change later.",welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
  ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
  iAmClient:"I am a client",iAmClientP:"I look for a place and take my ticket with my name and my number.",
  iAmBiz:"I am a business",iAmBizP:"I serve the public and manage my queue from my dashboard.",
- welcomeAgain:"See the welcome screen again",navHome:"Home",navSearch:"Search",navTicket:"My ticket",navBiz:"Business",
+ welcomeAgain:"See the introduction again",navHome:"Home",navSearch:"Search",navTicket:"My ticket",navBiz:"Business",
  secTitle:"Your data is protected",secBiz:"Your business account is protected by your personal security code. Without it, nobody can see your clients or your queue. After several wrong attempts, access locks automatically.",
  secClient:"Clients have no account: they only see their own ticket, never other people's, never your data.",
  lock:"Lock",locked:"Business area locked. Enter your PIN to reopen.",
@@ -275,11 +275,11 @@ plans:"Plans",plansTitle:"Our plans",plansP:"Choose the plan that fits your busi
  patronNote:"Honest note: the current RPCs provide the business list and how many clients are waiting now. Today's ticket total (served, absent) is not available from the database yet: a dedicated statistics function is needed. Search may also cap the number of results shown.",
  patronLoading:"Loading businesses…",patronEmpty:"No business found yet.",patronOpen:"Open",
   clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
-es:{welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
+es:{intro1Title:"Bienvenido a MonTour",intro1P:"Nunca más una larga fila de espera. Esta aplicación es para usted.",introNext:"Siguiente",introSkip:"Saltar",introSkipAll:"Saltar la introducción",introBack:"Volver",introStart:"Empezar",intro2Title:"Inicie sesión o regístrese",intro2P:"Ingrese directamente sus datos, sin contraseña. Quedan en su teléfono y completarán sus turnos automáticamente.",intro2Note:"🔒 Sin contraseña. Sus datos quedan en este teléfono.",intro3Title:"¿Cómo funciona?",intro3P:"Tres pasos simples, y usted espera donde quiera.",step1Title:"Escanee el código QR",step1P:"En la recepción de la clínica o del negocio, escanee el código QR de MonTour con su teléfono.",step2Title:"Vea su lugar en directo",step2P:"Tome su turno y siga su lugar en la fila, sin estar de pie.",step3Title:"Le llaman en su turno",step3P:"Cuando se acerque su turno, MonTour le avisa. Solo acérquese a la ventanilla.",intro4P:"Elija cómo va a usar MonTour. Siempre podrá cambiar después.",welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
  ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
  iAmClient:"Soy cliente",iAmClientP:"Busco un lugar y tomo mi turno con mi nombre y mi número.",
  iAmBiz:"Soy un negocio",iAmBizP:"Atiendo al público y gestiono mi fila desde mi panel.",
- welcomeAgain:"Ver de nuevo la pantalla de bienvenida",navHome:"Inicio",navSearch:"Buscar",navTicket:"Mi turno",navBiz:"Negocio",
+ welcomeAgain:"Ver de nuevo la introducción",navHome:"Inicio",navSearch:"Buscar",navTicket:"Mi turno",navBiz:"Negocio",
  secTitle:"Sus datos están protegidos",secBiz:"Su cuenta de negocio está protegida por su código de seguridad personal. Sin él, nadie puede ver sus clientes ni su fila. Tras varios intentos incorrectos, el acceso se bloquea automáticamente.",
  secClient:"El cliente no tiene cuenta: solo ve su propio turno, nunca los de otros, nunca sus datos.",
  lock:"Bloquear",locked:"Área del negocio bloqueada. Ingrese su PIN para reabrir.",
@@ -538,45 +538,137 @@ const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau
   salon:"Salon",garage:"Garage",shop:"Commerce",other:"Autre"};
 
 
-/* ---------- Bienvenue ---------- */
+/* ---------- Introduction en 4 pages (première visite) ---------- */
 function viewWelcome(){
-  app.innerHTML = `
-  <section class="welcome">
-    <div class="welcome-panel">
-      <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=16" alt="MonTour">
-        <span class="welcome-wordmark">MONTOUR</span>
-      </div>
-      <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
-      <p class="welcome-p">${t("welcomeP")}</p>
-      <div class="welcome-badges">
-        <span class="w-badge wb-green">${t("clinic")}</span>
-        <span class="w-badge wb-violet">${t("cabinet")}</span>
-        <span class="w-badge wb-blue">${t("school")}</span>
-        <span class="w-badge wb-pink">${t("salon")}</span>
-        <span class="w-badge wb-orange">${t("garage")}</span>
-        <span class="w-badge wb-darkorange">${t("shop")}</span>
-      </div>
-    </div>
-    <ul class="benefits">
-      <li><span class="ben-ic" style="background:var(--green)">🎟️</span>${t("ben1")}</li>
-      <li><span class="ben-ic" style="background:var(--blue)">👀</span>${t("ben2")}</li>
-      <li><span class="ben-ic" style="background:var(--orange)">🔔</span>${t("ben3")}</li>
-    </ul>
-    <h2 class="who-title">${t("whoAreYou")}</h2>
-    <button id="wClient" class="choice choice-client" type="button">
-      <span class="choice-ic">👤</span><span><strong>${t("iAmClient")}</strong>
-      <small>${t("iAmClientP")}</small></span><span class="choice-arrow">→</span></button>
-    <button id="wBiz" class="choice choice-biz" type="button">
-      <span class="choice-ic">🏪</span><span><strong>${t("iAmBiz")}</strong>
-      <small>${t("iAmBizP")}</small></span><span class="choice-arrow">→</span></button>
-    <div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
-      <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>
-  </section>`;
-  const done = hash => { state.welcomed = true; save(); location.hash = hash; route(); };
-  $("#wClient").onclick = () => done("#/");
-  $("#wBiz").onclick = () => done("#/commerce");
-  setNav("");
+  let step = 1;
+  let role = state.role === "biz" ? "biz" : "client";
+  const finish = () => {
+    state.welcomed = true; state.role = role; save();
+    location.hash = role === "biz" ? "#/commerce" : "#/";
+    route();
+  };
+  const skipAll = () => {
+    state.welcomed = true; save();
+    location.hash = "#/"; route();
+  };
+  const dots = () => `<div class="intro-dots" role="tablist" aria-label="${step} / 4">
+    ${[1,2,3,4].map(n => `<button type="button" class="intro-dot ${n===step?"active":""}"
+      data-dot="${n}" aria-label="${n} / 4" aria-current="${n===step}"></button>`).join("")}
+  </div>`;
+  const top = () => `<div class="intro-top">
+      ${step > 1 ? `<button id="introBack" class="intro-link" type="button">← ${t("introBack")}</button>` : "<span></span>"}
+      <button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>
+    </div>`;
+  const brand = () => `<div class="welcome-brand">
+      <img class="welcome-logo" src="icons/icon-192.png?v=17" alt="MonTour">
+      <span class="welcome-wordmark">MONTOUR</span></div>`;
+  const badges = () => `<div class="welcome-badges">
+      <span class="w-badge wb-green">${t("clinic")}</span>
+      <span class="w-badge wb-violet">${t("cabinet")}</span>
+      <span class="w-badge wb-blue">${t("school")}</span>
+      <span class="w-badge wb-pink">${t("salon")}</span>
+      <span class="w-badge wb-orange">${t("garage")}</span>
+      <span class="w-badge wb-darkorange">${t("shop")}</span></div>`;
+
+  function render(){
+    setNav("");
+    if (step === 1) {
+      app.innerHTML = `<section class="welcome intro">
+        <div class="welcome-panel intro-panel intro-page-1">
+          ${top()}${brand()}
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=17" alt="MonTour">
+          <h1>${t("intro1Title")}</h1>
+          <p class="welcome-p intro-lead">${t("intro1P")}</p>
+          ${badges()}
+          ${dots()}
+          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
+        </div></section>`;
+    } else if (step === 2) {
+      const c = COUNTRIES.find(x => x.code === state.countryCode);
+      app.innerHTML = `<section class="welcome intro">
+        <div class="welcome-panel intro-panel intro-page-2">
+          ${top()}${brand()}
+          <div class="intro-ic intro-ic-violet">👤</div>
+          <h1 class="intro-title">${t("intro2Title")}</h1>
+          <p class="welcome-p">${t("intro2P")}</p>
+          <div class="intro-form">
+            <label for="introName">${t("yourName")}</label>
+            <input id="introName" class="input" value="${esc(state.clientName || "")}"
+              autocomplete="name" placeholder="${t("yourName")}">
+            <label for="introWa">${t("whatsapp")}</label>
+            <input id="introWa" class="input" type="tel" value="${esc(state.clientWa || "")}"
+              autocomplete="tel" placeholder="${esc(c ? c.wa : "+237 6 99 00 00 00")}">
+            <p class="intro-note">${t("intro2Note")}</p>
+          </div>
+          ${dots()}
+          <div class="intro-actions">
+            <button id="introSkip" class="btn intro-btn-light" type="button">${t("introSkip")}</button>
+            <button id="introNext" class="btn btn-gold" type="button">${t("introNext")} →</button>
+          </div>
+        </div></section>`;
+      $("#introSkip").onclick = () => { step = 3; render(); };
+      $("#introNext").onclick = () => {
+        const name = $("#introName").value.trim(), wa = $("#introWa").value.trim();
+        if (name || wa) {
+          if (name.length < 2) { toast(t("nameRequired")); $("#introName").focus(); return; }
+          if (wa.replace(/[^0-9]/g, "").length < 8) { toast(t("waRequired")); $("#introWa").focus(); return; }
+          state.clientName = name; state.clientWa = wa; save();
+        }
+        step = 3; render();
+      };
+    } else if (step === 3) {
+      const steps = [
+        ["📷", "intro-step-green", t("step1Title"), t("step1P")],
+        ["👀", "intro-step-blue", t("step2Title"), t("step2P")],
+        ["🔔", "intro-step-pink", t("step3Title"), t("step3P")]
+      ];
+      app.innerHTML = `<section class="welcome intro">
+        <div class="welcome-panel intro-panel intro-page-3">
+          ${top()}${brand()}
+          <h1 class="intro-title">${t("intro3Title")}</h1>
+          <p class="welcome-p">${t("intro3P")}</p>
+          <div class="intro-steps">
+            ${steps.map(([icon, cls, title, text], i) => `
+              <div class="intro-step ${cls}">
+                <span class="intro-step-num">${i + 1}</span>
+                <span class="intro-step-ic">${icon}</span>
+                <span><strong>${title}</strong><small>${text}</small></span>
+              </div>`).join("")}
+          </div>
+          ${dots()}
+          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
+        </div></section>`;
+    } else {
+      app.innerHTML = `<section class="welcome intro">
+        <div class="welcome-panel intro-panel intro-page-4">
+          ${top()}${brand()}
+          <h1 class="intro-title">${t("whoAreYou")}</h1>
+          <p class="welcome-p">${t("intro4P")}</p>
+          <button id="introClient" class="choice choice-client intro-choice ${role==="client"?"selected":""}" type="button" aria-pressed="${role==="client"}">
+            <span class="choice-ic">👤</span><span><strong>${t("iAmClient")}</strong>
+            <small>${t("iAmClientP")}</small></span><span class="choice-arrow">${role==="client"?"✓":"→"}</span></button>
+          <button id="introBiz" class="choice choice-biz intro-choice ${role==="biz"?"selected":""}" type="button" aria-pressed="${role==="biz"}">
+            <span class="choice-ic">🏪</span><span><strong>${t("iAmBiz")}</strong>
+            <small>${t("iAmBizP")}</small></span><span class="choice-arrow">${role==="biz"?"✓":"→"}</span></button>
+          <div class="sec-card intro-sec"><h3>🔒 ${t("secTitle")}</h3>
+            <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>
+          ${dots()}
+          <button id="introStart" class="btn btn-gold btn-block intro-main-btn" type="button">🚀 ${t("introStart")}</button>
+        </div></section>`;
+      $("#introClient").onclick = () => { role = "client"; render(); };
+      $("#introBiz").onclick = () => { role = "biz"; render(); };
+      $("#introStart").onclick = finish;
+    }
+    const next = $("#introNext");
+    if (next && step !== 2) next.onclick = () => { step = Math.min(4, step + 1); render(); };
+    const back = $("#introBack");
+    if (back) back.onclick = () => { step = Math.max(1, step - 1); render(); };
+    $("#introSkipAll").onclick = skipAll;
+    document.querySelectorAll("[data-dot]").forEach(d =>
+      d.onclick = () => { step = +d.dataset.dot; render(); });
+    window.scrollTo(0, 0);
+  }
+  render();
 }
 function securityCard(){
   return `<div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
