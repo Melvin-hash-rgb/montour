@@ -85,7 +85,12 @@ fr:{welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:
  waRequired:"Votre numéro WhatsApp est obligatoire (8 chiffres minimum).",
  noBusinessYet:"Aucun établissement pour l'instant. Créez le premier, il sera lié à votre compte.",
  accountCreated:"Compte créé. Bienvenue {name} !",welcomeBack:"Bon retour {name} !",
-install:"Installer l'application",footer:"La file d'attente, sans attendre debout.",chooseCountry:"Choisissez votre pays",
+install:"Installer l'application",downloadApp:"Télécharger l'application",
+ installTitle:"Télécharger MonTour",installIntro:"Installez MonTour sur votre écran d'accueil, comme une vraie application.",
+ installChrome:"Sur Android (Chrome)",installChrome1:"Touchez le menu ⋮ en haut à droite de Chrome.",
+ installChrome2:"Touchez « Installer l'application ».",installIphone:"Sur iPhone (Safari)",
+ installIphone1:"Touchez le bouton Partager.",installIphone2:"Touchez « Sur l'écran d'accueil ».",
+ footer:"La file d'attente, sans attendre debout.",chooseCountry:"Choisissez votre pays",
  hero1:"Prenez votre ticket.",hero2:"Attendez où vous voulez.",heroP:"Scannez le QR code, prenez votre ticket sur votre téléphone, voyez votre place en direct et revenez quand votre tour approche.",
  where:"Où êtes-vous ?",country:"1 · Votre pays",city:"2 · Votre ville",typeCountry:"Tapez votre pays",typeCity:"Tapez votre ville",
  usePos:"Utiliser ma position",search:"Rechercher",searchPh:"Tapez un nom : clinique, collège, salon…",
@@ -142,7 +147,12 @@ en:{welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who a
  waRequired:"Your WhatsApp number is required (at least 8 digits).",
  noBusinessYet:"No business yet. Create the first one, it will be linked to your account.",
  accountCreated:"Account created. Welcome {name}!",welcomeBack:"Welcome back {name}!",
-install:"Install the app",footer:"The queue, without standing in line.",chooseCountry:"Choose your country",
+install:"Install the app",downloadApp:"Download the app",
+ installTitle:"Download MonTour",installIntro:"Install MonTour on your home screen, like a real app.",
+ installChrome:"On Android (Chrome)",installChrome1:"Tap the ⋮ menu at the top right of Chrome.",
+ installChrome2:"Tap “Install app”.",installIphone:"On iPhone (Safari)",
+ installIphone1:"Tap the Share button.",installIphone2:"Tap “Add to Home Screen”.",
+ footer:"The queue, without standing in line.",chooseCountry:"Choose your country",
  hero1:"Take your ticket.",hero2:"Wait wherever you want.",heroP:"Scan the QR code, take your ticket on your phone, see your place live and come back when your turn approaches.",
  where:"Where are you?",country:"1 · Your country",city:"2 · Your city",typeCountry:"Type your country",typeCity:"Type your city",
  usePos:"Use my location",search:"Search",searchPh:"Type a name: clinic, college, salon…",
@@ -199,7 +209,12 @@ es:{welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"�
  waRequired:"Su número de WhatsApp es obligatorio (mínimo 8 dígitos).",
  noBusinessYet:"Aún ningún negocio. Cree el primero, quedará vinculado a su cuenta.",
  accountCreated:"Cuenta creada. ¡Bienvenido {name}!",welcomeBack:"¡Bienvenido de nuevo {name}!",
-install:"Instalar la aplicación",footer:"La fila, sin esperar de pie.",chooseCountry:"Elija su país",
+install:"Instalar la aplicación",downloadApp:"Descargar la aplicación",
+ installTitle:"Descargar MonTour",installIntro:"Instale MonTour en su pantalla de inicio, como una aplicación de verdad.",
+ installChrome:"En Android (Chrome)",installChrome1:"Toque el menú ⋮ arriba a la derecha de Chrome.",
+ installChrome2:"Toque «Instalar la aplicación».",installIphone:"En iPhone (Safari)",
+ installIphone1:"Toque el botón Compartir.",installIphone2:"Toque «Añadir a la pantalla de inicio».",
+ footer:"La fila, sin esperar de pie.",chooseCountry:"Elija su país",
  hero1:"Tome su turno.",hero2:"Espere donde quiera.",heroP:"Escanee el código QR, tome su turno en su teléfono, vea su lugar en directo y vuelva cuando se acerque su turno.",
  where:"¿Dónde está usted?",country:"1 · Su país",city:"2 · Su ciudad",typeCountry:"Escriba su país",typeCity:"Escriba su ciudad",
  usePos:"Usar mi ubicación",search:"Buscar",searchPh:"Escriba un nombre: clínica, colegio, salón…",
@@ -335,15 +350,40 @@ $("#countryBtn").onclick = () => { renderCountries(); $("#countryPanel").classLi
 $("#countryClose").onclick = () => $("#countryPanel").classList.add("hidden");
 $("#countrySearch").oninput = e => renderCountries(e.target.value);
 
-/* ---------- PWA : installation ---------- */
+/* ---------- PWA : téléchargement / installation ----------
+   Bouton « Télécharger l'application » toujours visible en haut,
+   sauf si MonTour est déjà installé (mode standalone). */
 let installPrompt = null;
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches ||
+  window.navigator.standalone === true;
+function updateInstallBtn(){
+  $("#installBtn").classList.toggle("hidden", isStandalone());
+}
 window.addEventListener("beforeinstallprompt", e => { e.preventDefault();
-  installPrompt = e; $("#installBtn").classList.remove("hidden"); });
+  installPrompt = e; updateInstallBtn(); });
+window.addEventListener("appinstalled", () => {
+  installPrompt = null;
+  $("#installPanel").classList.add("hidden");
+  $("#installBtn").classList.add("hidden");
+});
 $("#installBtn").onclick = async () => {
-  if (installPrompt) { installPrompt.prompt(); await installPrompt.userChoice; installPrompt = null;
-    $("#installBtn").classList.add("hidden"); }
-  else toast("Chrome : menu ⋮ → Installer l'application / Ajouter à l'écran d'accueil");
+  if (installPrompt) {
+    const promptEvent = installPrompt;
+    installPrompt = null;
+    promptEvent.prompt();
+    const choice = await promptEvent.userChoice.catch(() => null);
+    if (choice && choice.outcome === "accepted")
+      $("#installBtn").classList.add("hidden");
+  } else {
+    $("#installPanel").classList.remove("hidden");
+  }
 };
+$("#installClose").onclick = () => $("#installPanel").classList.add("hidden");
+$("#installPanel").onclick = e => {
+  if (e.target === e.currentTarget) e.currentTarget.classList.add("hidden");
+};
+updateInstallBtn();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(()=>{});
 
 /* ---------- Vues ---------- */
@@ -360,7 +400,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=6" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=7" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>

@@ -3,11 +3,22 @@
 --bg:#0a1940;--card:#ffffff;--text:#14213d;--muted:#5b6b8c;--radius:18px}
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--navy),var(--navy2) 320px,#eef2fb 320px);color:var(--text);min-height:100vh}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;max-width:880px;margin:0 auto}
+.topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:14px 16px;max-width:880px;margin:0 auto}
 .brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:26px;font-weight:800}
 .brand-tour{color:var(--gold)}
 .brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.35)}
-.top-actions{display:flex;gap:8px}
+.top-actions{display:flex;align-items:center;gap:8px;margin-left:auto}
+.btn-download{padding:11px 16px;font-size:15px;border-radius:12px;white-space:nowrap;
+box-shadow:0 8px 20px rgba(245,166,35,.45)}
+.install-intro{margin:4px 0 14px;color:var(--muted);font-size:15px;line-height:1.5}
+.install-block{background:#f2f6ff;border:2px solid #d7e0f2;border-radius:16px;padding:14px 16px;margin:10px 0}
+.install-block h3{margin:0 0 8px;font-size:17px;color:var(--navy)}
+.install-steps{margin:0;padding-left:22px;line-height:1.6;font-size:15.5px}
+@media (max-width:560px){
+.brand{font-size:21px;gap:7px}.brand-logo{width:34px;height:34px;border-radius:10px}
+.btn-download{padding:10px 12px;font-size:13.5px}
+#countryBtn{padding:9px 10px}
+}
 .container{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 .hero{color:#fff;padding:10px 4px 22px}
 .hero h1{font-size:clamp(28px,6vw,44px);line-height:1.12;margin:8px 0}
