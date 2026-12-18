@@ -354,6 +354,16 @@ let lang = state.lang || "fr";
 const t = (k, vars={}) => ((I18N[lang] || I18N.fr)[k] || I18N.fr[k] || k)
   .replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
 function save(){ localStorage.setItem("montour-state", JSON.stringify(state)); }
+/* Inscription obligatoire : nom + numéro WhatsApp valides sur ce téléphone,
+   ou compte commerce connecté. Le vieux drapeau "welcomed" seul ne suffit
+   plus : il était posé par "Passer" sans aucune inscription. */
+function isRegistered(){
+  const name = String(state.clientName || "").trim();
+  const wa = String(state.clientWa || "").replace(/[^0-9]/g, "");
+  if (name.length >= 2 && wa.length >= 8) return true;
+  try { const a = JSON.parse(localStorage.getItem("montour-account") || "null");
+    return !!(a && a.token); } catch(e) { return false; }
+}
 function applyLang(){
   document.documentElement.lang = lang;
   document.documentElement.dir = RTL.includes(lang) ? "rtl" : "ltr";
@@ -543,11 +553,16 @@ function viewWelcome(){
   let step = 1;
   let role = state.role === "biz" ? "biz" : "client";
   const finish = () => {
+    if (!isRegistered()) { step = 2; render();
+      toast(t("nameRequired")); return; }
     state.welcomed = true; state.role = role; save();
     location.hash = role === "biz" ? "#/commerce" : "#/";
     route();
   };
   const skipAll = () => {
+    /* Seulement pour sortir de "Revoir l'introduction" quand on est
+       déjà inscrit. Sans inscription, aucun passage dans l'app. */
+    if (!isRegistered()) { step = 2; render(); return; }
     state.welcomed = true; save();
     location.hash = "#/"; route();
   };
@@ -555,12 +570,15 @@ function viewWelcome(){
     ${[1,2,3,4].map(n => `<button type="button" class="intro-dot ${n===step?"active":""}"
       data-dot="${n}" aria-label="${n} / 4" aria-current="${n===step}"></button>`).join("")}
   </div>`;
-  const top = () => `<div class="intro-top">
+  const top = () => {
+    const c = COUNTRIES.find(x => x.code === state.countryCode);
+    return `<div class="intro-top">
       ${step > 1 ? `<button id="introBack" class="intro-link" type="button">← ${t("introBack")}</button>` : "<span></span>"}
-      <button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>
-    </div>`;
+      <button id="introLang" class="intro-link" type="button">🌍 ${c ? esc(c.flag + " " + c.name) : t("chooseCountry")}</button>
+      ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
+    </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=17" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=18" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green">${t("clinic")}</span>
@@ -576,7 +594,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=17" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=18" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -602,18 +620,14 @@ function viewWelcome(){
           </div>
           ${dots()}
           <div class="intro-actions">
-            <button id="introSkip" class="btn intro-btn-light" type="button">${t("introSkip")}</button>
-            <button id="introNext" class="btn btn-gold" type="button">${t("introNext")} →</button>
+            <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
           </div>
         </div></section>`;
-      $("#introSkip").onclick = () => { step = 3; render(); };
       $("#introNext").onclick = () => {
         const name = $("#introName").value.trim(), wa = $("#introWa").value.trim();
-        if (name || wa) {
-          if (name.length < 2) { toast(t("nameRequired")); $("#introName").focus(); return; }
-          if (wa.replace(/[^0-9]/g, "").length < 8) { toast(t("waRequired")); $("#introWa").focus(); return; }
-          state.clientName = name; state.clientWa = wa; save();
-        }
+        if (name.length < 2) { toast(t("nameRequired")); $("#introName").focus(); return; }
+        if (wa.replace(/[^0-9]/g, "").length < 8) { toast(t("waRequired")); $("#introWa").focus(); return; }
+        state.clientName = name; state.clientWa = wa; save();
         step = 3; render();
       };
     } else if (step === 3) {
@@ -663,9 +677,13 @@ function viewWelcome(){
     if (next && step !== 2) next.onclick = () => { step = Math.min(4, step + 1); render(); };
     const back = $("#introBack");
     if (back) back.onclick = () => { step = Math.max(1, step - 1); render(); };
-    $("#introSkipAll").onclick = skipAll;
+    const skipBtn = $("#introSkipAll"); if (skipBtn) skipBtn.onclick = skipAll;
+    const langBtn = $("#introLang");
+    if (langBtn) langBtn.onclick = () => $("#countryBtn").click();
     document.querySelectorAll("[data-dot]").forEach(d =>
-      d.onclick = () => { step = +d.dataset.dot; render(); });
+      d.onclick = () => { const n = +d.dataset.dot;
+        if (n > 2 && !isRegistered()) { step = 2; render(); return; }
+        step = n; render(); });
     window.scrollTo(0, 0);
   }
   render();
@@ -1509,6 +1527,7 @@ function route(){
   if (mBiz) { setNav("home"); viewBusiness(mBiz[1].toUpperCase()); }
   else if (mTicket) viewTicket(mTicket[1]);
   else if (h.startsWith("#/bienvenue")) viewWelcome();
+  else if (!isRegistered()) viewWelcome();  // inscription d'abord, toujours
   else if (h.startsWith("#/formules")) viewPlans();
   else if (h.startsWith("#/patron")) viewPatron();
   else if (h.startsWith("#/creer")) { setNav("biz");
@@ -1529,7 +1548,6 @@ function route(){
         <div class="empty"><div class="empty-ic">🎟️</div><p>${t("noTicket")}</p>
         <a class="btn btn-blue" href="#/recherche">🔍 ${t("navSearch")}</a></div></section>`; }
   }
-  else if (!state.welcomed) viewWelcome();   // première visite : bienvenue d'abord
   else viewHome();
   window.scrollTo(0, 0);
 }
