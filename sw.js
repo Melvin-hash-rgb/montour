@@ -1,6 +1,6 @@
-const CACHE = "montour-v21";
-const ASSETS = ["./", "./index.html", "./styles.css?v=21", "./app.js?v=21", "./config.js?v=21",
-  "./manifest.webmanifest?v=21", "./icons/icon-180.png?v=21", "./icons/icon-192.png?v=21", "./icons/icon-512.png?v=21"];
+const CACHE = "montour-v22";
+const ASSETS = ["./", "./index.html", "./styles.css?v=22", "./app.js?v=22", "./config.js?v=22",
+  "./manifest.webmanifest?v=22", "./icons/icon-180.png?v=22", "./icons/icon-192.png?v=22", "./icons/icon-512.png?v=22"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
 });
