@@ -354,3 +354,17 @@ background:linear-gradient(135deg,#b678f0,#7c3aed 60%,#c2185b)}
 .photo-actions{display:flex;flex-wrap:wrap;gap:8px}
 .avatar-inline{width:34px;height:34px;border-radius:50%;object-fit:cover;vertical-align:middle;
 border:2px solid rgba(255,255,255,.8);box-shadow:0 5px 12px rgba(10,25,64,.3)}
+
+/* ===== Introduction plein écran : uniquement la présentation =====
+   Aucun fond blanc/gris autour du panneau, aucun pied de page,
+   aucune barre du haut ni navigation du bas pendant les 4 pages. */
+html{background:var(--navy)}
+body.intro-mode{padding-bottom:0;min-height:100vh;min-height:100dvh;
+background:linear-gradient(150deg,var(--navy) 0%,#10337e 48%,#6d28a8 100%)}
+body.intro-mode .topbar,body.intro-mode .footer,body.intro-mode .bottom-nav{display:none!important}
+body.intro-mode .container{max-width:none;margin:0;padding:0}
+body.intro-mode .welcome.intro{max-width:none;margin:0;width:100%}
+body.intro-mode .intro-panel{min-height:100vh;min-height:100dvh;width:100%;
+border-radius:0;box-shadow:none;
+padding:calc(24px + env(safe-area-inset-top)) max(20px,calc((100% - 560px)/2)) calc(24px + env(safe-area-inset-bottom))}
+@media print{body.intro-mode{background:#fff}body.intro-mode .intro-panel{min-height:auto}}

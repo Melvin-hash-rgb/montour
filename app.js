@@ -589,6 +589,7 @@ const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau
 
 /* ---------- Introduction en 4 pages (première visite) ---------- */
 function viewWelcome(){
+  document.body.classList.add("intro-mode");
   let step = 1;
   let role = state.role === "biz" ? "biz" : "client";
   const finish = () => {
@@ -617,7 +618,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=19" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=20" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -633,7 +634,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=19" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=20" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -1570,6 +1571,9 @@ function route(){
   const h = location.hash || "#/";
   const mBiz = h.match(/^#\/e\/([A-Za-z0-9]+)/);
   const mTicket = h.match(/^#\/ticket\/([0-9a-f-]{36})/i);
+  /* Introduction plein écran : aucun fond blanc, aucun pied de page. */
+  document.body.classList.toggle("intro-mode",
+    h.startsWith("#/bienvenue") || (!mBiz && !mTicket && !isRegistered()));
   if (mBiz) { setNav("home"); viewBusiness(mBiz[1].toUpperCase()); }
   else if (mTicket) viewTicket(mTicket[1]);
   else if (h.startsWith("#/bienvenue")) viewWelcome();
