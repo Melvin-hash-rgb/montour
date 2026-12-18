@@ -193,6 +193,7 @@ install:"Installer l'application",downloadApp:"Télécharger l'application",
  closeDay:"Clore la journée",statsWaiting:"En attente",statsCalled:"Appelés",statsServed:"Servis aujourd'hui",statsAbsent:"Absents",
  error:"Un problème technique est survenu. Réessayez dans un instant.", errCodePin:"Code ou PIN incorrect.",errSession:"Session expirée. Reconnectez-vous.",errAccess:"Accès refusé ou session expirée. Reconnectez-vous.",errAccountNotFound:"Compte introuvable. Vérifiez l'email ou le numéro, ou créez un compte.",errAccountLockedMin:"Compte verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errCodeWrongLocked:"Code de sécurité incorrect. Compte verrouillé 15 minutes.",errCodeWrongAttempts:"Code de sécurité incorrect. Plus que {n} essai(s).",errAlreadyLinked:"Cet établissement est déjà lié à un autre compte.",errAccessLockedMin:"Accès verrouillé après trop d'essais. Réessayez dans {n} minute(s).",errNameShort:"Nom trop court.",errPinShort:"PIN trop court (4 chiffres minimum).",errServiceClosed:"Guichet fermé ou introuvable.",errFullNameRequired:"Votre nom complet est obligatoire.",errEmailOrPhoneRequired:"Email ou numéro de téléphone obligatoire.",errEmailInvalid:"Adresse email invalide.",errPhoneInvalid:"Numéro de téléphone invalide.",errCodeTooShort:"Code de sécurité trop court (6 caractères minimum).",errEmailExists:"Un compte existe déjà avec cet email. Connectez-vous.",errPhoneExists:"Un compte existe déjà avec ce numéro. Connectez-vous.",notFound:"Établissement introuvable. Vérifiez le code.",
 plans:"Formules",plansTitle:"Nos formules",plansP:"Choisissez la formule qui convient à votre établissement. Écrivez-nous sur WhatsApp, on active tout avec vous.",
+ plansAuto:"Prix de lancement : il augmente automatiquement quand MonTour grandit, à partir de 10 établissements inscrits, puis à partir de 20.",plansTier:"Palier actuel : {n} établissement(s) inscrit(s). Les prix ci-dessous sont ceux de ce palier.",
  planSimple:"Simple",planPremium:"Premium",perMonth:"/ mois",cameroon:"Cameroun",montreal:"Montréal",
  planSimple1:"1 établissement",planSimple2:"Guichets illimités",planSimple3:"Tickets par QR code",planSimple4:"Appel du suivant en un clic",
  planPremium1:"Plusieurs établissements",planPremium2:"Statistiques de votre file",planPremium3:"Alertes WhatsApp pour vos clients",planPremium4:"Support prioritaire",
@@ -264,6 +265,7 @@ install:"Install the app",downloadApp:"Download the app",
  closeDay:"Close the day",statsWaiting:"Waiting",statsCalled:"Called",statsServed:"Served today",statsAbsent:"Absent",
  error:"A technical problem occurred. Please try again in a moment.", errCodePin:"Wrong code or PIN.",errSession:"Session expired. Please log in again.",errAccess:"Access denied or session expired. Please log in again.",errAccountNotFound:"Account not found. Check the email or number, or create an account.",errAccountLockedMin:"Account locked after too many attempts. Try again in {n} minute(s).",errCodeWrongLocked:"Wrong security code. Account locked for 15 minutes.",errCodeWrongAttempts:"Wrong security code. {n} attempt(s) left.",errAlreadyLinked:"This business is already linked to another account.",errAccessLockedMin:"Access locked after too many attempts. Try again in {n} minute(s).",errNameShort:"Name too short.",errPinShort:"PIN too short (at least 4 digits).",errServiceClosed:"Counter closed or not found.",errFullNameRequired:"Your full name is required.",errEmailOrPhoneRequired:"Email or phone number required.",errEmailInvalid:"Invalid email address.",errPhoneInvalid:"Invalid phone number.",errCodeTooShort:"Security code too short (at least 6 characters).",errEmailExists:"An account already exists with this email. Please log in.",errPhoneExists:"An account already exists with this number. Please log in.",notFound:"Business not found. Check the code.",
 plans:"Plans",plansTitle:"Our plans",plansP:"Choose the plan that fits your business. Message us on WhatsApp and we activate everything with you.",
+ plansAuto:"Launch price: it rises automatically as MonTour grows, from 10 registered businesses, then from 20.",plansTier:"Current tier: {n} registered business(es). The prices below are this tier's prices.",
  planSimple:"Simple",planPremium:"Premium",perMonth:"/ month",cameroon:"Cameroon",montreal:"Montreal",
  planSimple1:"1 business",planSimple2:"Unlimited counters",planSimple3:"QR-code tickets",planSimple4:"Call the next in one click",
  planPremium1:"Several businesses",planPremium2:"Queue statistics",planPremium3:"WhatsApp alerts for your clients",planPremium4:"Priority support",
@@ -335,6 +337,7 @@ install:"Instalar la aplicación",downloadApp:"Descargar la aplicación",
  closeDay:"Cerrar el día",statsWaiting:"Esperando",statsCalled:"Llamados",statsServed:"Atendidos hoy",statsAbsent:"Ausentes",
  error:"Ocurrió un problema técnico. Inténtelo de nuevo en un momento.", errCodePin:"Código o PIN incorrecto.",errSession:"Sesión expirada. Inicie sesión de nuevo.",errAccess:"Acceso denegado o sesión expirada. Inicie sesión de nuevo.",errAccountNotFound:"Cuenta no encontrada. Verifique el email o el número, o cree una cuenta.",errAccountLockedMin:"Cuenta bloqueada tras demasiados intentos. Reinténtelo en {n} minuto(s).",errCodeWrongLocked:"Código de seguridad incorrecto. Cuenta bloqueada 15 minutos.",errCodeWrongAttempts:"Código de seguridad incorrecto. Quedan {n} intento(s).",errAlreadyLinked:"Este negocio ya está vinculado a otra cuenta.",errAccessLockedMin:"Acceso bloqueado tras demasiados intentos. Reinténtelo en {n} minuto(s).",errNameShort:"Nombre demasiado corto.",errPinShort:"PIN demasiado corto (mínimo 4 dígitos).",errServiceClosed:"Ventanilla cerrada o no encontrada.",errFullNameRequired:"Su nombre completo es obligatorio.",errEmailOrPhoneRequired:"Email o número de teléfono obligatorio.",errEmailInvalid:"Dirección de email inválida.",errPhoneInvalid:"Número de teléfono inválido.",errCodeTooShort:"Código de seguridad demasiado corto (mínimo 6 caracteres).",errEmailExists:"Ya existe una cuenta con este email. Inicie sesión.",errPhoneExists:"Ya existe una cuenta con este número. Inicie sesión.",notFound:"Negocio no encontrado. Verifique el código.",
 plans:"Planes",plansTitle:"Nuestros planes",plansP:"Elija el plan adecuado para su negocio. Escríbanos por WhatsApp y activamos todo con usted.",
+ plansAuto:"Precio de lanzamiento: sube automáticamente cuando MonTour crece, a partir de 10 negocios registrados, y luego a partir de 20.",plansTier:"Nivel actual: {n} negocio(s) registrado(s). Los precios de abajo son los de este nivel.",
  planSimple:"Simple",planPremium:"Premium",perMonth:"/ mes",cameroon:"Camerún",montreal:"Montreal",
  planSimple1:"1 negocio",planSimple2:"Ventanillas ilimitadas",planSimple3:"Turnos por código QR",planSimple4:"Llamar al siguiente en un clic",
  planPremium1:"Varios negocios",planPremium2:"Estadísticas de su fila",planPremium3:"Alertas WhatsApp para sus clientes",planPremium4:"Soporte prioritario",
@@ -541,7 +544,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=15" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=16" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -1293,6 +1296,30 @@ async function viewDashboard(code, pin, preloaded, token){
 const OWNER_EMAIL = "bamenmelvinjunior@gmail.com";
 const isOwnerAccount = acc => !!acc &&
   String(acc.email || "").trim().toLowerCase() === OWNER_EMAIL;
+/* Prix automatiques : le palier dépend du nombre d'établissements
+   inscrits (codes uniques via mt_search_businesses). Rien à toucher :
+   dès que MonTour atteint 10 puis 20 établissements, les prix affichés
+   et les messages WhatsApp montent tout seuls. Comptage impossible =
+   prix de lancement. */
+const PLAN_TIERS = [
+  { min: 0,  simpleCm: "10 000 FCFA", simpleCa: "80 $",
+             premiumCm: "20 000 FCFA", premiumCa: "150 $" },
+  { min: 10, simpleCm: "12 500 FCFA", simpleCa: "100 $",
+             premiumCm: "25 000 FCFA", premiumCa: "180 $" },
+  { min: 20, simpleCm: "15 000 FCFA", simpleCa: "120 $",
+             premiumCm: "30 000 FCFA", premiumCa: "220 $" }
+];
+const planTierForCount = n =>
+  PLAN_TIERS.reduce((tier, x) => (n >= x.min ? x : tier), PLAN_TIERS[0]);
+async function countBusinesses(){
+  let list = await rpc("mt_search_businesses", { p_query: "" });
+  if (!Array.isArray(list)) list = pick(list, ["businesses","results","data"]);
+  if (!Array.isArray(list)) throw new Error("count unavailable");
+  const codes = new Set();
+  for (const b of list)
+    if (b && b.code) codes.add(String(b.code).trim().toUpperCase());
+  return codes.size;
+}
 function viewPlans(){
   setNav("biz");
   const wa = (num, plan, price) =>
@@ -1308,12 +1335,25 @@ function viewPlans(){
     <a class="btn btn-blue btn-block" target="_blank" rel="noopener" style="margin-top:10px"
        href="${wa("14382217846", name, ca + " " + t("perMonth"))}">💬 ${t("chooseWhatsApp")} · ${t("montreal")} 438-221-7846</a>
   </section>`;
-  app.innerHTML = `<section class="card" style="margin-top:26px">
-      <h2>💎 ${t("plansTitle")}</h2><p class="muted">${t("plansP")}</p></section>
-    ${card(t("planSimple"), "10 000 FCFA", "80 $",
-      ["planSimple1","planSimple2","planSimple3","planSimple4"], "plan-simple")}
-    ${card(t("planPremium"), "20 000 FCFA", "150 $",
-      ["planPremium1","planPremium2","planPremium3","planPremium4"], "plan-premium")}`;
+  const render = (tier, count) => {
+    app.innerHTML = `<section class="card" style="margin-top:26px">
+        <h2>💎 ${t("plansTitle")}</h2><p class="muted">${t("plansP")}</p>
+        <p class="muted"><strong>${t("plansAuto")}</strong></p>
+        ${count === null ? "" :
+          `<p class="muted">${t("plansTier", { n: count })}</p>`}</section>
+      ${card(t("planSimple"), tier.simpleCm, tier.simpleCa,
+        ["planSimple1","planSimple2","planSimple3","planSimple4"], "plan-simple")}
+      ${card(t("planPremium"), tier.premiumCm, tier.premiumCa,
+        ["planPremium1","planPremium2","planPremium3","planPremium4"], "plan-premium")}`;
+  };
+  /* Prix de lancement d'abord, puis palier réel dès le comptage revenu. */
+  render(PLAN_TIERS[0], null);
+  countBusinesses()
+    .then(count => {
+      if ((location.hash || "").startsWith("#/formules"))
+        render(planTierForCount(count), count);
+    })
+    .catch(() => { /* comptage impossible : prix de lancement affichés */ });
 }
 async function viewPatron(){
   setNav("biz");
