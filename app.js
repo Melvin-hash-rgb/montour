@@ -350,34 +350,37 @@ $("#countryBtn").onclick = () => { renderCountries(); $("#countryPanel").classLi
 $("#countryClose").onclick = () => $("#countryPanel").classList.add("hidden");
 $("#countrySearch").oninput = e => renderCountries(e.target.value);
 
-/* ---------- PWA : téléchargement / installation ----------
-   Bouton « Télécharger l'application » toujours visible en haut,
-   sauf si MonTour est déjà installé (mode standalone). */
-let installPrompt = null;
+/* ---------- Téléchargement de l'application ----------
+   Bouton toujours visible en haut, sauf si MonTour est déjà
+   ouvert en mode standalone. Android et ordinateur : un toucher
+   télécharge directement le vrai fichier MonTour.apk. iPhone/iPad :
+   pas d'APK sur iOS, on garde le panneau d'étapes Safari. */
+const APK_URL = "https://melvin-hash-rgb.github.io/montour/MonTour.apk";
 const isStandalone = () =>
   window.matchMedia("(display-mode: standalone)").matches ||
   window.navigator.standalone === true;
+const isIOS = () =>
+  /iPhone|iPad|iPod/i.test(window.navigator.userAgent) ||
+  (window.navigator.platform === "MacIntel" &&
+   window.navigator.maxTouchPoints > 1);
 function updateInstallBtn(){
   $("#installBtn").classList.toggle("hidden", isStandalone());
 }
-window.addEventListener("beforeinstallprompt", e => { e.preventDefault();
-  installPrompt = e; updateInstallBtn(); });
 window.addEventListener("appinstalled", () => {
-  installPrompt = null;
   $("#installPanel").classList.add("hidden");
   $("#installBtn").classList.add("hidden");
 });
-$("#installBtn").onclick = async () => {
-  if (installPrompt) {
-    const promptEvent = installPrompt;
-    installPrompt = null;
-    promptEvent.prompt();
-    const choice = await promptEvent.userChoice.catch(() => null);
-    if (choice && choice.outcome === "accepted")
-      $("#installBtn").classList.add("hidden");
-  } else {
+$("#installBtn").onclick = () => {
+  if (isIOS()) {
     $("#installPanel").classList.remove("hidden");
+    return;
   }
+  const a = document.createElement("a");
+  a.href = APK_URL;
+  a.download = "MonTour.apk";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 };
 $("#installClose").onclick = () => $("#installPanel").classList.add("hidden");
 $("#installPanel").onclick = e => {
@@ -400,7 +403,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=7" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=8" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
