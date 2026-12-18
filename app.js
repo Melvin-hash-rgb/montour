@@ -447,7 +447,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=12" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=13" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -1042,17 +1042,42 @@ async function viewDashboard(code, pin, preloaded, token){
       else viewCommerceLogin(t("sessionExpired"));
       return; }
     try {
-      const d = action ? await action() : await rpcAuth("mt_dashboard_auth", "mt_dashboard",
+      if (action) await action();
+      let d = await rpcAuth("mt_dashboard_auth", "mt_dashboard",
         { p_code: code, p_pin: pin || "", p_token: token || "" });
+      d = await withServices(d);
       render(d);
     } catch(e) { toast(friendlyError(e)); clearInterval(dashTimer);
       closeDashSession();
       if (token) { clearAccount(); viewAccount(friendlyError(e), "login"); }
       else viewCommerceLogin(); }
   }
+  async function withServices(d){
+    d = (d && typeof d === "object") ? d : {};
+    const biz = d.business || d;
+    let services = Array.isArray(d.services) ? d.services : bizServices(biz);
+    if (!services.length) {
+      try {
+        const pub = await rpc("mt_business_by_code", { p_code: code });
+        if (pub && Array.isArray(pub.services)) {
+          services = pub.services;
+          d.business = Object.assign({}, pub, biz, { services });
+          return d;
+        }
+      } catch(e) {}
+    }
+    if (services.length && !bizServices(biz).length)
+      d.business = Object.assign({}, biz, { services });
+    return d;
+  }
   function render(d){
-    const biz = d.business || {}, tickets = Array.isArray(d.tickets) ? d.tickets : [];
-    const waiting = tickets.filter(x => x.status === "waiting").length;
+    const biz = d.business || d;
+    const services = Array.isArray(d.services) && d.services.length ? d.services : bizServices(biz);
+    const tickets = Array.isArray(d.tickets) ? d.tickets
+      : Array.isArray(d.queue) ? d.queue
+      : Array.isArray(biz.tickets) ? biz.tickets : [];
+    const waitingRows = tickets.filter(x => x.status === "waiting").length;
+    const waiting = waitingRows || services.reduce((n, s) => n + svcWaiting(s), 0);
     const called = tickets.filter(x => x.status === "called").length;
     app.innerHTML = `
     <section class="card" style="margin-top:26px">
@@ -1073,14 +1098,15 @@ async function viewDashboard(code, pin, preloaded, token){
         <button id="logoutBtn2" class="btn btn-red btn-small" type="button">${t("logout")}</button>` : ""}
       </div>
     </section>
-    ${bizServices(biz).map(s => {
+    ${services.map(s => {
       const rows = tickets.filter(x => pick(x, ["service_id","serviceId"]) === s.id);
       const next = rows.find(x => x.status === "waiting");
+      const canCall = !!next || svcWaiting(s) > 0;
       return `<section class="card">
         <h2>${esc(s.name)}
           <span class="badge ${svcOpen(s)?"b-green":"b-red"}">${svcOpen(s)?t("open"):t("closed")}</span></h2>
-        <button class="btn ${next?"btn-blue":""}" data-call="${s.id}" ${next?"":"disabled"}
-          type="button" style="width:100%">🔔 ${next ? `${t("callNext")} (${esc(next.label)})` : t("nobodyWaiting")}</button>
+        <button class="btn ${canCall?"btn-blue":""}" data-call="${s.id}" ${canCall?"":"disabled"}
+          type="button" style="width:100%">🔔 ${next ? `${t("callNext")} (${esc(next.label)})` : canCall ? t("callNext") : t("nobodyWaiting")}</button>
         ${rows.map(x => `<div class="queue-row">
           <span class="label">${esc(x.label)}</span>
           <span>${esc(pick(x, ["client_name","clientName","name"]) || "—")}</span>
@@ -1144,7 +1170,7 @@ async function viewDashboard(code, pin, preloaded, token){
       clearAccount(); closeDashSession(); viewAccount(null, "login"); };
   }
   setNav("biz");
-  if (preloaded) render(preloaded); else await load();
+  if (preloaded) render(await withServices(preloaded)); else await load();
   dashTimer = setInterval(() => load(), 8000);
 }
 
