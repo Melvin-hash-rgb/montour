@@ -53,7 +53,39 @@ const COUNTRIES = [
 
 /* ---------- Langues (interface) ---------- */
 const I18N = {
-fr:{install:"Installer l'application",footer:"La file d'attente, sans attendre debout.",chooseCountry:"Choisissez votre pays",
+fr:{welcomeTitle:"Bienvenue sur MonTour",welcomeP:"La file d'attente, sans attendre debout. Prenez votre ticket sur votre téléphone et revenez quand votre tour approche.",
+ ben1:"Votre ticket en quelques secondes, par QR code",ben2:"Votre place en direct, sans rester debout",ben3:"Prévenu quand votre tour approche",
+ iAmClient:"Je suis client",iAmClientP:"Prendre un ticket, suivre ma place",
+ iAmBiz:"Je suis un commerce",iAmBizP:"Gérer ma file, appeler le suivant",
+ welcomeAgain:"Revoir l'écran de bienvenue",navHome:"Accueil",navSearch:"Rechercher",navTicket:"Mon ticket",navBiz:"Commerce",
+ secTitle:"Vos données sont protégées",secBiz:"Votre compte commerce est protégé par votre code de sécurité personnel. Sans lui, personne ne peut voir vos clients ni votre file. Après plusieurs essais incorrects, l'accès se verrouille automatiquement.",
+ secClient:"Le client n'a pas de compte : il voit seulement son propre ticket, jamais ceux des autres, jamais vos données.",
+ lock:"Verrouiller",locked:"Espace commerce verrouillé. Entrez votre PIN pour rouvrir.",
+ sessionExpired:"Session expirée par sécurité. Entrez votre PIN pour continuer.",
+ pinAttempts:"PIN incorrect. Plus que {n} essai(s) avant verrouillage temporaire.",
+ pinLockedClient:"Trop d'essais. Réessayez dans {s} secondes.",
+ noTicket:"Vous n'avez pas encore de ticket. Recherchez un établissement ou scannez son QR code.",
+ noBizHere:"Aucun établissement MonTour dans cette ville pour l'instant. Recherchez un lieu ci-dessus, ou créez le vôtre.",
+ createBiz:"Créer mon établissement",haveBiz:"J'ai déjà un établissement",
+ pinStrong:"Choisissez un PIN de 6 chiffres si possible, gardez-le secret : il protège vos données et ouvre votre tableau de bord.",
+ accountTitle:"Mon compte commerce",createAccount:"Créer mon compte",loginAccount:"Se connecter",
+ fullName:"Votre nom complet",email:"Votre adresse email",phone:"Votre numéro de téléphone",
+ emailOrPhone:"Email ou numéro de téléphone (au moins un des deux)",
+ identifier:"Email ou numéro de téléphone",securityCode:"Votre code de sécurité (mot de passe)",
+ securityCodeHelp:"6 caractères minimum. Gardez-le secret : il protège votre compte et vos établissements.",
+ confirmCode:"Confirmez votre code de sécurité",codeMismatch:"Les deux codes ne sont pas identiques.",
+ haveAccount:"J'ai déjà un compte",noAccount:"Pas encore de compte ? Créez-le",
+ myBusinesses:"Mes établissements",helloName:"Bonjour {name}",logout:"Se déconnecter",
+ lockedAccount:"Compte verrouillé par sécurité. Entrez votre code pour rouvrir.",
+ unlock:"Déverrouiller",linkExisting:"Lier un établissement existant",
+ linkP:"Vous avez déjà un code et un PIN ? Liez l'établissement à votre compte.",
+ linkBtn:"Lier à mon compte",needAccountFirst:"Créez d'abord votre compte commerce : votre établissement sera lié à votre nom, votre email ou votre numéro.",
+ legacyAccess:"Accès avec code + PIN",legacyP:"Personnel ou ancien établissement sans compte : entrez avec le code et le PIN.",
+ backToAccount:"← Retour à mon compte",nameRequired:"Votre nom est obligatoire.",
+ waRequired:"Votre numéro WhatsApp est obligatoire (8 chiffres minimum).",
+ noBusinessYet:"Aucun établissement pour l'instant. Créez le premier, il sera lié à votre compte.",
+ accountCreated:"Compte créé. Bienvenue {name} !",welcomeBack:"Bon retour {name} !",
+install:"Installer l'application",footer:"La file d'attente, sans attendre debout.",chooseCountry:"Choisissez votre pays",
  hero1:"Prenez votre ticket.",hero2:"Attendez où vous voulez.",heroP:"Scannez le QR code, prenez votre ticket sur votre téléphone, voyez votre place en direct et revenez quand votre tour approche.",
  where:"Où êtes-vous ?",country:"1 · Votre pays",city:"2 · Votre ville",typeCountry:"Tapez votre pays",typeCity:"Tapez votre ville",
  usePos:"Utiliser ma position",search:"Rechercher",searchPh:"Tapez un nom : clinique, collège, salon…",
@@ -61,8 +93,8 @@ fr:{install:"Installer l'application",footer:"La file d'attente, sans attendre d
  onMonTour:"sur MonTour",places:"Établissements qui utilisent MonTour",waiting:"en attente",open:"Ouvert",closed:"Fermé",
  receive:"Vous recevez du public ?",receiveP:"Affichez votre QR code, vos clients prennent leur ticket tout seuls, vous appelez le suivant en un clic.",
  create:"Créer mon établissement",dashboard:"Ouvrir mon tableau de bord",codePh:"Code de l'établissement (ex. K7P2QX)",enter:"Entrer",
- chooseService:"Choisissez votre guichet",yourInfo:"Vos coordonnées",yourName:"Votre nom",whatsapp:"Numéro WhatsApp (optionnel)",
- waHelp:"Le numéro WhatsApp permet à l'établissement de vous prévenir quand votre tour approche.",
+ chooseService:"Choisissez votre guichet",yourInfo:"Vos coordonnées",yourName:"Votre nom",whatsapp:"Votre numéro WhatsApp",
+ waHelp:"Nom et numéro obligatoires : l'établissement vous prévient sur WhatsApp quand votre tour approche. Aucun compte à créer.",
  takeTicket:"Prendre mon ticket",nobodyAhead:"Personne devant vous : vous serez appelé très vite.",
  ahead:"personne(s) devant vous",estWait:"Attente estimée",min:"min",yourTurn:"C'est votre tour ! Présentez-vous au guichet.",
  served:"Vous avez été servi. Merci !",absent:"Vous avez été marqué absent. Reprenez un ticket si besoin.",
@@ -78,7 +110,39 @@ fr:{install:"Installer l'application",footer:"La file d'attente, sans attendre d
  closeDay:"Clore la journée",statsWaiting:"En attente",statsCalled:"Appelés",statsServed:"Servis aujourd'hui",statsAbsent:"Absents",
  error:"Une erreur est survenue. Réessayez.",notFound:"Établissement introuvable. Vérifiez le code.",
  clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
-en:{install:"Install the app",footer:"The queue, without standing in line.",chooseCountry:"Choose your country",
+en:{welcomeTitle:"Welcome to MonTour",welcomeP:"The queue, without standing in line. Take your ticket on your phone and come back when your turn approaches.",
+ ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
+ iAmClient:"I am a client",iAmClientP:"Take a ticket, follow my place",
+ iAmBiz:"I am a business",iAmBizP:"Manage my queue, call the next",
+ welcomeAgain:"See the welcome screen again",navHome:"Home",navSearch:"Search",navTicket:"My ticket",navBiz:"Business",
+ secTitle:"Your data is protected",secBiz:"Your business account is protected by your personal security code. Without it, nobody can see your clients or your queue. After several wrong attempts, access locks automatically.",
+ secClient:"Clients have no account: they only see their own ticket, never other people's, never your data.",
+ lock:"Lock",locked:"Business area locked. Enter your PIN to reopen.",
+ sessionExpired:"Session expired for security. Enter your PIN to continue.",
+ pinAttempts:"Wrong PIN. {n} attempt(s) left before temporary lock.",
+ pinLockedClient:"Too many attempts. Try again in {s} seconds.",
+ noTicket:"You have no ticket yet. Search for a place or scan its QR code.",
+ noBizHere:"No MonTour business in this city yet. Search for a place above, or create yours.",
+ createBiz:"Create my business",haveBiz:"I already have a business",
+ pinStrong:"Choose a 6-digit PIN if possible and keep it secret: it protects your data and opens your dashboard.",
+ accountTitle:"My business account",createAccount:"Create my account",loginAccount:"Log in",
+ fullName:"Your full name",email:"Your email address",phone:"Your phone number",
+ emailOrPhone:"Email or phone number (at least one of the two)",
+ identifier:"Email or phone number",securityCode:"Your security code (password)",
+ securityCodeHelp:"At least 6 characters. Keep it secret: it protects your account and your businesses.",
+ confirmCode:"Confirm your security code",codeMismatch:"The two codes do not match.",
+ haveAccount:"I already have an account",noAccount:"No account yet? Create one",
+ myBusinesses:"My businesses",helloName:"Hello {name}",logout:"Log out",
+ lockedAccount:"Account locked for security. Enter your code to reopen.",
+ unlock:"Unlock",linkExisting:"Link an existing business",
+ linkP:"Already have a code and PIN? Link the business to your account.",
+ linkBtn:"Link to my account",needAccountFirst:"First create your business account: your business will be linked to your name, email or number.",
+ legacyAccess:"Access with code + PIN",legacyP:"Staff or older business without an account: enter with the code and PIN.",
+ backToAccount:"← Back to my account",nameRequired:"Your name is required.",
+ waRequired:"Your WhatsApp number is required (at least 8 digits).",
+ noBusinessYet:"No business yet. Create the first one, it will be linked to your account.",
+ accountCreated:"Account created. Welcome {name}!",welcomeBack:"Welcome back {name}!",
+install:"Install the app",footer:"The queue, without standing in line.",chooseCountry:"Choose your country",
  hero1:"Take your ticket.",hero2:"Wait wherever you want.",heroP:"Scan the QR code, take your ticket on your phone, see your place live and come back when your turn approaches.",
  where:"Where are you?",country:"1 · Your country",city:"2 · Your city",typeCountry:"Type your country",typeCity:"Type your city",
  usePos:"Use my location",search:"Search",searchPh:"Type a name: clinic, college, salon…",
@@ -86,8 +150,8 @@ en:{install:"Install the app",footer:"The queue, without standing in line.",choo
  onMonTour:"on MonTour",places:"Places using MonTour",waiting:"waiting",open:"Open",closed:"Closed",
  receive:"Do you serve the public?",receiveP:"Display your QR code, your clients take their ticket themselves, you call the next one in one click.",
  create:"Create my business",dashboard:"Open my dashboard",codePh:"Business code (e.g. K7P2QX)",enter:"Enter",
- chooseService:"Choose your counter",yourInfo:"Your details",yourName:"Your name",whatsapp:"WhatsApp number (optional)",
- waHelp:"Your WhatsApp number lets the business warn you when your turn approaches.",
+ chooseService:"Choose your counter",yourInfo:"Your details",yourName:"Your name",whatsapp:"Your WhatsApp number",
+ waHelp:"Name and number required: the business warns you on WhatsApp when your turn approaches. No account to create.",
  takeTicket:"Take my ticket",nobodyAhead:"Nobody ahead of you: you will be called very soon.",
  ahead:"person(s) ahead of you",estWait:"Estimated wait",min:"min",yourTurn:"It's your turn! Please come to the counter.",
  served:"You have been served. Thank you!",absent:"You were marked absent. Take a new ticket if needed.",
@@ -103,7 +167,39 @@ en:{install:"Install the app",footer:"The queue, without standing in line.",choo
  closeDay:"Close the day",statsWaiting:"Waiting",statsCalled:"Called",statsServed:"Served today",statsAbsent:"Absent",
  error:"Something went wrong. Try again.",notFound:"Business not found. Check the code.",
  clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
-es:{install:"Instalar la aplicación",footer:"La fila, sin esperar de pie.",chooseCountry:"Elija su país",
+es:{welcomeTitle:"Bienvenido a MonTour",welcomeP:"La fila, sin esperar de pie. Tome su turno en su teléfono y vuelva cuando se acerque su turno.",
+ ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
+ iAmClient:"Soy cliente",iAmClientP:"Tomar un turno, seguir mi lugar",
+ iAmBiz:"Soy un negocio",iAmBizP:"Gestionar mi fila, llamar al siguiente",
+ welcomeAgain:"Ver de nuevo la pantalla de bienvenida",navHome:"Inicio",navSearch:"Buscar",navTicket:"Mi turno",navBiz:"Negocio",
+ secTitle:"Sus datos están protegidos",secBiz:"Su cuenta de negocio está protegida por su código de seguridad personal. Sin él, nadie puede ver sus clientes ni su fila. Tras varios intentos incorrectos, el acceso se bloquea automáticamente.",
+ secClient:"El cliente no tiene cuenta: solo ve su propio turno, nunca los de otros, nunca sus datos.",
+ lock:"Bloquear",locked:"Área del negocio bloqueada. Ingrese su PIN para reabrir.",
+ sessionExpired:"Sesión expirada por seguridad. Ingrese su PIN para continuar.",
+ pinAttempts:"PIN incorrecto. Quedan {n} intento(s) antes del bloqueo temporal.",
+ pinLockedClient:"Demasiados intentos. Reinténtelo en {s} segundos.",
+ noTicket:"Aún no tiene turno. Busque un lugar o escanee su código QR.",
+ noBizHere:"Aún no hay negocios MonTour en esta ciudad. Busque un lugar arriba o cree el suyo.",
+ createBiz:"Crear mi negocio",haveBiz:"Ya tengo un negocio",
+ pinStrong:"Elija un PIN de 6 dígitos si es posible y guárdelo en secreto: protege sus datos y abre su panel.",
+ accountTitle:"Mi cuenta de negocio",createAccount:"Crear mi cuenta",loginAccount:"Iniciar sesión",
+ fullName:"Su nombre completo",email:"Su dirección de email",phone:"Su número de teléfono",
+ emailOrPhone:"Email o número de teléfono (al menos uno de los dos)",
+ identifier:"Email o número de teléfono",securityCode:"Su código de seguridad (contraseña)",
+ securityCodeHelp:"Mínimo 6 caracteres. Guárdelo en secreto: protege su cuenta y sus negocios.",
+ confirmCode:"Confirme su código de seguridad",codeMismatch:"Los dos códigos no coinciden.",
+ haveAccount:"Ya tengo una cuenta",noAccount:"¿Aún sin cuenta? Créela",
+ myBusinesses:"Mis negocios",helloName:"Hola {name}",logout:"Cerrar sesión",
+ lockedAccount:"Cuenta bloqueada por seguridad. Ingrese su código para reabrir.",
+ unlock:"Desbloquear",linkExisting:"Vincular un negocio existente",
+ linkP:"¿Ya tiene un código y un PIN? Vincule el negocio a su cuenta.",
+ linkBtn:"Vincular a mi cuenta",needAccountFirst:"Primero cree su cuenta de negocio: su negocio quedará vinculado a su nombre, email o número.",
+ legacyAccess:"Acceso con código + PIN",legacyP:"Personal o negocio antiguo sin cuenta: entre con el código y el PIN.",
+ backToAccount:"← Volver a mi cuenta",nameRequired:"Su nombre es obligatorio.",
+ waRequired:"Su número de WhatsApp es obligatorio (mínimo 8 dígitos).",
+ noBusinessYet:"Aún ningún negocio. Cree el primero, quedará vinculado a su cuenta.",
+ accountCreated:"Cuenta creada. ¡Bienvenido {name}!",welcomeBack:"¡Bienvenido de nuevo {name}!",
+install:"Instalar la aplicación",footer:"La fila, sin esperar de pie.",chooseCountry:"Elija su país",
  hero1:"Tome su turno.",hero2:"Espere donde quiera.",heroP:"Escanee el código QR, tome su turno en su teléfono, vea su lugar en directo y vuelva cuando se acerque su turno.",
  where:"¿Dónde está usted?",country:"1 · Su país",city:"2 · Su ciudad",typeCountry:"Escriba su país",typeCity:"Escriba su ciudad",
  usePos:"Usar mi ubicación",search:"Buscar",searchPh:"Escriba un nombre: clínica, colegio, salón…",
@@ -111,8 +207,8 @@ es:{install:"Instalar la aplicación",footer:"La fila, sin esperar de pie.",choo
  onMonTour:"en MonTour",places:"Lugares que usan MonTour",waiting:"esperando",open:"Abierto",closed:"Cerrado",
  receive:"¿Atiende al público?",receiveP:"Muestre su código QR, sus clientes toman su turno solos, usted llama al siguiente en un clic.",
  create:"Crear mi negocio",dashboard:"Abrir mi panel",codePh:"Código del negocio (ej. K7P2QX)",enter:"Entrar",
- chooseService:"Elija su ventanilla",yourInfo:"Sus datos",yourName:"Su nombre",whatsapp:"Número de WhatsApp (opcional)",
- waHelp:"Su WhatsApp permite al negocio avisarle cuando se acerque su turno.",
+ chooseService:"Elija su ventanilla",yourInfo:"Sus datos",yourName:"Su nombre",whatsapp:"Su número de WhatsApp",
+ waHelp:"Nombre y número obligatorios: el negocio le avisa por WhatsApp cuando se acerque su turno. Sin crear cuenta.",
  takeTicket:"Tomar mi turno",nobodyAhead:"Nadie delante de usted: le llamarán muy pronto.",
  ahead:"persona(s) delante de usted",estWait:"Espera estimada",min:"min",yourTurn:"¡Es su turno! Acérquese a la ventanilla.",
  served:"Ya fue atendido. ¡Gracias!",absent:"Fue marcado ausente. Tome otro turno si lo necesita.",
@@ -152,7 +248,21 @@ async function rpc(fn, args){
     body: JSON.stringify(args || {}) });
   const data = await r.json().catch(() => null);
   if (!r.ok) throw new Error((data && (data.message || data.hint)) || t("error"));
+  if (data && data.error) throw new Error(data.error);
   return data;
+}
+/* Tableau de bord : session compte si token, sinon code+PIN.
+   Repli sur les anciennes RPC PIN si le SQL v3 n'est pas encore recollé. */
+async function rpcAuth(fn, legacyFn, args){
+  try { return await rpc(fn, args); }
+  catch(e) {
+    if (!args.p_token && legacyFn &&
+        /mt_\w+_auth|schema cache|Could not find/i.test(e.message || "")) {
+      const { p_token, ...rest } = args;
+      return rpc(legacyFn, rest);
+    }
+    throw e;
+  }
 }
 async function osmSearch(q, near){
   const p = new URLSearchParams({ q, format:"jsonv2", limit:"8", addressdetails:"1",
@@ -164,6 +274,43 @@ async function osmSearch(q, near){
   return r.json();
 }
 const debounce = (fn, ms=350) => { let h; return (...a) => { clearTimeout(h); h=setTimeout(()=>fn(...a), ms); }; };
+
+
+/* ---------- Session commerce (sécurité) ----------
+   Le PIN n'est JAMAIS enregistré sur le téléphone : il vit seulement
+   en mémoire, le temps de l'onglet ouvert. 30 min sans toucher
+   l'écran = session expirée, PIN redemandé. */
+let dashSession = null; // {code, pin, token, lastTouch}
+let account = JSON.parse(localStorage.getItem("montour-account") || "null");
+let accountLocked = false;
+let accountLastTouch = Date.now();
+function saveAccount(token, acc){
+  account = { token, name: acc.name, email: acc.email || "", phone: acc.phone || "" };
+  localStorage.setItem("montour-account", JSON.stringify(account));
+  accountLocked = false; accountLastTouch = Date.now();
+}
+function clearAccount(){
+  account = null; accountLocked = false;
+  localStorage.removeItem("montour-account");
+}
+function accountIdleExpired(){
+  return account && !accountLocked &&
+    (Date.now() - accountLastTouch >= SESSION_IDLE_MS);
+}
+const SESSION_IDLE_MS = 30 * 60 * 1000;
+function openDashSession(code, pin, token){
+  dashSession = { code, pin: pin || "", token: token || "", lastTouch: Date.now() };
+  localStorage.setItem("montour-dash-code", code); // le code seul, jamais le PIN
+}
+function closeDashSession(){ dashSession = null; }
+function dashSessionValid(){
+  return dashSession && (Date.now() - dashSession.lastTouch < SESSION_IDLE_MS);
+}
+["pointerdown","keydown"].forEach(ev =>
+  document.addEventListener(ev, () => {
+    if (dashSession) dashSession.lastTouch = Date.now();
+    accountLastTouch = Date.now();
+  }, true));
 
 /* ---------- Sélecteur de pays ---------- */
 function renderCountries(filter=""){
@@ -180,7 +327,7 @@ function renderCountries(filter=""){
     const c = COUNTRIES.find(x => x.code === b.dataset.country);
     state.countryCode = c.code; state.country = c.name; lang = I18N[c.lang] ? c.lang : lang;
     state.lang = lang; save(); applyLang();
-    $("#countryPanel").classList.add("hidden"); route();
+    $("#countryPanel").classList.add("hidden"); renderNav(); route();
   });
 }
 $("#countryBtn").onclick = () => { renderCountries(); $("#countryPanel").classList.remove("hidden");
@@ -205,6 +352,52 @@ const TYPE_CHIPS = [["clinic","🏥","#2ecc71"],["school","🎓","#2e86ff"],["of
   ["salon","💇","#ef5da8"],["garage","🔧","#f39c12"],["shop","🛍️","#17c3d6"]];
 const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau / Administration",
   salon:"Salon",garage:"Garage",shop:"Commerce",other:"Autre"};
+
+
+/* ---------- Bienvenue ---------- */
+function viewWelcome(){
+  app.innerHTML = `
+  <section class="welcome">
+    <img class="welcome-logo" src="icons/icon-192.png" alt="MonTour">
+    <div class="strip"></div>
+    <h1>${t("welcomeTitle")}</h1>
+    <p class="welcome-p">${t("welcomeP")}</p>
+    <ul class="benefits">
+      <li><span class="ben-ic" style="background:var(--green)">🎟️</span>${t("ben1")}</li>
+      <li><span class="ben-ic" style="background:var(--blue)">👀</span>${t("ben2")}</li>
+      <li><span class="ben-ic" style="background:var(--orange)">🔔</span>${t("ben3")}</li>
+    </ul>
+    <button id="wClient" class="choice choice-client" type="button">
+      <span class="choice-ic">🙋</span><span><strong>${t("iAmClient")}</strong>
+      <small>${t("iAmClientP")}</small></span><span class="choice-arrow">›</span></button>
+    <button id="wBiz" class="choice choice-biz" type="button">
+      <span class="choice-ic">🏪</span><span><strong>${t("iAmBiz")}</strong>
+      <small>${t("iAmBizP")}</small></span><span class="choice-arrow">›</span></button>
+    <div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
+      <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>
+  </section>`;
+  const done = hash => { state.welcomed = true; save(); location.hash = hash; route(); };
+  $("#wClient").onclick = () => done("#/");
+  $("#wBiz").onclick = () => done("#/commerce");
+  setNav("");
+}
+function securityCard(){
+  return `<div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
+    <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>`;
+}
+/* ---------- Navigation du bas ---------- */
+function setNav(active){
+  document.querySelectorAll("#bottomNav [data-nav]").forEach(a =>
+    a.classList.toggle("active", a.dataset.nav === active));
+}
+function renderNav(){
+  const nav = $("#bottomNav");
+  nav.innerHTML = `
+    <a href="#/" data-nav="home"><span>🏠</span>${t("navHome")}</a>
+    <a href="#/recherche" data-nav="search"><span>🔍</span>${t("navSearch")}</a>
+    <a href="#/monticket" data-nav="ticket"><span>🎟️</span>${t("navTicket")}</a>
+    <a href="#/commerce" data-nav="biz"><span>🏪</span>${t("navBiz")}</a>`;
+}
 
 function viewSetup(prefill = {}){
   app.innerHTML = `
@@ -266,7 +459,8 @@ function viewSetup(prefill = {}){
   function viewSetupRefreshTexts(){ /* les libellés se rafraîchissent au prochain rendu */ }
 }
 
-async function viewHome(){
+async function viewHome(focusSearch){
+  setNav(focusSearch ? "search" : "home");
   if (!state.city) return viewSetup();
   app.innerHTML = `
   <section class="hero"><div class="strip"></div>
@@ -291,7 +485,8 @@ async function viewHome(){
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn btn-light" href="#/creer">${t("create")}</a>
       <a class="btn btn-outline" href="#/commerce">${t("dashboard")}</a>
-    </div></section>`;
+    </div></section>
+  <p class="center"><a href="#/bienvenue" style="color:var(--muted)">👋 ${t("welcomeAgain")}</a></p>`;
   $("#changeCity").onclick = e => { e.preventDefault(); viewSetup(); };
   $("#codeBtn").onclick = () => { const c = $("#codeInput").value.trim().toUpperCase();
     if (c) location.hash = "#/e/" + c; };
@@ -301,7 +496,7 @@ async function viewHome(){
         <span style="font-size:22px">🏢</span><span><strong>${esc(b.name)}</strong><br>
         <span class="muted">${esc(b.type)} · 📍 ${esc(b.city)}</span></span>
         <span class="badge b-green" style="margin-left:auto">🎟️ ${t("onMonTour")}</span></button>`).join("")
-      : `<p class="muted">—</p>`;
+      : `<div class="empty"><div class="empty-ic">🏙️</div><p>${t("noBizHere")}</p></div>`;
     document.querySelectorAll("[data-code]").forEach(b =>
       b.onclick = () => location.hash = "#/e/" + b.dataset.code);
   }).catch(() => { $("#bizList").innerHTML = `<p class="muted">${t("error")}</p>`; });
@@ -333,6 +528,7 @@ async function viewHome(){
     });
   }
   si.oninput = debounce(() => doSearch(si.value));
+  if (focusSearch) setTimeout(() => si.focus(), 60);
   document.querySelectorAll("[data-chip]").forEach(ch =>
     ch.onclick = () => { si.value = t(ch.dataset.chip); doSearch(TYPE_LABELS[ch.dataset.chip]); si.focus(); });
 }
@@ -377,10 +573,10 @@ async function viewBusiness(code){
           · ⏱ ~${s.avg_minutes} ${t("min")}/personne</div></div>`).join("")}
       <h3>2 · ${t("yourInfo")}</h3>
       <label>${t("yourName")}</label>
-      <input id="clientName" class="input" value="${esc(state.clientName || "")}" autocomplete="name">
+      <input id="clientName" class="input" value="${esc(state.clientName || "")}" autocomplete="name" required>
       <label>${t("whatsapp")}</label>
       <input id="clientWa" class="input" type="tel" placeholder="${esc(c ? c.wa : "")}"
-        value="${esc(state.clientWa || "")}" autocomplete="tel">
+        value="${esc(state.clientWa || "")}" autocomplete="tel" required>
       <p class="muted">${t("waHelp")}</p>
       <button id="takeBtn" class="btn btn-gold btn-block" type="button">🎟️ ${t("takeTicket")}</button>
     </section>`;
@@ -388,6 +584,9 @@ async function viewBusiness(code){
       el.onclick = () => { selected = el.dataset.service; render(); });
     $("#takeBtn").onclick = async () => {
       const name = $("#clientName").value.trim(), wa = $("#clientWa").value.trim();
+      if (name.length < 2) { toast(t("nameRequired")); $("#clientName").focus(); return; }
+      if (wa.replace(/[^0-9]/g, "").length < 8) {
+        toast(t("waRequired")); $("#clientWa").focus(); return; }
       state.clientName = name; state.clientWa = wa; save();
       $("#takeBtn").disabled = true;
       try {
@@ -403,6 +602,7 @@ async function viewBusiness(code){
 
 let ticketTimer = null;
 async function viewTicket(secret){
+  setNav("ticket");
   clearInterval(ticketTimer);
   async function refresh(){
     let s;
@@ -430,6 +630,142 @@ async function viewTicket(secret){
   ticketTimer = setInterval(refresh, 5000);
 }
 
+
+/* ---------- Compte commerce ---------- */
+function viewAccount(msg, mode){
+  mode = mode || "login";
+  const c = COUNTRIES.find(x => x.code === state.countryCode);
+  const isReg = mode === "register";
+  app.innerHTML = `<section class="card" style="margin-top:26px">
+    <h2>🏪 ${t("accountTitle")}</h2>
+    ${msg ? `<p class="lock-msg">🔒 ${esc(msg)}</p>` : ""}
+    <div class="tabs">
+      <button id="tabLogin" class="tab ${isReg ? "" : "active"}" type="button">${t("loginAccount")}</button>
+      <button id="tabRegister" class="tab ${isReg ? "active" : ""}" type="button">${t("createAccount")}</button>
+    </div>
+    ${isReg ? `
+    <label>${t("fullName")} *</label>
+    <input id="accName" class="input" autocomplete="name" required>
+    <p class="muted" style="margin:2px 0 8px">${t("emailOrPhone")}</p>
+    <label>${t("email")}</label>
+    <input id="accEmail" class="input" type="email" autocomplete="email" placeholder="vous@exemple.com">
+    <label>${t("phone")}</label>
+    <input id="accPhone" class="input" type="tel" autocomplete="tel"
+      placeholder="${esc(c ? c.wa : "")}">
+    <label>${t("securityCode")} *</label>
+    <input id="accPass" class="input" type="password" autocomplete="new-password">
+    <label>${t("confirmCode")} *</label>
+    <input id="accPass2" class="input" type="password" autocomplete="new-password">
+    <p class="muted">🔒 ${t("securityCodeHelp")}</p>
+    <button id="accBtn" class="btn btn-gold btn-block" type="button">✓ ${t("createAccount")}</button>`
+    : `
+    <label>${t("identifier")} *</label>
+    <input id="accIdent" class="input" autocomplete="username"
+      value="${esc(account ? (account.email || account.phone || "") : "")}">
+    <label>${t("securityCode")} *</label>
+    <input id="accPass" class="input" type="password" autocomplete="current-password">
+    <button id="accBtn" class="btn btn-gold btn-block" type="button">🔓 ${t("loginAccount")}</button>`}
+    <p class="center" style="margin-top:14px">
+      <a href="#" id="legacyLink">🔑 ${t("legacyAccess")}</a></p>
+    <p class="muted center">${t("legacyP")}</p>
+    ${securityCard()}
+  </section>`;
+  setNav("biz");
+  $("#tabLogin").onclick = () => viewAccount(msg, "login");
+  $("#tabRegister").onclick = () => viewAccount(msg, "register");
+  $("#legacyLink").onclick = e => { e.preventDefault(); viewCommerceLogin(); };
+  $("#accBtn").onclick = async () => {
+    const btn = $("#accBtn"); btn.disabled = true;
+    try {
+      let r;
+      if (isReg) {
+        if ($("#accPass").value !== $("#accPass2").value)
+          throw new Error(t("codeMismatch"));
+        r = await rpc("mt_account_register", {
+          p_full_name: $("#accName").value.trim(),
+          p_email: $("#accEmail").value.trim(),
+          p_phone: $("#accPhone").value.trim(),
+          p_password: $("#accPass").value });
+        saveAccount(r.token, r.account);
+        toast(t("accountCreated", { name: r.account.name }));
+      } else {
+        r = await rpc("mt_account_login", {
+          p_identifier: $("#accIdent").value.trim(),
+          p_password: $("#accPass").value });
+        saveAccount(r.token, r.account);
+        toast(t("welcomeBack", { name: r.account.name }));
+      }
+      viewAccountHome(r.account);
+    } catch(e) { toast(e.message || t("error")); btn.disabled = false; }
+  };
+}
+function viewAccountHome(acc){
+  const businesses = acc.businesses || [];
+  app.innerHTML = `<section class="card" style="margin-top:26px">
+    <h2>👋 ${t("helloName", { name: esc(acc.name) })}</h2>
+    <p class="muted">${esc(acc.email || "")}${acc.email && acc.phone ? " · " : ""}${esc(acc.phone || "")}</p>
+    <h3>${t("myBusinesses")}</h3>
+    ${businesses.length ? businesses.map(b => `
+      <button class="suggestion" data-open-biz="${esc(b.code)}"
+        style="border:1px solid #edf1fa;border-radius:12px;margin:6px 0">
+        <span style="font-size:22px">🏪</span>
+        <span><strong>${esc(b.name)}</strong><br>
+        <span class="muted">${esc(b.type)} · 📍 ${esc(b.city)} · ${esc(b.code)}</span></span>
+        <span class="badge b-green" style="margin-left:auto">${t("dashboard")}</span></button>`).join("")
+      : `<div class="empty"><div class="empty-ic">🏪</div><p>${t("noBusinessYet")}</p></div>`}
+    <a class="btn btn-gold btn-block" href="#/creer" style="margin-top:12px">+ ${t("createBiz")}</a>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+      <button id="lockAccBtn" class="btn btn-orange btn-small" type="button">🔒 ${t("lock")}</button>
+      <button id="logoutBtn" class="btn btn-red btn-small" type="button">${t("logout")}</button>
+    </div>
+  </section>
+  <section class="card">
+    <h2>🔗 ${t("linkExisting")}</h2><p class="muted">${t("linkP")}</p>
+    <label>${t("yourCode")}</label>
+    <input id="linkCode" class="input" style="text-transform:uppercase">
+    <label>${t("pin")}</label>
+    <input id="linkPin" class="input" type="password" inputmode="numeric">
+    <button id="linkBtn" class="btn btn-blue btn-block" type="button">${t("linkBtn")}</button>
+  </section>
+  ${securityCard()}`;
+  setNav("biz");
+  document.querySelectorAll("[data-open-biz]").forEach(b => b.onclick = () => {
+    openDashSession(b.dataset.openBiz, "", account.token);
+    viewDashboard(b.dataset.openBiz, "", null, account.token);
+  });
+  $("#lockAccBtn").onclick = () => { accountLocked = true; closeDashSession();
+    viewAccount(t("lockedAccount"), "login"); };
+  $("#logoutBtn").onclick = async () => {
+    try { await rpc("mt_account_logout", { p_token: account.token }); } catch(e) {}
+    clearAccount(); closeDashSession(); viewAccount(null, "login");
+  };
+  $("#linkBtn").onclick = async () => {
+    const btn = $("#linkBtn"); btn.disabled = true;
+    try {
+      const r = await rpc("mt_link_business", { p_token: account.token,
+        p_code: $("#linkCode").value.trim().toUpperCase(),
+        p_pin: $("#linkPin").value });
+      toast("✓"); viewAccountHome(r.account);
+    } catch(e) { toast(e.message || t("error")); btn.disabled = false; }
+  };
+}
+async function viewCommerceEntry(){
+  setNav("biz");
+  if (account && accountLocked) return viewAccount(t("lockedAccount"), "login");
+  if (accountIdleExpired()) { accountLocked = true; closeDashSession();
+    return viewAccount(t("lockedAccount"), "login"); }
+  if (!account) return viewAccount(null, "login");
+  app.innerHTML = `<section class="card" style="margin-top:26px"><p class="muted">…</p></section>`;
+  try {
+    const r = await rpc("mt_account_me", { p_token: account.token });
+    saveAccount(account.token, r.account);
+    viewAccountHome(r.account);
+  } catch(e) {
+    clearAccount();
+    viewAccount(e.message || t("sessionExpired"), "login");
+  }
+}
+
 function viewCreate(){
   const pre = JSON.parse(sessionStorage.getItem("montour-prefill") || "{}");
   const c = COUNTRIES.find(x => x.code === state.countryCode);
@@ -450,7 +786,7 @@ function viewCreate(){
     <textarea id="bizServices" class="input" rows="3">Accueil</textarea>
     <label>${t("pin")}</label>
     <input id="bizPin" class="input" type="password" inputmode="numeric" autocomplete="new-password">
-    <p class="muted">${t("pinHelp")}</p>
+    <p class="muted">🔒 ${t("pinStrong")}</p>
     <button id="createBtn" class="btn btn-gold btn-block" type="button">${t("createBtn")}</button>
   </section>`;
   $("#createBtn").onclick = async () => {
@@ -458,13 +794,13 @@ function viewCreate(){
       .map(name => ({ name, avg_minutes: 10 }));
     $("#createBtn").disabled = true;
     try {
-      const r = await rpc("mt_create_business", {
+      const r = await rpc("mt_create_business_for_account", {
+        p_token: account.token,
         p_name: $("#bizName").value.trim(), p_type: $("#bizType").value,
         p_city: $("#bizCity").value.trim(), p_country: $("#bizCountry").value.trim(),
         p_whatsapp: $("#bizWa").value.trim(), p_pin: $("#bizPin").value,
         p_services: services });
-      sessionStorage.setItem("montour-dash",
-        JSON.stringify({ code: r.code, pin: $("#bizPin").value }));
+      openDashSession(r.code, $("#bizPin").value, account.token);
       viewCreated(r.code, $("#bizName").value.trim());
     } catch(e) { toast(e.message || t("error")); $("#createBtn").disabled = false; }
   };
@@ -546,30 +882,73 @@ BT /F1 11 Tf 60 160 Td (${escPdf(link)}) Tj ET`;
 }
 
 let dashTimer = null;
-function viewCommerceLogin(){
-  const saved = JSON.parse(sessionStorage.getItem("montour-dash") || "{}");
+function viewCommerceLogin(msg){
+  const savedCode = localStorage.getItem("montour-dash-code") || "";
+  const lockUntil = +(localStorage.getItem("montour-pin-lock") || 0);
   app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>🏪 ${t("login")}</h2>
+    ${msg ? `<p class="lock-msg">🔒 ${esc(msg)}</p>` : ""}
     <label>${t("yourCode")}</label>
-    <input id="dashCode" class="input" style="text-transform:uppercase" value="${esc(saved.code || "")}">
+    <input id="dashCode" class="input" style="text-transform:uppercase" value="${esc(savedCode)}"
+      autocomplete="off">
     <label>${t("pin")}</label>
-    <input id="dashPin" class="input" type="password" inputmode="numeric" value="${esc(saved.pin || "")}">
-    <button id="dashBtn" class="btn btn-gold btn-block" type="button">${t("loginBtn")}</button>
+    <input id="dashPin" class="input" type="password" inputmode="numeric"
+      autocomplete="current-password" placeholder="••••••">
+    <button id="dashBtn" class="btn btn-gold btn-block" type="button">🔓 ${t("loginBtn")}</button>
+    <p class="center" style="margin-top:14px"><a href="#/commerce">${t("backToAccount")}</a></p>
+    ${securityCard()}
   </section>`;
-  $("#dashBtn").onclick = () => {
+  setNav("biz");
+  const btn = $("#dashBtn");
+  function applyLock(){
+    const left = Math.ceil((+(localStorage.getItem("montour-pin-lock") || 0) - Date.now()) / 1000);
+    if (left > 0) { btn.disabled = true;
+      btn.textContent = "🔒 " + t("pinLockedClient", { s: left });
+      setTimeout(applyLock, 1000);
+    } else if (btn.disabled) { btn.disabled = false; btn.textContent = "🔓 " + t("loginBtn"); }
+  }
+  applyLock();
+  btn.onclick = async () => {
     const code = $("#dashCode").value.trim().toUpperCase(), pin = $("#dashPin").value;
-    sessionStorage.setItem("montour-dash", JSON.stringify({ code, pin }));
-    viewDashboard(code, pin);
+    if (!code || !pin) return;
+    btn.disabled = true;
+    try {
+      const d = await rpcAuth("mt_dashboard_auth", "mt_dashboard",
+        { p_code: code, p_pin: pin, p_token: "" });
+      localStorage.removeItem("montour-pin-fails");
+      localStorage.removeItem("montour-pin-lock");
+      openDashSession(code, pin);
+      viewDashboard(code, pin, d);
+    } catch(e) {
+      const fails = (+(localStorage.getItem("montour-pin-fails") || 0)) + 1;
+      localStorage.setItem("montour-pin-fails", fails);
+      if (fails >= 5) {
+        localStorage.setItem("montour-pin-lock", Date.now() + 60000);
+        localStorage.setItem("montour-pin-fails", 0);
+      }
+      toast(fails >= 5 ? t("pinLockedClient", { s: 60 })
+                       : (e.message || t("pinAttempts", { n: 5 - fails })));
+      $("#dashPin").value = "";
+      btn.disabled = false; applyLock();
+    }
   };
-  if (saved.code && saved.pin) viewDashboard(saved.code, saved.pin);
 }
-async function viewDashboard(code, pin){
+async function viewDashboard(code, pin, preloaded, token){
   clearInterval(dashTimer);
   async function load(action){
+    if (!dashSessionValid() || accountIdleExpired()) {
+      clearInterval(dashTimer); closeDashSession();
+      if (token) { accountLocked = true; viewAccount(t("lockedAccount"), "login"); }
+      else viewCommerceLogin(t("sessionExpired"));
+      return; }
     try {
-      const d = action ? await action() : await rpc("mt_dashboard", { p_code: code, p_pin: pin });
+      const d = action ? await action() : await rpcAuth("mt_dashboard_auth", "mt_dashboard",
+        { p_code: code, p_pin: pin || "", p_token: token || "" });
       render(d);
-    } catch(e) { toast(e.message || t("error")); clearInterval(dashTimer); viewCommerceLogin(); }
+    } catch(e) { toast(e.message || t("error")); clearInterval(dashTimer);
+      closeDashSession();
+      if (token) { clearAccount(); viewAccount(e.message, "login"); }
+      else viewCommerceLogin(); }
   }
   function render(d){
     const biz = d.business, tickets = d.tickets || [];
@@ -589,6 +968,9 @@ async function viewDashboard(code, pin){
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <button id="posterBtn" class="btn btn-blue btn-small" type="button">🖨️ ${t("poster")}</button>
         <button id="closeDayBtn" class="btn btn-red btn-small" type="button">${t("closeDay")}</button>
+        <button id="lockBtn" class="btn btn-orange btn-small" type="button">🔒 ${t("lock")}</button>
+        ${token ? `<button id="myBizBtn" class="btn btn-blue btn-small" type="button">🏪 ${t("myBusinesses")}</button>
+        <button id="logoutBtn2" class="btn btn-red btn-small" type="button">${t("logout")}</button>` : ""}
       </div>
     </section>
     ${biz.services.map(s => {
@@ -625,26 +1007,43 @@ async function viewDashboard(code, pin){
           style="background:var(--violet);color:#fff">+ ${t("add")}</button>
       </div></section>`;
     document.querySelectorAll("[data-call]").forEach(b => b.onclick = () =>
-      load(() => rpc("mt_call_next", { p_code: code, p_pin: pin, p_service: b.dataset.call })));
+      load(() => rpcAuth("mt_call_next_auth", "mt_call_next",
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_service: b.dataset.call })));
     document.querySelectorAll("[data-set]").forEach(b => b.onclick = () => {
       const [id, status] = b.dataset.set.split(":");
-      load(() => rpc("mt_set_ticket", { p_code: code, p_pin: pin, p_ticket: id, p_status: status })); });
+      load(() => rpcAuth("mt_set_ticket_auth", "mt_set_ticket",
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_ticket: id, p_status: status })); });
     document.querySelectorAll("[data-addwalkin]").forEach(b => b.onclick = () => {
       const input = document.querySelector(`[data-walkin="${b.dataset.addwalkin}"]`);
-      load(() => rpc("mt_add_walkin", { p_code: code, p_pin: pin,
-        p_service: b.dataset.addwalkin, p_name: input.value.trim() })); });
+      load(() => rpcAuth("mt_add_walkin_auth", "mt_add_walkin",
+        { p_code: code, p_pin: pin || "", p_token: token || "",
+          p_service: b.dataset.addwalkin, p_name: input.value.trim() })); });
     document.querySelectorAll("[data-toggle]").forEach(b => b.onclick = () =>
-      load(() => rpc("mt_manage_service", { p_code: code, p_pin: pin, p_action: "toggle",
-        p_service: b.dataset.toggle, p_name: "" })));
+      load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "toggle",
+          p_service: b.dataset.toggle, p_name: "" })));
     $("#addServiceBtn").onclick = () =>
-      load(() => rpc("mt_manage_service", { p_code: code, p_pin: pin, p_action: "add",
-        p_service: null, p_name: $("#newService").value.trim() }));
+      load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "add",
+          p_service: null, p_name: $("#newService").value.trim() }));
     $("#closeDayBtn").onclick = () => { if (confirm(t("closeDay") + " ?"))
-      load(() => rpc("mt_manage_service", { p_code: code, p_pin: pin, p_action: "close_day",
-        p_service: null, p_name: "" })); };
+      load(() => rpcAuth("mt_manage_service_auth", "mt_manage_service",
+        { p_code: code, p_pin: pin || "", p_token: token || "", p_action: "close_day",
+          p_service: null, p_name: "" })); };
     $("#posterBtn").onclick = () => viewCreated(code, biz.name);
+    $("#lockBtn").onclick = () => { clearInterval(dashTimer); closeDashSession();
+      if (token) { accountLocked = true; viewAccount(t("lockedAccount"), "login"); }
+      else viewCommerceLogin(t("locked")); };
+    const myBiz = $("#myBizBtn");
+    if (myBiz) myBiz.onclick = () => { clearInterval(dashTimer);
+      closeDashSession(); viewCommerceEntry(); };
+    const lo2 = $("#logoutBtn2");
+    if (lo2) lo2.onclick = async () => { clearInterval(dashTimer);
+      try { await rpc("mt_account_logout", { p_token: token }); } catch(e) {}
+      clearAccount(); closeDashSession(); viewAccount(null, "login"); };
   }
-  await load();
+  setNav("biz");
+  if (preloaded) render(preloaded); else await load();
   dashTimer = setInterval(() => load(), 8000);
 }
 
@@ -654,14 +1053,32 @@ function route(){
   const h = location.hash || "#/";
   const mBiz = h.match(/^#\/e\/([A-Za-z0-9]+)/);
   const mTicket = h.match(/^#\/ticket\/([0-9a-f-]{36})/i);
-  if (mBiz) viewBusiness(mBiz[1].toUpperCase());
+  if (mBiz) { setNav("home"); viewBusiness(mBiz[1].toUpperCase()); }
   else if (mTicket) viewTicket(mTicket[1]);
-  else if (h.startsWith("#/creer")) viewCreate();
-  else if (h.startsWith("#/commerce")) viewCommerceLogin();
-  else if (h.startsWith("#/lieu")) viewPlace();
+  else if (h.startsWith("#/bienvenue")) viewWelcome();
+  else if (h.startsWith("#/creer")) { setNav("biz");
+    if (account && !accountLocked && !accountIdleExpired()) viewCreate();
+    else viewAccount(t("needAccountFirst"), "register"); }
+  else if (h.startsWith("#/commerce") || h.startsWith("#/compte")) {
+    if (dashSessionValid() && !accountIdleExpired())
+      viewDashboard(dashSession.code, dashSession.pin, null, dashSession.token);
+    else { closeDashSession(); viewCommerceEntry(); }
+  }
+  else if (h.startsWith("#/lieu")) { setNav("search"); viewPlace(); }
+  else if (h.startsWith("#/recherche")) viewHome(true);
+  else if (h.startsWith("#/monticket")) {
+    const secret = localStorage.getItem("montour-ticket");
+    if (secret) viewTicket(secret);
+    else { setNav("ticket");
+      app.innerHTML = `<section class="card center" style="margin-top:26px">
+        <div class="empty"><div class="empty-ic">🎟️</div><p>${t("noTicket")}</p>
+        <a class="btn btn-blue" href="#/recherche">🔍 ${t("navSearch")}</a></div></section>`; }
+  }
+  else if (!state.welcomed) viewWelcome();   // première visite : bienvenue d'abord
   else viewHome();
   window.scrollTo(0, 0);
 }
 window.addEventListener("hashchange", route);
 applyLang();
+renderNav();
 route();
