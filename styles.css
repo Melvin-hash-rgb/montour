@@ -534,3 +534,11 @@ select.input option{background:#12234a;color:#fff}
 .intro-main-btn{padding:15px 20px;font-size:17px;border-radius:18px}
 .intro-actions .btn{padding:13px 12px;font-size:15.5px}
 .btn-light{background:linear-gradient(135deg,#e3edff,#c9dcff);color:#5b21b6}
+
+/* ===== v25 : Accueil et Rechercher séparés =====
+   Accueil = présentation, personnage, avantages, partage, téléchargement.
+   Rechercher = barre de recherche, catégories, établissements. */
+.home-actions{display:grid;gap:10px;margin-top:14px}
+.home-actions .share-box{margin-top:0}
+.hero .benefits{max-width:520px}
+.search-title{margin:10px 0 6px}
