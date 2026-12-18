@@ -131,7 +131,7 @@ const COUNTRIES = [
 
 /* ---------- Langues (interface) ---------- */
 const I18N = {
-fr:{intro1Title:"Bienvenue dans MonTour",intro1P:"Plus jamais une longue file d'attente. Cette application est pour vous.",introNext:"Suivant",introSkip:"Passer",introSkipAll:"Passer l'introduction",introBack:"Retour",introStart:"Commencer",intro2Title:"Connectez-vous ou inscrivez-vous",intro2P:"Mettez directement vos informations, sans mot de passe. Elles restent sur votre téléphone et rempliront vos tickets automatiquement.",intro2Note:"🔒 Aucun mot de passe. Vos informations restent sur ce téléphone.",intro3Title:"Comment ça marche ?",intro3P:"Trois étapes simples, et vous attendez où vous voulez.",step1Title:"Scannez le QR code",step1P:"À l'accueil de la clinique ou du commerce, scannez le QR code MonTour avec votre téléphone.",step2Title:"Voyez votre place en direct",step2P:"Prenez votre ticket et suivez votre place dans la file, sans rester debout.",step3Title:"Soyez appelé à votre tour",step3P:"Quand votre tour approche, MonTour vous prévient. Présentez-vous simplement au guichet.",intro4P:"Choisissez comment vous allez utiliser MonTour. Vous pourrez toujours changer plus tard.",welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:"Qui êtes-vous ?",cabinet:"Cabinets",welcomeP:"Votre ticket d'attente, sans faire la queue. Prenez votre place depuis votre téléphone, suivez la file en direct et revenez quand votre tour approche.",
+fr:{addPhoto:"Ajouter ma photo",changePhoto:"Changer ma photo",removePhoto:"Retirer",photoOptional:"Photo facultative, si vous voulez. Elle reste sur votre téléphone.",photoError:"Cette image n'a pas pu être lue. Essayez une autre photo.",intro1Title:"Bienvenue dans MonTour",intro1P:"Plus jamais une longue file d'attente. Cette application est pour vous.",introNext:"Suivant",introSkip:"Passer",introSkipAll:"Passer l'introduction",introBack:"Retour",introStart:"Commencer",intro2Title:"Connectez-vous ou inscrivez-vous",intro2P:"Mettez directement vos informations, sans mot de passe. Elles restent sur votre téléphone et rempliront vos tickets automatiquement.",intro2Note:"🔒 Aucun mot de passe. Vos informations restent sur ce téléphone.",intro3Title:"Comment ça marche ?",intro3P:"Trois étapes simples, et vous attendez où vous voulez.",step1Title:"Scannez le QR code",step1P:"À l'accueil de la clinique ou du commerce, scannez le QR code MonTour avec votre téléphone.",step2Title:"Voyez votre place en direct",step2P:"Prenez votre ticket et suivez votre place dans la file, sans rester debout.",step3Title:"Soyez appelé à votre tour",step3P:"Quand votre tour approche, MonTour vous prévient. Présentez-vous simplement au guichet.",intro4P:"Choisissez comment vous allez utiliser MonTour. Vous pourrez toujours changer plus tard.",welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:"Qui êtes-vous ?",cabinet:"Cabinets",welcomeP:"Votre ticket d'attente, sans faire la queue. Prenez votre place depuis votre téléphone, suivez la file en direct et revenez quand votre tour approche.",
  ben1:"Votre ticket en quelques secondes, par QR code",ben2:"Votre place en direct, sans rester debout",ben3:"Prévenu quand votre tour approche",
  iAmClient:"Je suis client",iAmClientP:"Je cherche un établissement et je prends mon ticket avec mon nom et mon numéro.",
  iAmBiz:"Je suis un commerce",iAmBizP:"Je reçois du public et je gère ma file d'attente depuis mon tableau de bord.",
@@ -203,7 +203,7 @@ plans:"Formules",plansTitle:"Nos formules",plansP:"Choisissez la formule qui con
  patronNote:"Note honnête : les RPC actuels donnent la liste des établissements et le nombre de clients en attente maintenant. Le total des tickets du jour (servis, absents) n'est pas encore disponible côté base : il faudra une fonction de statistiques dédiée. La recherche peut aussi limiter le nombre de résultats affichés.",
  patronLoading:"Chargement des établissements…",patronEmpty:"Aucun établissement trouvé pour l'instant.",patronOpen:"Ouvrir",
   clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
-en:{intro1Title:"Welcome to MonTour",intro1P:"Never a long waiting line again. This app is for you.",introNext:"Next",introSkip:"Skip",introSkipAll:"Skip the introduction",introBack:"Back",introStart:"Get started",intro2Title:"Log in or sign up",intro2P:"Enter your details directly, with no password. They stay on your phone and will fill in your tickets automatically.",intro2Note:"🔒 No password. Your details stay on this phone.",intro3Title:"How does it work?",intro3P:"Three simple steps, and you wait wherever you want.",step1Title:"Scan the QR code",step1P:"At the clinic or business reception, scan the MonTour QR code with your phone.",step2Title:"See your place live",step2P:"Take your ticket and follow your place in the queue, without standing.",step3Title:"Get called on your turn",step3P:"When your turn approaches, MonTour warns you. Simply come to the counter.",intro4P:"Choose how you will use MonTour. You can always change later.",welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
+en:{addPhoto:"Add my photo",changePhoto:"Change my photo",removePhoto:"Remove",photoOptional:"Optional photo, if you want. It stays on your phone.",photoError:"This image could not be read. Try another photo.",intro1Title:"Welcome to MonTour",intro1P:"Never a long waiting line again. This app is for you.",introNext:"Next",introSkip:"Skip",introSkipAll:"Skip the introduction",introBack:"Back",introStart:"Get started",intro2Title:"Log in or sign up",intro2P:"Enter your details directly, with no password. They stay on your phone and will fill in your tickets automatically.",intro2Note:"🔒 No password. Your details stay on this phone.",intro3Title:"How does it work?",intro3P:"Three simple steps, and you wait wherever you want.",step1Title:"Scan the QR code",step1P:"At the clinic or business reception, scan the MonTour QR code with your phone.",step2Title:"See your place live",step2P:"Take your ticket and follow your place in the queue, without standing.",step3Title:"Get called on your turn",step3P:"When your turn approaches, MonTour warns you. Simply come to the counter.",intro4P:"Choose how you will use MonTour. You can always change later.",welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
  ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
  iAmClient:"I am a client",iAmClientP:"I look for a place and take my ticket with my name and my number.",
  iAmBiz:"I am a business",iAmBizP:"I serve the public and manage my queue from my dashboard.",
@@ -275,7 +275,7 @@ plans:"Plans",plansTitle:"Our plans",plansP:"Choose the plan that fits your busi
  patronNote:"Honest note: the current RPCs provide the business list and how many clients are waiting now. Today's ticket total (served, absent) is not available from the database yet: a dedicated statistics function is needed. Search may also cap the number of results shown.",
  patronLoading:"Loading businesses…",patronEmpty:"No business found yet.",patronOpen:"Open",
   clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
-es:{intro1Title:"Bienvenido a MonTour",intro1P:"Nunca más una larga fila de espera. Esta aplicación es para usted.",introNext:"Siguiente",introSkip:"Saltar",introSkipAll:"Saltar la introducción",introBack:"Volver",introStart:"Empezar",intro2Title:"Inicie sesión o regístrese",intro2P:"Ingrese directamente sus datos, sin contraseña. Quedan en su teléfono y completarán sus turnos automáticamente.",intro2Note:"🔒 Sin contraseña. Sus datos quedan en este teléfono.",intro3Title:"¿Cómo funciona?",intro3P:"Tres pasos simples, y usted espera donde quiera.",step1Title:"Escanee el código QR",step1P:"En la recepción de la clínica o del negocio, escanee el código QR de MonTour con su teléfono.",step2Title:"Vea su lugar en directo",step2P:"Tome su turno y siga su lugar en la fila, sin estar de pie.",step3Title:"Le llaman en su turno",step3P:"Cuando se acerque su turno, MonTour le avisa. Solo acérquese a la ventanilla.",intro4P:"Elija cómo va a usar MonTour. Siempre podrá cambiar después.",welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
+es:{addPhoto:"Añadir mi foto",changePhoto:"Cambiar mi foto",removePhoto:"Quitar",photoOptional:"Foto opcional, si quiere. Queda en su teléfono.",photoError:"No se pudo leer esta imagen. Pruebe otra foto.",intro1Title:"Bienvenido a MonTour",intro1P:"Nunca más una larga fila de espera. Esta aplicación es para usted.",introNext:"Siguiente",introSkip:"Saltar",introSkipAll:"Saltar la introducción",introBack:"Volver",introStart:"Empezar",intro2Title:"Inicie sesión o regístrese",intro2P:"Ingrese directamente sus datos, sin contraseña. Quedan en su teléfono y completarán sus turnos automáticamente.",intro2Note:"🔒 Sin contraseña. Sus datos quedan en este teléfono.",intro3Title:"¿Cómo funciona?",intro3P:"Tres pasos simples, y usted espera donde quiera.",step1Title:"Escanee el código QR",step1P:"En la recepción de la clínica o del negocio, escanee el código QR de MonTour con su teléfono.",step2Title:"Vea su lugar en directo",step2P:"Tome su turno y siga su lugar en la fila, sin estar de pie.",step3Title:"Le llaman en su turno",step3P:"Cuando se acerque su turno, MonTour le avisa. Solo acérquese a la ventanilla.",intro4P:"Elija cómo va a usar MonTour. Siempre podrá cambiar después.",welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
  ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
  iAmClient:"Soy cliente",iAmClientP:"Busco un lugar y tomo mi turno con mi nombre y mi número.",
  iAmBiz:"Soy un negocio",iAmBizP:"Atiendo al público y gestiono mi fila desde mi panel.",
@@ -354,6 +354,44 @@ let lang = state.lang || "fr";
 const t = (k, vars={}) => ((I18N[lang] || I18N.fr)[k] || I18N.fr[k] || k)
   .replace(/\{(\w+)\}/g, (_, v) => vars[v] ?? "");
 function save(){ localStorage.setItem("montour-state", JSON.stringify(state)); }
+/* Photo du client, facultative : choisie sur le téléphone, redimensionnée
+   (256x256, JPEG) et gardée seulement en local, jamais envoyée au serveur. */
+function clientPhoto(){
+  return (typeof state.clientPhoto === "string" && state.clientPhoto.startsWith("data:image/"))
+    ? state.clientPhoto : "";
+}
+function photoPickerHtml(id){
+  const p = clientPhoto();
+  return `<div class="photo-pick">
+    ${p ? `<img class="photo-avatar" src="${p}" alt="">`
+        : `<span class="photo-avatar photo-avatar-empty">👤</span>`}
+    <div><div class="photo-actions">
+      <label class="btn btn-violet btn-small" for="${id}Input">📷 ${p ? t("changePhoto") : t("addPhoto")}</label>
+      ${p ? `<button class="btn btn-red btn-small" id="${id}Remove" type="button">${t("removePhoto")}</button>` : ""}
+    </div><p class="muted" style="margin:8px 0 0;font-size:13.5px">${t("photoOptional")}</p></div>
+    <input id="${id}Input" type="file" accept="image/*" class="hidden"></div>`;
+}
+function bindPhotoPicker(id, rerender){
+  const input = $("#" + id + "Input"), remove = $("#" + id + "Remove");
+  if (remove) remove.onclick = () => { delete state.clientPhoto; save(); rerender(); };
+  if (!input) return;
+  input.onchange = async () => {
+    const file = input.files && input.files[0];
+    if (!file) return;
+    try {
+      let bmp;
+      try { bmp = await createImageBitmap(file, { imageOrientation: "from-image" }); }
+      catch(e) { bmp = await createImageBitmap(file); }
+      const size = 256, canvas = document.createElement("canvas");
+      canvas.width = size; canvas.height = size;
+      const side = Math.min(bmp.width, bmp.height);
+      canvas.getContext("2d").drawImage(bmp,
+        (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+      state.clientPhoto = canvas.toDataURL("image/jpeg", 0.82);
+      save(); rerender();
+    } catch(e) { toast(t("photoError")); }
+  };
+}
 /* Inscription obligatoire : nom + numéro WhatsApp valides sur ce téléphone,
    ou compte commerce connecté. Le vieux drapeau "welcomed" seul ne suffit
    plus : il était posé par "Passer" sans aucune inscription. */
@@ -542,8 +580,9 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 
 /* ---------- Vues ---------- */
 const app = $("#app");
-const TYPE_CHIPS = [["clinic","🏥","#2ecc71"],["school","🎓","#2e86ff"],["office","🏢","#9b59b6"],
-  ["salon","💇","#ef5da8"],["garage","🔧","#f39c12"],["shop","🛍️","#17c3d6"]];
+const TYPE_CHIPS = [["clinic","🏥","linear-gradient(135deg,#4be38a,#0b9d5c)"],["school","🎓","linear-gradient(135deg,#3fa9ff,#1450c8)"],
+  ["office","🏢","linear-gradient(135deg,#b678f0,#7c3aed)"],["salon","💇","linear-gradient(135deg,#ff8ac2,#d63384)"],
+  ["garage","🔧","linear-gradient(135deg,#ffb340,#f07d12)"],["shop","🛍️","linear-gradient(135deg,#3fd9ec,#0e7fa8)"]];
 const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau / Administration",
   salon:"Salon",garage:"Garage",shop:"Commerce",other:"Autre"};
 
@@ -578,15 +617,15 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=18" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=19" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
-      <span class="w-badge wb-green">${t("clinic")}</span>
-      <span class="w-badge wb-violet">${t("cabinet")}</span>
-      <span class="w-badge wb-blue">${t("school")}</span>
-      <span class="w-badge wb-pink">${t("salon")}</span>
-      <span class="w-badge wb-orange">${t("garage")}</span>
-      <span class="w-badge wb-darkorange">${t("shop")}</span></div>`;
+      <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
+      <span class="w-badge wb-violet"><span class="w-badge-ic">⚖️</span>${t("cabinet")}</span>
+      <span class="w-badge wb-blue"><span class="w-badge-ic">🎓</span>${t("school")}</span>
+      <span class="w-badge wb-pink"><span class="w-badge-ic">💇</span>${t("salon")}</span>
+      <span class="w-badge wb-orange"><span class="w-badge-ic">🔧</span>${t("garage")}</span>
+      <span class="w-badge wb-darkorange"><span class="w-badge-ic">🛍️</span>${t("shop")}</span></div>`;
 
   function render(){
     setNav("");
@@ -594,12 +633,12 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=18" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=19" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
           ${dots()}
-          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
+          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} <span class="btn-arrow">→</span></button>
         </div></section>`;
     } else if (step === 2) {
       const c = COUNTRIES.find(x => x.code === state.countryCode);
@@ -616,11 +655,12 @@ function viewWelcome(){
             <label for="introWa">${t("whatsapp")}</label>
             <input id="introWa" class="input" type="tel" value="${esc(state.clientWa || "")}"
               autocomplete="tel" placeholder="${esc(c ? c.wa : "+237 6 99 00 00 00")}">
+            ${photoPickerHtml("introPhoto")}
             <p class="intro-note">${t("intro2Note")}</p>
           </div>
           ${dots()}
           <div class="intro-actions">
-            <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
+            <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} <span class="btn-arrow">→</span></button>
           </div>
         </div></section>`;
       $("#introNext").onclick = () => {
@@ -630,6 +670,10 @@ function viewWelcome(){
         state.clientName = name; state.clientWa = wa; save();
         step = 3; render();
       };
+      bindPhotoPicker("introPhoto", () => {
+        state.clientName = $("#introName").value; state.clientWa = $("#introWa").value;
+        save(); render();
+      });
     } else if (step === 3) {
       const steps = [
         ["📷", "intro-step-green", t("step1Title"), t("step1P")],
@@ -650,7 +694,7 @@ function viewWelcome(){
               </div>`).join("")}
           </div>
           ${dots()}
-          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} →</button>
+          <button id="introNext" class="btn btn-gold btn-block intro-main-btn" type="button">${t("introNext")} <span class="btn-arrow">→</span></button>
         </div></section>`;
     } else {
       app.innerHTML = `<section class="welcome intro">
@@ -667,7 +711,7 @@ function viewWelcome(){
           <div class="sec-card intro-sec"><h3>🔒 ${t("secTitle")}</h3>
             <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>
           ${dots()}
-          <button id="introStart" class="btn btn-gold btn-block intro-main-btn" type="button">🚀 ${t("introStart")}</button>
+          <button id="introStart" class="btn btn-gold btn-block intro-main-btn" type="button">🚀 ${t("introStart")} <span class="btn-arrow">→</span></button>
         </div></section>`;
       $("#introClient").onclick = () => { role = "client"; render(); };
       $("#introBiz").onclick = () => { role = "biz"; render(); };
@@ -700,10 +744,10 @@ function setNav(active){
 function renderNav(){
   const nav = $("#bottomNav");
   nav.innerHTML = `
-    <a href="#/" data-nav="home"><span>🏠</span>${t("navHome")}</a>
-    <a href="#/recherche" data-nav="search"><span>🔍</span>${t("navSearch")}</a>
-    <a href="#/monticket" data-nav="ticket"><span>🎟️</span>${t("navTicket")}</a>
-    <a href="#/commerce" data-nav="biz"><span>🏪</span>${t("navBiz")}</a>`;
+    <a href="#/" data-nav="home"><span class="nav-ic">🏠</span><span class="nav-label">${t("navHome")}</span></a>
+    <a href="#/recherche" data-nav="search"><span class="nav-ic">🔍</span><span class="nav-label">${t("navSearch")}</span></a>
+    <a href="#/monticket" data-nav="ticket"><span class="nav-ic">🎟️</span><span class="nav-label">${t("navTicket")}</span></a>
+    <a href="#/commerce" data-nav="biz"><span class="nav-ic">🏪</span><span class="nav-label">${t("navBiz")}</span></a>`;
 }
 
 function viewSetup(prefill = {}){
@@ -781,7 +825,7 @@ async function viewHome(focusSearch){
     </div>
     <p style="color:#cdd9f6">${t("searchHelp", {city: esc(state.city)})}</p>
     <div class="chips">${TYPE_CHIPS.map(([k,icon,color]) =>
-      `<button class="chip" data-chip="${k}" style="background:${color}">${icon} ${t(k)}</button>`).join("")}</div>
+      `<button class="chip" data-chip="${k}" style="background:${color}"><span class="chip-ic">${icon}</span>${t(k)}</button>`).join("")}</div>
   </section>
   <section class="card"><h2>🎟️ ${t("places")}</h2><div id="bizList"><p class="muted">…</p></div>
     <div class="search-wrap" style="margin-top:14px;display:flex;gap:8px">
@@ -931,7 +975,7 @@ async function viewTicket(secret){
       <div class="ticket-big">${esc(s.label)}</div>
       ${s.current && s.status === "waiting" ? `<p class="muted">${t("current")} : <strong>${esc(s.current)}</strong></p>` : ""}
       ${statusHtml}
-      <p class="muted">${esc(pick(s,["client_name","clientName","name"]) || "")}</p></section>`;
+      <p class="muted">${clientPhoto() ? `<img class="avatar-inline" src="${clientPhoto()}" alt=""> ` : ""}${esc(pick(s,["client_name","clientName","name"]) || "")}</p></section>`;
     if (["served","absent"].includes(s.status)) clearInterval(ticketTimer);
   }
   await refresh();
@@ -1012,6 +1056,7 @@ function viewAccountHome(acc){
   app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>👋 ${t("helloName", { name: esc(accName(acc)) })}</h2>
     <p class="muted">${esc(acc.email || "")}${acc.email && acc.phone ? " · " : ""}${esc(acc.phone || "")}</p>
+    ${photoPickerHtml("accPhoto")}
     <h3>${t("myBusinesses")}</h3>
     ${businesses.length ? businesses.map(b => `
       <button class="suggestion" data-open-biz="${esc(b.code)}"
@@ -1041,6 +1086,7 @@ function viewAccountHome(acc){
   </section>
   ${securityCard()}`;
   setNav("biz");
+  bindPhotoPicker("accPhoto", () => viewAccountHome(acc));
   document.querySelectorAll("[data-open-biz]").forEach(b => b.onclick = () => {
     openDashSession(b.dataset.openBiz, "", account.token);
     viewDashboard(b.dataset.openBiz, "", null, account.token);
