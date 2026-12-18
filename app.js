@@ -5,6 +5,17 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c =>
   ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\s+/g, " ").trim();
+/* Champs serveur : noms variables selon la version du schéma.
+   Jamais d'undefined affiché : valeurs par défaut sûres. */
+const pick = (o, keys) => { for (const k of keys) if (o && o[k] !== undefined && o[k] !== null) return o[k]; return undefined; };
+const numOr = (v, d) => { const n = Number(v); return Number.isFinite(n) ? n : d; };
+const svcOpen = s => { const v = pick(s, ["is_open","open","isOpen","ouvert","is_ouvert"]);
+  return v === undefined ? true : !(v === false || v === 0 || v === "false" || v === "0"); };
+const svcMinutes = s => { const n = numOr(pick(s, ["avg_minutes","avgMinutes","minutes","avg","duration","duree"]), 10);
+  return n > 0 ? n : 10; };
+const svcWaiting = s => Math.max(0, numOr(pick(s, ["waiting","waiting_count","waitingCount","en_attente"]), 0));
+const accName = a => (a && (a.name || a.fullName || a.full_name)) || "";
+const bizServices = b => (b && Array.isArray(b.services)) ? b.services : [];
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.remove("hidden");
   clearTimeout(t._h); t._h=setTimeout(()=>t.classList.add("hidden"), 3400); }
 
@@ -333,7 +344,7 @@ let account = JSON.parse(localStorage.getItem("montour-account") || "null");
 let accountLocked = false;
 let accountLastTouch = Date.now();
 function saveAccount(token, acc){
-  account = { token, name: acc.name, email: acc.email || "", phone: acc.phone || "" };
+  account = { token, name: accName(acc), email: acc.email || "", phone: acc.phone || "" };
   localStorage.setItem("montour-account", JSON.stringify(account));
   accountLocked = false; accountLastTouch = Date.now();
 }
@@ -436,7 +447,7 @@ function viewWelcome(){
   <section class="welcome">
     <div class="welcome-panel">
       <div class="welcome-brand">
-        <img class="welcome-logo" src="icons/icon-192.png?v=11" alt="MonTour">
+        <img class="welcome-logo" src="icons/icon-192.png?v=12" alt="MonTour">
         <span class="welcome-wordmark">MONTOUR</span>
       </div>
       <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
@@ -646,7 +657,8 @@ async function viewBusiness(code){
   if (!biz) { app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>${t("notFound")}</h2><a class="btn btn-blue" href="./">MonTour</a></section>`; return; }
   const c = COUNTRIES.find(x => x.code === state.countryCode);
-  let selected = (biz.services.find(s => s.is_open) || biz.services[0] || {}).id;
+  const services = bizServices(biz);
+  let selected = (services.find(s => svcOpen(s)) || services[0] || {}).id;
   function render(){
     app.innerHTML = `
     <section class="card" style="margin-top:26px">
@@ -654,12 +666,12 @@ async function viewBusiness(code){
       <h2 style="margin-top:8px">${esc(biz.name)}</h2>
       <p class="muted">${esc(biz.type)} · 📍 ${esc(biz.city)}${biz.country ? ", " + esc(biz.country) : ""}</p>
       <h3>1 · ${t("chooseService")}</h3>
-      ${biz.services.map(s => `<div class="service ${s.id===selected?"selected":""}" data-service="${s.id}"
+      ${services.map(s => `<div class="service ${s.id===selected?"selected":""}" data-service="${s.id}"
           style="cursor:pointer">
         <strong>${esc(s.name)}</strong>
-        <span class="badge ${s.is_open?"b-green":"b-red"}" style="float:right">${s.is_open?t("open"):t("closed")}</span>
-        <div class="muted">👥 ${s.waiting} ${t("waiting")}${s.current ? ` · ${t("current")} : ${esc(s.current)}` : ""}
-          · ⏱ ~${s.avg_minutes} ${t("min")}/personne</div></div>`).join("")}
+        <span class="badge ${svcOpen(s)?"b-green":"b-red"}" style="float:right">${svcOpen(s)?t("open"):t("closed")}</span>
+        <div class="muted">👥 ${svcWaiting(s)} ${t("waiting")}${s.current ? ` · ${t("current")} : ${esc(s.current)}` : ""}
+          · ⏱ ~${svcMinutes(s)} ${t("min")}/personne</div></div>`).join("")}
       <h3>2 · ${t("yourInfo")}</h3>
       <label>${t("yourName")}</label>
       <input id="clientName" class="input" value="${esc(state.clientName || "")}" autocomplete="name" required>
@@ -699,20 +711,20 @@ async function viewTicket(secret){
     catch(e) { s = null; }
     if (!s) { app.innerHTML = `<section class="card" style="margin-top:26px"><h2>${t("notFound")}</h2></section>`;
       clearInterval(ticketTimer); return; }
-    const ahead = s.ahead ?? 0;
+    const ahead = Math.max(0, numOr(pick(s, ["ahead","people_ahead","peopleAhead","position"]), 0));
     const statusHtml = s.status === "called"
       ? `<span class="badge b-green" style="font-size:16px;padding:8px 16px">🔔 ${t("yourTurn")}</span>`
       : s.status === "served" ? `<p><strong>${t("served")}</strong></p>`
       : s.status === "absent" ? `<p><strong>${t("absent")}</strong></p>`
       : ahead === 0 ? `<p><strong>${t("nobodyAhead")}</strong></p>`
-      : `<p><strong>${ahead}</strong> ${t("ahead")} · ${t("estWait")} : ~${ahead * s.avg_minutes} ${t("min")}</p>`;
+      : `<p><strong>${ahead}</strong> ${t("ahead")} · ${t("estWait")} : ~${ahead * svcMinutes(s)} ${t("min")}</p>`;
     if (s.status === "called" && navigator.vibrate) navigator.vibrate([200,100,200]);
     app.innerHTML = `<section class="card center" style="margin-top:26px">
-      <p class="muted">${esc(s.business)} · ${esc(s.service)}</p>
+      <p class="muted">${esc(pick(s,["business","business_name","businessName"]) || "")} · ${esc(pick(s,["service","service_name","serviceName"]) || "")}</p>
       <div class="ticket-big">${esc(s.label)}</div>
       ${s.current && s.status === "waiting" ? `<p class="muted">${t("current")} : <strong>${esc(s.current)}</strong></p>` : ""}
       ${statusHtml}
-      <p class="muted">${esc(s.client_name || "")}</p></section>`;
+      <p class="muted">${esc(pick(s,["client_name","clientName","name"]) || "")}</p></section>`;
     if (["served","absent"].includes(s.status)) clearInterval(ticketTimer);
   }
   await refresh();
@@ -775,13 +787,13 @@ function viewAccount(msg, mode){
           p_identifier: $("#accEmail").value.trim() || $("#accPhone").value.trim(),
           p_password: $("#accPass").value });
         saveAccount(r.token, r.account);
-        toast(t("accountCreated", { name: r.account.name }));
+        toast(t("accountCreated", { name: accName(r.account) }));
       } else {
         r = await rpc("mt_account_login", {
           p_identifier: $("#accIdent").value.trim(),
           p_password: $("#accPass").value });
         saveAccount(r.token, r.account);
-        toast(t("welcomeBack", { name: r.account.name }));
+        toast(t("welcomeBack", { name: accName(r.account) }));
       }
       viewAccountHome(r.account);
     } catch(e) { toast(friendlyError(e)); btn.disabled = false; }
@@ -790,7 +802,7 @@ function viewAccount(msg, mode){
 function viewAccountHome(acc){
   const businesses = acc.businesses || [];
   app.innerHTML = `<section class="card" style="margin-top:26px">
-    <h2>👋 ${t("helloName", { name: esc(acc.name) })}</h2>
+    <h2>👋 ${t("helloName", { name: esc(accName(acc)) })}</h2>
     <p class="muted">${esc(acc.email || "")}${acc.email && acc.phone ? " · " : ""}${esc(acc.phone || "")}</p>
     <h3>${t("myBusinesses")}</h3>
     ${businesses.length ? businesses.map(b => `
@@ -1039,7 +1051,7 @@ async function viewDashboard(code, pin, preloaded, token){
       else viewCommerceLogin(); }
   }
   function render(d){
-    const biz = d.business, tickets = d.tickets || [];
+    const biz = d.business || {}, tickets = Array.isArray(d.tickets) ? d.tickets : [];
     const waiting = tickets.filter(x => x.status === "waiting").length;
     const called = tickets.filter(x => x.status === "called").length;
     app.innerHTML = `
@@ -1050,8 +1062,8 @@ async function viewDashboard(code, pin, preloaded, token){
       <div class="grid">
         <div class="stat" style="background:var(--orange)"><b>${waiting}</b>${t("statsWaiting")}</div>
         <div class="stat" style="background:var(--blue)"><b>${called}</b>${t("statsCalled")}</div>
-        <div class="stat" style="background:var(--green)"><b>${d.served_today}</b>${t("statsServed")}</div>
-        <div class="stat" style="background:var(--red)"><b>${d.absent_today}</b>${t("statsAbsent")}</div>
+        <div class="stat" style="background:var(--green)"><b>${Math.max(0, numOr(pick(d,["served_today","servedToday","served"]), 0))}</b>${t("statsServed")}</div>
+        <div class="stat" style="background:var(--red)"><b>${Math.max(0, numOr(pick(d,["absent_today","absentToday","absent"]), 0))}</b>${t("statsAbsent")}</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px">
         <button id="posterBtn" class="btn btn-blue btn-small" type="button">🖨️ ${t("poster")}</button>
@@ -1061,22 +1073,22 @@ async function viewDashboard(code, pin, preloaded, token){
         <button id="logoutBtn2" class="btn btn-red btn-small" type="button">${t("logout")}</button>` : ""}
       </div>
     </section>
-    ${biz.services.map(s => {
-      const rows = tickets.filter(x => x.service_id === s.id);
+    ${bizServices(biz).map(s => {
+      const rows = tickets.filter(x => pick(x, ["service_id","serviceId"]) === s.id);
       const next = rows.find(x => x.status === "waiting");
       return `<section class="card">
         <h2>${esc(s.name)}
-          <span class="badge ${s.is_open?"b-green":"b-red"}">${s.is_open?t("open"):t("closed")}</span></h2>
+          <span class="badge ${svcOpen(s)?"b-green":"b-red"}">${svcOpen(s)?t("open"):t("closed")}</span></h2>
         <button class="btn ${next?"btn-blue":""}" data-call="${s.id}" ${next?"":"disabled"}
           type="button" style="width:100%">🔔 ${next ? `${t("callNext")} (${esc(next.label)})` : t("nobodyWaiting")}</button>
         ${rows.map(x => `<div class="queue-row">
           <span class="label">${esc(x.label)}</span>
-          <span>${esc(x.client_name || "—")}</span>
+          <span>${esc(pick(x, ["client_name","clientName","name"]) || "—")}</span>
           <span class="badge ${x.status==="called"?"b-green":"b-orange"}">${x.status==="called"?t("statsCalled"):t("statsWaiting")}</span>
           <span class="row-actions">
             ${x.whatsapp ? `<a class="btn btn-green btn-small" target="_blank" rel="noopener"
               href="https://wa.me/${esc(x.whatsapp.replace(/[^0-9]/g,""))}?text=${encodeURIComponent(
-                `MonTour : votre tour approche (${x.label}) chez ${biz.name}.`)}">${t("notify")}</a>` : ""}
+                `MonTour : votre tour approche (${x.label || ""}) chez ${biz.name || ""}.`)}">${t("notify")}</a>` : ""}
             <button class="btn btn-green btn-small" data-set="${x.id}:served" type="button">${t("servedBtn")}</button>
             <button class="btn btn-red btn-small" data-set="${x.id}:absent" type="button">${t("absentBtn")}</button>
             ${x.status==="called" ? `<button class="btn btn-orange btn-small" data-set="${x.id}:called" type="button">${t("recall")}</button>` : ""}
@@ -1084,7 +1096,7 @@ async function viewDashboard(code, pin, preloaded, token){
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
           <input class="input" data-walkin="${s.id}" placeholder="${t("yourName")}" style="flex:1;margin:0;min-width:160px">
           <button class="btn btn-blue btn-small" data-addwalkin="${s.id}" type="button">+ ${t("add")}</button>
-          <button class="btn btn-orange btn-small" data-toggle="${s.id}" type="button">${s.is_open?t("closed"):t("open")}</button>
+          <button class="btn btn-orange btn-small" data-toggle="${s.id}" type="button">${svcOpen(s)?t("closed"):t("open")}</button>
         </div>
         <p class="muted">${t("addWalkin")}</p>
       </section>`; }).join("")}
