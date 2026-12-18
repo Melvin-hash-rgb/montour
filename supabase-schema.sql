@@ -81,6 +81,8 @@ alter table public.mt_businesses
   add column if not exists pin_locked_until timestamptz;
 
 -- v3 : compte du propriétaire de commerce.
+drop table if exists public.mt_sessions cascade;
+drop table if exists public.mt_accounts cascade;
 create table if not exists public.mt_accounts (
   id uuid primary key default gen_random_uuid(),
   full_name text not null,
