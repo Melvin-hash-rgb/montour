@@ -524,7 +524,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=29" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=30" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -540,7 +540,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=29" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=30" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -1154,7 +1154,25 @@ function viewCreate(){
 }
 
 function businessLink(code){ return `${location.origin}${location.pathname}#/e/${code}`; }
+let qrLibLoading = false;
 function qrDataUrl(text){
+  if (typeof qrcode === "undefined") {
+    // La librairie QR charge en arrière-plan (async) pour ne jamais bloquer
+    // l'ouverture de MonTour sur une connexion lente. On la recharge si
+    // besoin et on réaffiche l'affiche dès qu'elle arrive.
+    if (!qrLibLoading) {
+      qrLibLoading = true;
+      const sc = document.createElement("script");
+      sc.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+      sc.onload = () => { qrLibLoading = false; if (document.querySelector("#poster")) route(); };
+      sc.onerror = () => { qrLibLoading = false; };
+      document.head.appendChild(sc);
+    }
+    return "data:image/svg+xml," + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="260" height="260">' +
+      '<rect width="260" height="260" fill="#eef2ff"/>' +
+      '<text x="130" y="135" font-family="sans-serif" font-size="18" fill="#0a1940" text-anchor="middle">QR code…</text></svg>');
+  }
   const qr = qrcode(0, "M"); qr.addData(text); qr.make();
   return qr.createDataURL(10, 16);
 }
@@ -1638,3 +1656,17 @@ window.addEventListener("hashchange", route);
 applyLang();
 renderNav();
 route();
+/* Premier affichage prêt : on retire l'écran d'attente (jamais de page blanche). */
+(function(){
+  const sp = document.getElementById("montourSplash");
+  if (!sp) return;
+  const css = document.querySelector('link[rel="stylesheet"]');
+  const hide = () => requestAnimationFrame(() => requestAnimationFrame(() => {
+    sp.style.opacity = "0";
+    setTimeout(() => sp.remove(), 400);
+  }));
+  // On attend la feuille de style (chargée sans bloquer) pour éviter un
+  // flash sans mise en forme, mais jamais plus de 3 secondes.
+  if (!css || css.media === "all") hide();
+  else { css.addEventListener("load", hide, { once: true }); setTimeout(hide, 3000); }
+})();
