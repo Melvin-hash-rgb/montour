@@ -302,7 +302,9 @@ let account = JSON.parse(localStorage.getItem("montour-account") || "null");
 let accountLocked = false;
 let accountLastTouch = Date.now();
 function saveAccount(token, acc){
-  account = { token, name: accName(acc), email: acc.email || "", phone: acc.phone || "" };
+  const ident = String(acc.email || acc.identifier || acc.email_or_phone || "");
+  account = { token, name: accName(acc),
+    email: ident.includes("@") ? ident : "", phone: acc.phone || "" };
   localStorage.setItem("montour-account", JSON.stringify(account));
   accountLocked = false; accountLastTouch = Date.now();
 }
@@ -520,7 +522,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=25" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=26" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -536,7 +538,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=25" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=26" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -646,6 +648,7 @@ const NAV_ICONS = {
   home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.3V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.3"/><path d="M9.8 21v-5.6h4.4V21"/></svg>`,
   search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.6-4.6"/></svg>`,
   ticket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9V7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V9a3 3 0 0 0 0 6v1.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5V15a3 3 0 0 0 0-6Z"/><path d="M14.5 5.5v2M14.5 11v2M14.5 16.5v2"/></svg>`,
+  plans: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h10l3.5 5L12 20 3.5 9Z"/><path d="M3.5 9h17M12 20 8.5 9 12 4l3.5 5L12 20"/></svg>`,
   biz: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 5.6 4h12.8L20 10.5"/><path d="M4 10.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0"/><path d="M5.5 13.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-6.4"/><path d="M10 21v-4.2h4V21"/></svg>`
 };
 function setNav(active){
@@ -664,6 +667,7 @@ function renderNav(){
     item("#/", "home", t("navHome")) +
     item("#/recherche", "search", t("navSearch")) +
     item("#/monticket", "ticket", t("navTicket")) +
+    item("#/formules", "plans", t("plans")) +
     item("#/commerce", "biz", t("navBiz"));
 }
 
@@ -753,6 +757,16 @@ function viewHome(){
       ${isStandalone() ? "" : `<button class="btn btn-blue btn-block" type="button" data-download>⬇ ${t("downloadApp")}</button>`}
     </div>
   </section>
+  <div id="patronHomeBtn"></div>
+  <section class="card plan-home"><h2>💎 ${t("plansTitle")}</h2>
+    <div class="plan-home-grid">
+      <a class="plan-home-case" href="#/formules"><strong>${t("planSimple")}</strong>
+        <span id="homeSimplePrice">🇨🇲 ${PLAN_TIERS[0].simpleCm} ${t("perMonth")}<br>🇨🇦 ${PLAN_TIERS[0].simpleCa} ${t("perMonth")}</span></a>
+      <a class="plan-home-case premium" href="#/formules"><strong>⭐ ${t("planPremium")}</strong>
+        <span id="homePremiumPrice">🇨🇲 ${PLAN_TIERS[0].premiumCm} ${t("perMonth")}<br>🇨🇦 ${PLAN_TIERS[0].premiumCa} ${t("perMonth")}</span></a>
+    </div>
+    <a class="btn btn-gold btn-block" href="#/formules" style="margin-top:12px">💎 ${t("plans")}</a>
+  </section>
   <section class="card violet"><h2>🏪 ${t("receive")}</h2><p class="muted">${t("receiveP")}</p>
     <div style="display:flex;gap:10px;flex-wrap:wrap">
       <a class="btn btn-light" href="#/creer">${t("create")}</a>
@@ -760,6 +774,23 @@ function viewHome(){
     </div></section>
   <p class="center"><a href="#/bienvenue" style="color:var(--muted)">👋 ${t("welcomeAgain")}</a></p>`;
   bindShare();
+  countBusinesses().then(count => {
+    const tier = planTierForCount(count);
+    const sp = $("#homeSimplePrice"), pp = $("#homePremiumPrice");
+    if (sp) sp.innerHTML = `🇨🇲 ${tier.simpleCm} ${t("perMonth")}<br>🇨🇦 ${tier.simpleCa} ${t("perMonth")}`;
+    if (pp) pp.innerHTML = `🇨🇲 ${tier.premiumCm} ${t("perMonth")}<br>🇨🇦 ${tier.premiumCa} ${t("perMonth")}`;
+  }).catch(() => {});
+  /* Bouton patron visible dès l'accueil pour Melvin connecté :
+     vérifié côté serveur, donc trouvable même si l'email local manque. */
+  if (account && account.token && !accountLocked && !accountIdleExpired()) {
+    const showPatron = () => { const slot = $("#patronHomeBtn");
+      if (slot) slot.innerHTML =
+        `<a class="btn btn-gold btn-block" href="#/patron" style="margin:12px 0">👑 ${t("patronTitle")}</a>`; };
+    if (isOwnerAccount(account)) showPatron();
+    else rpc("mt_account_me", { p_token: account.token }).then(r => {
+      if (isOwnerAccount(r.account)) { saveAccount(account.token, r.account); showPatron(); }
+    }).catch(() => {});
+  }
   const dl = document.querySelector("[data-download]");
   if (dl) dl.onclick = () => $("#installBtn").click();
   const change = $("#changeCity");
@@ -1007,6 +1038,8 @@ function viewAccountHome(acc){
   app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>👋 ${t("helloName", { name: esc(accName(acc)) })}</h2>
     <p class="muted">${esc(acc.email || "")}${acc.email && acc.phone ? " · " : ""}${esc(acc.phone || "")}</p>
+    ${isOwnerAccount(acc) ? `<a class="btn btn-gold btn-block" href="#/patron" style="margin:10px 0">👑 ${t("patronTitle")}</a>` : ""}
+    <a class="btn btn-blue btn-block" href="#/formules" style="margin:10px 0">💎 ${t("plans")}</a>
     ${photoPickerHtml("accPhoto")}
     <h3>${t("myBusinesses")}</h3>
     ${businesses.length ? businesses.map(b => `
@@ -1402,7 +1435,8 @@ async function viewDashboard(code, pin, preloaded, token){
 /* ---------- Formules + patron ---------- */
 const OWNER_EMAIL = "bamenmelvinjunior@gmail.com";
 const isOwnerAccount = acc => !!acc &&
-  String(acc.email || "").trim().toLowerCase() === OWNER_EMAIL;
+  [acc.email, acc.identifier, acc.email_or_phone]
+    .some(v => String(v || "").trim().toLowerCase() === OWNER_EMAIL);
 /* Prix automatiques : le palier dépend du nombre d'établissements
    inscrits (codes uniques via mt_search_businesses). Rien à toucher :
    dès que MonTour atteint 10 puis 20 établissements, les prix affichés
@@ -1428,7 +1462,7 @@ async function countBusinesses(){
   return codes.size;
 }
 function viewPlans(){
-  setNav("biz");
+  setNav("plans");
   const wa = (num, plan, price) =>
     `https://wa.me/${num}?text=${encodeURIComponent(t("planMsg", { plan, price }))}`;
   const card = (name, cm, ca, feats, cls) => `
@@ -1467,7 +1501,7 @@ async function viewPatron(){
   const denied = () => { app.innerHTML = `<section class="card center" style="margin-top:26px">
     <div class="empty"><div class="empty-ic">👑</div><p>${t("patronDenied")}</p>
     <a class="btn btn-blue" href="#/commerce">🏪 ${t("navBiz")}</a></div></section>`; };
-  if (!account || accountLocked || accountIdleExpired() || !isOwnerAccount(account))
+  if (!account || !account.token || accountLocked || accountIdleExpired())
     return denied();
   app.innerHTML = `<section class="card" style="margin-top:26px">
     <h2>👑 ${t("patronTitle")}</h2><p class="muted">${t("patronLoading")}</p></section>`;
@@ -1482,7 +1516,7 @@ async function viewPatron(){
     for (const b of list) if (b && b.code) seen.set(String(b.code).toUpperCase(), b);
     const businesses = [...seen.values()];
     /* En attente maintenant, guichet par guichet, via mt_business_by_code. */
-    let waitingTotal = 0;
+    let waitingTotal = 0, calledTotal = 0, servedTotal = 0, absentTotal = 0;
     await Promise.all(businesses.map(async b => {
       try {
         const full = await rpc("mt_business_by_code", { p_code: b.code });
@@ -1490,7 +1524,22 @@ async function viewPatron(){
         b.city = b.city || full.city; b.country = b.country || full.country;
         b.type = b.type || full.type;
       } catch(e) { b._waiting = null; }
+      /* Gens venus : le dashboard authentifié donne appelés/servis/absents
+         pour les établissements du patron ; les autres restent en attente. */
+      try {
+        const d = await rpc("mt_dashboard_auth",
+          { p_code: b.code, p_pin: "", p_token: account.token });
+        const tickets = extractTickets(d);
+        b._called = tickets.filter(x => x.status === "called").length
+          || Math.max(0, numOr(pick(d, ["called_today","calledToday","called"]), 0));
+        b._served = Math.max(0, numOr(pick(d, ["served_today","servedToday","served"]), 0));
+        b._absent = Math.max(0, numOr(pick(d, ["absent_today","absentToday","absent"]), 0));
+        const waitingRows = tickets.filter(x => x.status === "waiting").length;
+        if (waitingRows) b._waiting = Math.max(b._waiting || 0, waitingRows);
+      } catch(e) { /* pas son établissement : attente publique seulement */ }
       if (typeof b._waiting === "number") waitingTotal += b._waiting;
+      calledTotal += b._called || 0; servedTotal += b._served || 0;
+      absentTotal += b._absent || 0;
     }));
     const countries = new Set(businesses.map(b => b.country).filter(Boolean));
     app.innerHTML = `<section class="card" style="margin-top:26px">
@@ -1499,8 +1548,10 @@ async function viewPatron(){
         <div class="stat" style="background:var(--blue)"><b>${businesses.length}</b>${t("patronBiz")}</div>
         <div class="stat" style="background:var(--orange);color:var(--navy)"><b>${waitingTotal}</b>${t("patronWaiting")}</div>
         <div class="stat" style="background:var(--violet)"><b>${countries.size}</b>${t("patronCountries")}</div>
-      </div>
-      <p class="muted" style="margin-top:14px">${t("patronNote")}</p></section>
+        <div class="stat" style="background:var(--blue)"><b>${calledTotal}</b>${t("statsCalled")}</div>
+        <div class="stat" style="background:var(--green)"><b>${servedTotal}</b>${t("statsServed")}</div>
+        <div class="stat" style="background:var(--red)"><b>${absentTotal}</b>${t("statsAbsent")}</div>
+      </div></section>
     <section class="card"><h2>🏪 ${t("patronList")}</h2>
       ${businesses.length ? businesses.map(b => `
       <div class="queue-row"><span style="font-size:22px">🏪</span>
@@ -1508,6 +1559,9 @@ async function viewPatron(){
         <span class="muted">${esc(b.type || "")} · 📍 ${esc(b.city || "")}${b.country ? ", " + esc(b.country) : ""} · ${esc(b.code)}</span></span>
         <span class="row-actions">
           ${typeof b._waiting === "number" ? `<span class="badge b-orange">${b._waiting} ${t("waiting")}</span>` : ""}
+          ${b._called ? `<span class="badge b-blue">${b._called} ${t("statsCalled")}</span>` : ""}
+          ${b._served ? `<span class="badge b-green">${b._served} ${t("statsServed")}</span>` : ""}
+          ${b._absent ? `<span class="badge b-red">${b._absent} ${t("statsAbsent")}</span>` : ""}
           <a class="btn btn-blue btn-small" href="#/e/${esc(b.code)}">${t("patronOpen")}</a>
         </span></div>`).join("")
       : `<div class="empty"><div class="empty-ic">🏪</div><p>${t("patronEmpty")}</p></div>`}

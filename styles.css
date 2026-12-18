@@ -542,3 +542,37 @@ select.input option{background:#12234a;color:#fff}
 .home-actions .share-box{margin-top:0}
 .hero .benefits{max-width:520px}
 .search-title{margin:10px 0 6px}
+
+/* ===== v26 : défilement léger + case Formules visible =====
+   Cause du défilement lourd : fond fixe, flous (backdrop-filter),
+   grosses ombres et animations infinies repeints à chaque image.
+   On garde les couleurs, on enlève ce qui coûte cher au téléphone. */
+body{background-attachment:scroll}
+.topbar{background:rgba(8,22,54,.97);backdrop-filter:none;-webkit-backdrop-filter:none}
+.bottom-nav{background:linear-gradient(135deg,rgba(24,52,116,.96),rgba(10,25,64,.97));
+  backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 8px 22px rgba(4,10,30,.45);will-change:transform}
+.bottom-nav a{transition:background .18s ease,color .18s ease}
+.bottom-nav a .nav-ic{transition:none}
+.bottom-nav a .nav-label{transition:max-width .2s ease,opacity .15s ease,margin .2s ease}
+.bottom-nav a.active{box-shadow:0 5px 14px rgba(240,125,18,.4)}
+.intro-link,.intro-btn-light,.btn-ghost{backdrop-filter:none;-webkit-backdrop-filter:none}
+.intro-main-btn::before,.btn-arrow{animation:none}
+.hero-art{filter:none}
+.brand-logo,.welcome-logo{box-shadow:none}
+.card{box-shadow:0 4px 14px rgba(2,8,28,.28)}
+.btn,.btn-gold,.btn-blue,.btn-green,.btn-red,.btn-orange,.btn-violet,
+.btn-share,.btn-share-copy{box-shadow:0 4px 12px rgba(2,8,28,.3),inset 0 1px 0 rgba(255,255,255,.35)}
+.btn:hover,.chip:hover{transform:none;filter:none}
+.chip,.choice,.intro-step,.suggestions{box-shadow:0 4px 12px rgba(2,8,28,.3)}
+.queue-row,.country-item{content-visibility:auto;contain-intrinsic-size:auto 64px}
+button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+/* Case Formules sur l'accueil : Simple et Premium avec les prix */
+.plan-home-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+.plan-home-case{display:block;padding:14px;border-radius:16px;color:var(--text);
+  background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.18);text-decoration:none}
+.plan-home-case strong{display:block;font-size:17px;margin-bottom:6px}
+.plan-home-case span{color:#ffd23f;font-weight:800;font-size:14.5px;line-height:1.55}
+.plan-home-case.premium{border-color:rgba(245,166,35,.8);
+  background:linear-gradient(180deg,rgba(245,166,35,.18),rgba(255,255,255,.05))}
+@media (max-width:420px){.plan-home-grid{grid-template-columns:1fr}}
