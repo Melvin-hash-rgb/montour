@@ -359,7 +359,9 @@ $("#countrySearch").oninput = e => renderCountries(e.target.value);
    ouvert en mode standalone. Android et ordinateur : un toucher
    télécharge directement le vrai fichier MonTour.apk. iPhone/iPad :
    pas d'APK sur iOS, on garde le panneau d'étapes Safari. */
-const APK_URL = "https://melvin-hash-rgb.github.io/montour/MonTour.apk";
+/* Lien relatif au domaine actuel : aucun nom d'hébergeur dans l'app,
+   et le jour où MonTour aura son propre domaine, tout suivra tout seul. */
+const APK_URL = location.origin + location.pathname.replace(/[^/]*$/, "") + "MonTour.apk";
 const isStandalone = () =>
   window.matchMedia("(display-mode: standalone)").matches ||
   window.navigator.standalone === true;
@@ -522,7 +524,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=28" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=29" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -538,7 +540,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=28" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=29" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -1164,7 +1166,7 @@ function viewCreated(code, name){
     <div class="qr-box" id="poster">
       <h2>MonTour</h2><p><strong>${esc(name)}</strong></p>
       <img alt="QR code" src="${qrDataUrl(link)}">
-      <p>${t("posterP")}</p><p class="muted">${esc(link)}</p>
+      <p>${t("posterP")}</p>
       <p><strong>${esc(code)}</strong></p>
     </div>
     <div style="display:grid;gap:10px;margin-top:14px" class="no-print">
@@ -1173,7 +1175,7 @@ function viewCreated(code, name){
       <a class="btn btn-green btn-block" href="#/commerce">${t("goDash")}</a>
     </div></section>`;
   $("#copyBtn").onclick = async () => {
-    try { await navigator.clipboard.writeText(link); toast("✓ " + link); }
+    try { await navigator.clipboard.writeText(link); toast("✓ " + t("linkCopied")); }
     catch(e) { prompt("", link); } };
   $("#pdfBtn").onclick = () => downloadPosterPdf(code, name, link);
 }
@@ -1193,7 +1195,7 @@ BT /F1 22 Tf 90 745 Td (${escPdf(name)}) Tj ET
 q 420 0 0 420 88 290 cm /Im1 Do Q
 BT /F1 18 Tf 110 250 Td (${escPdf(t("posterP"))}) Tj ET
 BT /F1 30 Tf 235 200 Td (${escPdf(code)}) Tj ET
-BT /F1 11 Tf 60 160 Td (${escPdf(link)}) Tj ET`;
+`;
     const objs = [];
     objs[1] = "<< /Type /Catalog /Pages 2 0 R >>";
     objs[2] = "<< /Type /Pages /Kids [3 0 R] /Count 1 >>";
