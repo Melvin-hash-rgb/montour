@@ -6,14 +6,14 @@
 <title>MonTour — Vos clients n'attendent plus debout</title>
 <meta name="description" content="MonTour : tickets d'attente par QR code. Le client prend son ticket sur son téléphone, voit sa place en direct, le commerce appelle le suivant en un clic.">
 <meta name="theme-color" content="#0a1940">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icons/icon-192.png">
-<link rel="apple-touch-icon" href="icons/icon-180.png">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="manifest" href="manifest.webmanifest?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=6">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=6">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="./"><span class="brand-badge">A001</span> Mon<span class="brand-tour">Tour</span></a>
+  <a class="brand" href="./"><img class="brand-logo" src="icons/icon-192.png?v=6" alt=""> Mon<span class="brand-tour">Tour</span></a>
   <div class="top-actions">
     <button id="installBtn" class="btn btn-gold btn-small hidden" type="button">⬇ <span data-i18n="install">Installer l'application</span></button>
     <button id="countryBtn" class="btn btn-ghost btn-small" type="button">🌍</button>
@@ -31,8 +31,8 @@
   </div>
 </div>
 <div id="toast" class="toast hidden"></div>
-<script src="config.js?v=5"></script>
+<script src="config.js?v=6"></script>
 <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

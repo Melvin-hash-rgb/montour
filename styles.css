@@ -4,9 +4,9 @@
 *{box-sizing:border-box}html,body{margin:0;padding:0}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(180deg,var(--navy),var(--navy2) 320px,#eef2fb 320px);color:var(--text);min-height:100vh}
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px;max-width:880px;margin:0 auto}
-.brand{color:#fff;text-decoration:none;font-size:26px;font-weight:800}
+.brand{display:inline-flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font-size:26px;font-weight:800}
 .brand-tour{color:var(--gold)}
-.brand-badge{background:var(--gold);color:var(--navy);border-radius:8px;padding:2px 8px;font-size:16px;vertical-align:2px}
+.brand-logo{width:42px;height:42px;border-radius:12px;object-fit:cover;box-shadow:0 6px 16px rgba(0,0,0,.35)}
 .top-actions{display:flex;gap:8px}
 .container{max-width:880px;margin:0 auto;padding:8px 16px 40px}
 .hero{color:#fff;padding:10px 4px 22px}
