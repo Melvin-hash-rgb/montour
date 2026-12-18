@@ -399,6 +399,70 @@ const TYPE_CHIPS = [["clinic","🏥","linear-gradient(135deg,#4be38a,#0b9d5c)"],
 const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau / Administration",
   salon:"Salon",garage:"Garage",shop:"Commerce",other:"Autre"};
 
+/* Illustration d'accueil : une personne assise, détendue, téléphone en main.
+   Elle montre en image « Attendez où vous voulez », sans texte en plus. */
+function heroArtHtml(){
+  return `<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 340 180" role="presentation" focusable="false">
+  <defs>
+    <linearGradient id="heroSky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16336e"/><stop offset=".58" stop-color="#263b8f"/><stop offset="1" stop-color="#5b2a9d"/>
+    </linearGradient>
+    <linearGradient id="heroChair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d28a8"/>
+    </linearGradient>
+    <linearGradient id="heroShirt" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd23f"/><stop offset="1" stop-color="#f07d12"/>
+    </linearGradient>
+    <linearGradient id="heroPhone" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#bdeaff"/><stop offset="1" stop-color="#57c8f2"/>
+    </linearGradient>
+  </defs>
+  <rect x="6" y="6" width="328" height="168" rx="30" fill="url(#heroSky)"/>
+  <circle cx="292" cy="34" r="20" fill="#ffd23f" opacity=".22"/>
+  <circle cx="48" cy="142" r="26" fill="#17c3d6" opacity=".16"/>
+  <circle cx="112" cy="30" r="3" fill="#fff" opacity=".75"/><circle cx="226" cy="24" r="2.4" fill="#fff" opacity=".65"/>
+  <circle cx="306" cy="96" r="2.6" fill="#fff" opacity=".55"/><circle cx="30" cy="88" r="2.2" fill="#fff" opacity=".5"/>
+  <ellipse cx="178" cy="162" rx="112" ry="10" fill="#04102e" opacity=".38"/>
+  <g transform="rotate(-8 66 52)">
+    <rect x="36" y="34" width="62" height="38" rx="10" fill="#ffd23f"/>
+    <path d="M78 38v30" stroke="#0a1940" stroke-width="2.4" stroke-dasharray="3 5" stroke-linecap="round" opacity=".55"/>
+    <path d="M46 47h20M46 58h14" stroke="#0a1940" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="88" cy="53" r="5" fill="#12b76a"/>
+  </g>
+  <path d="M58 150c-2-18 3-30 14-40M66 150c1-16 8-27 20-34M50 150c-6-14-4-26 4-37" fill="none" stroke="#2ecc71" stroke-width="5" stroke-linecap="round"/>
+  <path d="M42 148h38l-5 20H48z" fill="#c75100"/>
+  <rect x="130" y="50" width="106" height="96" rx="32" fill="url(#heroChair)"/>
+  <rect x="144" y="62" width="78" height="70" rx="25" fill="#fff" opacity=".13"/>
+  <path d="M146 164l-7 8M222 164l7 8" stroke="#3b1470" stroke-width="7" stroke-linecap="round"/>
+  <rect x="124" y="120" width="118" height="30" rx="15" fill="#7c3aed"/>
+  <path d="M158 124l-24 18 30 15M202 124l25 16-29 17" fill="none" stroke="#2e4a8a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="166" cy="159" rx="15" ry="6" fill="#eef3ff"/><ellipse cx="196" cy="159" rx="15" ry="6" fill="#ffd23f"/>
+  <path d="M153 86q27-13 54 0l7 42q-34 11-68 0z" fill="url(#heroShirt)"/>
+  <path d="M156 92q-24 8-27 30" fill="none" stroke="#f5a623" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="128" cy="124" r="8" fill="#9c6642"/>
+  <rect x="172" y="76" width="16" height="16" rx="6" fill="#8a5632"/>
+  <circle cx="180" cy="59" r="21" fill="#9c6642"/>
+  <path d="M159 57q1-22 21-22t21 22q-8-11-21-11t-21 11z" fill="#17120f"/>
+  <circle cx="172" cy="60" r="2.2" fill="#17120f"/><circle cx="188" cy="60" r="2.2" fill="#17120f"/>
+  <path d="M172 69q8 6 16 0" fill="none" stroke="#5c3520" stroke-width="3" stroke-linecap="round"/>
+  <rect x="112" y="100" width="30" height="52" rx="15" fill="#8b5cf6"/>
+  <rect x="224" y="100" width="30" height="52" rx="15" fill="#8b5cf6"/>
+  <path d="M205 92q25 7 24 30" fill="none" stroke="#f5a623" stroke-width="15" stroke-linecap="round"/>
+  <g transform="rotate(8 232 112)">
+    <rect x="219" y="88" width="27" height="48" rx="7" fill="#0a1940" stroke="#7dd7f5" stroke-width="2"/>
+    <rect x="224" y="95" width="17" height="31" rx="3" fill="url(#heroPhone)"/>
+    <path d="M228 104h9M228 111h9" stroke="#0a1940" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="232" cy="120" r="4.5" fill="#12b76a"/>
+    <path d="m230 120 1.6 1.6 3-3.2" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+  <circle cx="229" cy="124" r="8" fill="#9c6642"/>
+  <path d="M254 66l-10 14 22-6z" fill="#eef3ff"/>
+  <rect x="246" y="28" width="64" height="42" rx="17" fill="#eef3ff"/>
+  <circle cx="278" cy="49" r="13" fill="#12b76a"/>
+  <path d="m270 49 6 6 11-12" fill="none" stroke="#fff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg></div>`;
+}
+
 
 /* ---------- Introduction en 4 pages (première visite) ---------- */
 /* ---------- Partager MonTour : natif si possible, sinon WhatsApp + copie ---------- */
@@ -456,7 +520,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=23" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=24" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -472,7 +536,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=23" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=24" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -606,7 +670,7 @@ function renderNav(){
 function viewSetup(prefill = {}){
   app.innerHTML = `
   <section class="hero"><div class="strip"></div>
-    <h1>${t("hero1")}<br><span class="gold">${t("hero2")}</span></h1><p>${t("heroP")}</p></section>
+    <h1>${t("hero1")}</h1>${heroArtHtml()}<h1 class="hero-gold">${t("hero2")}</h1></section>
   <section class="card"><h2>📍 ${t("where")}</h2>
     <label>${t("country")}</label>
     <div class="search-wrap"><input id="countryInput" class="input" autocomplete="off"
@@ -670,13 +734,11 @@ async function viewHome(focusSearch){
   <section class="hero"><div class="strip"></div>
     <span class="badge b-blue">📍 ${esc(state.city)}${state.country ? ", " + esc(state.country) : ""}
       · <a href="#" id="changeCity" style="color:#fff">${t("change")}</a></span>
-    <h1>${t("hero1")}<br><span class="gold">${t("hero2")}</span></h1><p>${t("heroP")}</p>
+    <h1>${t("hero1")}</h1>${heroArtHtml()}<h1 class="hero-gold">${t("hero2")}</h1>
     <div class="search-wrap">
-      <input id="searchInput" class="input" autocomplete="off" placeholder="${t("searchPh")}"
-        style="font-size:18px;padding:17px">
+      <input id="searchInput" class="input search-input" autocomplete="off" placeholder="${t("searchPh")}">
       <div id="searchSug" class="suggestions hidden"></div>
     </div>
-    <p style="color:#cdd9f6">${t("searchHelp", {city: esc(state.city)})}</p>
     <div class="chips">${TYPE_CHIPS.map(([k,icon,color]) =>
       `<button class="chip" data-chip="${k}" style="background:${color}"><span class="chip-ic">${icon}</span>${t(k)}</button>`).join("")}</div>
     ${shareHtml()}
@@ -698,7 +760,7 @@ async function viewHome(focusSearch){
     if (c) location.hash = "#/e/" + c; };
   rpc("mt_search_businesses", { p_query: state.city }).then(list => {
     $("#bizList").innerHTML = list.length ? list.map(b => `
-      <button class="suggestion" data-code="${esc(b.code)}" style="border:1px solid #edf1fa;border-radius:12px;margin:6px 0">
+      <button class="suggestion" data-code="${esc(b.code)}" style="border:1px solid rgba(255,255,255,.14);border-radius:12px;margin:6px 0">
         <span style="font-size:22px">🏢</span><span><strong>${esc(b.name)}</strong><br>
         <span class="muted">${esc(b.type)} · 📍 ${esc(b.city)}</span></span>
         <span class="badge b-green" style="margin-left:auto">🎟️ ${t("onMonTour")}</span></button>`).join("")
@@ -915,7 +977,7 @@ function viewAccountHome(acc){
     <h3>${t("myBusinesses")}</h3>
     ${businesses.length ? businesses.map(b => `
       <button class="suggestion" data-open-biz="${esc(b.code)}"
-        style="border:1px solid #edf1fa;border-radius:12px;margin:6px 0">
+        style="border:1px solid rgba(255,255,255,.14);border-radius:12px;margin:6px 0">
         <span style="font-size:22px">🏪</span>
         <span><strong>${esc(b.name)}</strong><br>
         <span class="muted">${esc(b.type)} · 📍 ${esc(b.city)} · ${esc(b.code)}</span></span>
