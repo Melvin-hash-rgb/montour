@@ -97,6 +97,7 @@ alter table public.mt_accounts enable row level security;
 alter table public.mt_sessions enable row level security;
 revoke all on public.mt_accounts, public.mt_sessions from anon, authenticated;
 
+drop function if exists public.mt_pin_ok(text, text) cascade;
 create or replace function public.mt_pin_ok(p_code text, p_pin text)
 returns uuid language plpgsql security definer set search_path = public as $$
 declare v_id uuid; v_hash text; v_fails int; v_locked timestamptz;
