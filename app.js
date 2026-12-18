@@ -618,7 +618,7 @@ function viewWelcome(){
       ${isRegistered() ? `<button id="introSkipAll" class="intro-link" type="button">${t("introSkipAll")}</button>` : "<span></span>"}
     </div>`; };
   const brand = () => `<div class="welcome-brand">
-      <img class="welcome-logo" src="icons/icon-192.png?v=20" alt="MonTour">
+      <img class="welcome-logo" src="icons/icon-192.png?v=21" alt="MonTour">
       <span class="welcome-wordmark">MONTOUR</span></div>`;
   const badges = () => `<div class="welcome-badges">
       <span class="w-badge wb-green"><span class="w-badge-ic">🏥</span>${t("clinic")}</span>
@@ -634,7 +634,7 @@ function viewWelcome(){
       app.innerHTML = `<section class="welcome intro">
         <div class="welcome-panel intro-panel intro-page-1">
           ${top()}${brand()}
-          <img class="intro-hero-logo" src="icons/icon-512.png?v=20" alt="MonTour">
+          <img class="intro-hero-logo" src="icons/icon-512.png?v=21" alt="MonTour">
           <h1>${t("intro1Title")}</h1>
           <p class="welcome-p intro-lead">${t("intro1P")}</p>
           ${badges()}
@@ -737,18 +737,30 @@ function securityCard(){
   return `<div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
     <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>`;
 }
-/* ---------- Navigation du bas ---------- */
+/* ---------- Navigation du bas : icônes SVG, aucun emoji ---------- */
+const NAV_ICONS = {
+  home: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 10.8 12 3.5l8.5 7.3"/><path d="M5.5 9.3V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1V9.3"/><path d="M9.8 21v-5.6h4.4V21"/></svg>`,
+  search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20.5 20.5-4.6-4.6"/></svg>`,
+  ticket: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 9V7.5A2.5 2.5 0 0 1 6 5h12a2.5 2.5 0 0 1 2.5 2.5V9a3 3 0 0 0 0 6v1.5A2.5 2.5 0 0 1 18 19H6a2.5 2.5 0 0 1-2.5-2.5V15a3 3 0 0 0 0-6Z"/><path d="M14.5 5.5v2M14.5 11v2M14.5 16.5v2"/></svg>`,
+  biz: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.5 5.6 4h12.8L20 10.5"/><path d="M4 10.5a2.67 2.67 0 0 0 5.33 0 2.67 2.67 0 0 0 5.34 0 2.67 2.67 0 0 0 5.33 0"/><path d="M5.5 13.6V20a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-6.4"/><path d="M10 21v-4.2h4V21"/></svg>`
+};
 function setNav(active){
-  document.querySelectorAll("#bottomNav [data-nav]").forEach(a =>
-    a.classList.toggle("active", a.dataset.nav === active));
+  document.querySelectorAll("#bottomNav [data-nav]").forEach(a => {
+    const on = a.dataset.nav === active;
+    a.classList.toggle("active", on);
+    if (on) a.setAttribute("aria-current", "page");
+    else a.removeAttribute("aria-current");
+  });
 }
 function renderNav(){
   const nav = $("#bottomNav");
-  nav.innerHTML = `
-    <a href="#/" data-nav="home"><span class="nav-ic">🏠</span><span class="nav-label">${t("navHome")}</span></a>
-    <a href="#/recherche" data-nav="search"><span class="nav-ic">🔍</span><span class="nav-label">${t("navSearch")}</span></a>
-    <a href="#/monticket" data-nav="ticket"><span class="nav-ic">🎟️</span><span class="nav-label">${t("navTicket")}</span></a>
-    <a href="#/commerce" data-nav="biz"><span class="nav-ic">🏪</span><span class="nav-label">${t("navBiz")}</span></a>`;
+  const item = (href, key, label) =>
+    `<a href="${href}" data-nav="${key}" aria-label="${label}" title="${label}"><span class="nav-ic">${NAV_ICONS[key]}</span><span class="nav-label">${label}</span></a>`;
+  nav.innerHTML =
+    item("#/", "home", t("navHome")) +
+    item("#/recherche", "search", t("navSearch")) +
+    item("#/monticket", "ticket", t("navTicket")) +
+    item("#/commerce", "biz", t("navBiz"));
 }
 
 function viewSetup(prefill = {}){
