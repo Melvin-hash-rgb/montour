@@ -53,10 +53,10 @@ const COUNTRIES = [
 
 /* ---------- Langues (interface) ---------- */
 const I18N = {
-fr:{welcomeTitle:"Bienvenue sur MonTour",welcomeP:"La file d'attente, sans attendre debout. Prenez votre ticket sur votre téléphone et revenez quand votre tour approche.",
+fr:{welcomeTitle:"Bienvenue sur MonTour",welcomeLine1:"Bienvenue sur",whoAreYou:"Qui êtes-vous ?",cabinet:"Cabinets",welcomeP:"Votre ticket d'attente, sans faire la queue. Prenez votre place depuis votre téléphone, suivez la file en direct et revenez quand votre tour approche.",
  ben1:"Votre ticket en quelques secondes, par QR code",ben2:"Votre place en direct, sans rester debout",ben3:"Prévenu quand votre tour approche",
- iAmClient:"Je suis client",iAmClientP:"Prendre un ticket, suivre ma place",
- iAmBiz:"Je suis un commerce",iAmBizP:"Gérer ma file, appeler le suivant",
+ iAmClient:"Je suis client",iAmClientP:"Je cherche un établissement et je prends mon ticket avec mon nom et mon numéro.",
+ iAmBiz:"Je suis un commerce",iAmBizP:"Je reçois du public et je gère ma file d'attente depuis mon tableau de bord.",
  welcomeAgain:"Revoir l'écran de bienvenue",navHome:"Accueil",navSearch:"Rechercher",navTicket:"Mon ticket",navBiz:"Commerce",
  secTitle:"Vos données sont protégées",secBiz:"Votre compte commerce est protégé par votre code de sécurité personnel. Sans lui, personne ne peut voir vos clients ni votre file. Après plusieurs essais incorrects, l'accès se verrouille automatiquement.",
  secClient:"Le client n'a pas de compte : il voit seulement son propre ticket, jamais ceux des autres, jamais vos données.",
@@ -110,10 +110,10 @@ install:"Installer l'application",footer:"La file d'attente, sans attendre debou
  closeDay:"Clore la journée",statsWaiting:"En attente",statsCalled:"Appelés",statsServed:"Servis aujourd'hui",statsAbsent:"Absents",
  error:"Une erreur est survenue. Réessayez.",notFound:"Établissement introuvable. Vérifiez le code.",
  clinic:"Cliniques",school:"Écoles",office:"Bureaux",salon:"Salons",garage:"Garages",shop:"Commerces",change:"Changer"},
-en:{welcomeTitle:"Welcome to MonTour",welcomeP:"The queue, without standing in line. Take your ticket on your phone and come back when your turn approaches.",
+en:{welcomeTitle:"Welcome to MonTour",welcomeLine1:"Welcome to",whoAreYou:"Who are you?",cabinet:"Practices",welcomeP:"Your waiting ticket, without standing in line. Take your place from your phone, follow the queue live and come back when your turn approaches.",
  ben1:"Your ticket in seconds, by QR code",ben2:"Your place live, without standing",ben3:"Warned when your turn approaches",
- iAmClient:"I am a client",iAmClientP:"Take a ticket, follow my place",
- iAmBiz:"I am a business",iAmBizP:"Manage my queue, call the next",
+ iAmClient:"I am a client",iAmClientP:"I look for a place and take my ticket with my name and my number.",
+ iAmBiz:"I am a business",iAmBizP:"I serve the public and manage my queue from my dashboard.",
  welcomeAgain:"See the welcome screen again",navHome:"Home",navSearch:"Search",navTicket:"My ticket",navBiz:"Business",
  secTitle:"Your data is protected",secBiz:"Your business account is protected by your personal security code. Without it, nobody can see your clients or your queue. After several wrong attempts, access locks automatically.",
  secClient:"Clients have no account: they only see their own ticket, never other people's, never your data.",
@@ -167,10 +167,10 @@ install:"Install the app",footer:"The queue, without standing in line.",chooseCo
  closeDay:"Close the day",statsWaiting:"Waiting",statsCalled:"Called",statsServed:"Served today",statsAbsent:"Absent",
  error:"Something went wrong. Try again.",notFound:"Business not found. Check the code.",
  clinic:"Clinics",school:"Schools",office:"Offices",salon:"Salons",garage:"Garages",shop:"Shops",change:"Change"},
-es:{welcomeTitle:"Bienvenido a MonTour",welcomeP:"La fila, sin esperar de pie. Tome su turno en su teléfono y vuelva cuando se acerque su turno.",
+es:{welcomeTitle:"Bienvenido a MonTour",welcomeLine1:"Bienvenido a",whoAreYou:"¿Quién es usted?",cabinet:"Consultorios",welcomeP:"Su turno de espera, sin hacer fila. Tome su lugar desde su teléfono, siga la fila en directo y vuelva cuando se acerque su turno.",
  ben1:"Su turno en segundos, por código QR",ben2:"Su lugar en directo, sin estar de pie",ben3:"Avisado cuando se acerque su turno",
- iAmClient:"Soy cliente",iAmClientP:"Tomar un turno, seguir mi lugar",
- iAmBiz:"Soy un negocio",iAmBizP:"Gestionar mi fila, llamar al siguiente",
+ iAmClient:"Soy cliente",iAmClientP:"Busco un lugar y tomo mi turno con mi nombre y mi número.",
+ iAmBiz:"Soy un negocio",iAmBizP:"Atiendo al público y gestiono mi fila desde mi panel.",
  welcomeAgain:"Ver de nuevo la pantalla de bienvenida",navHome:"Inicio",navSearch:"Buscar",navTicket:"Mi turno",navBiz:"Negocio",
  secTitle:"Sus datos están protegidos",secBiz:"Su cuenta de negocio está protegida por su código de seguridad personal. Sin él, nadie puede ver sus clientes ni su fila. Tras varios intentos incorrectos, el acceso se bloquea automáticamente.",
  secClient:"El cliente no tiene cuenta: solo ve su propio turno, nunca los de otros, nunca sus datos.",
@@ -358,21 +358,34 @@ const TYPE_LABELS = {clinic:"Clinique",school:"École / Collège",office:"Bureau
 function viewWelcome(){
   app.innerHTML = `
   <section class="welcome">
-    <img class="welcome-logo" src="icons/icon-192.png" alt="MonTour">
-    <div class="strip"></div>
-    <h1>${t("welcomeTitle")}</h1>
-    <p class="welcome-p">${t("welcomeP")}</p>
+    <div class="welcome-panel">
+      <div class="welcome-brand">
+        <img class="welcome-logo" src="icons/icon-192.png" alt="MonTour">
+        <span class="welcome-wordmark">MONTOUR</span>
+      </div>
+      <h1>${t("welcomeLine1")}<br><span class="gold">MonTour</span></h1>
+      <p class="welcome-p">${t("welcomeP")}</p>
+      <div class="welcome-badges">
+        <span class="w-badge wb-green">${t("clinic")}</span>
+        <span class="w-badge wb-violet">${t("cabinet")}</span>
+        <span class="w-badge wb-blue">${t("school")}</span>
+        <span class="w-badge wb-pink">${t("salon")}</span>
+        <span class="w-badge wb-orange">${t("garage")}</span>
+        <span class="w-badge wb-darkorange">${t("shop")}</span>
+      </div>
+    </div>
     <ul class="benefits">
       <li><span class="ben-ic" style="background:var(--green)">🎟️</span>${t("ben1")}</li>
       <li><span class="ben-ic" style="background:var(--blue)">👀</span>${t("ben2")}</li>
       <li><span class="ben-ic" style="background:var(--orange)">🔔</span>${t("ben3")}</li>
     </ul>
+    <h2 class="who-title">${t("whoAreYou")}</h2>
     <button id="wClient" class="choice choice-client" type="button">
-      <span class="choice-ic">🙋</span><span><strong>${t("iAmClient")}</strong>
-      <small>${t("iAmClientP")}</small></span><span class="choice-arrow">›</span></button>
+      <span class="choice-ic">👤</span><span><strong>${t("iAmClient")}</strong>
+      <small>${t("iAmClientP")}</small></span><span class="choice-arrow">→</span></button>
     <button id="wBiz" class="choice choice-biz" type="button">
       <span class="choice-ic">🏪</span><span><strong>${t("iAmBiz")}</strong>
-      <small>${t("iAmBizP")}</small></span><span class="choice-arrow">›</span></button>
+      <small>${t("iAmBizP")}</small></span><span class="choice-arrow">→</span></button>
     <div class="sec-card"><h3>🔒 ${t("secTitle")}</h3>
       <p>${t("secBiz")}</p><p>${t("secClient")}</p></div>
   </section>`;
