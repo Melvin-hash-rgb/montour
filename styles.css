@@ -576,3 +576,149 @@ button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .plan-home-case.premium{border-color:rgba(245,166,35,.8);
   background:linear-gradient(180deg,rgba(245,166,35,.18),rgba(255,255,255,.05))}
 @media (max-width:420px){.plan-home-grid{grid-template-columns:1fr}}
+
+/* ===== v33 : design professionnel =====
+   Fini l'effet jouet : couleurs sobres, surfaces mates, bordures fines,
+   une seule couleur d'accent, boutons plats et typographie nette.
+   Style des applications professionnelles (banque, santé, SaaS). */
+:root{color-scheme:dark;--navy:#0B1226;--gold:#F2B33D;--card:#101A33;
+  --text:#F2F5FC;--muted:#93A1C0;--radius:16px}
+html{background:#060D24}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  background:radial-gradient(900px 480px at 90% -120px,rgba(37,99,235,.18),transparent 60%),
+  linear-gradient(180deg,#08122E 0%,#060D24 55%,#050B1E 100%);
+  color:var(--text);letter-spacing:.01em}
+h1,h2,h3{letter-spacing:-.02em;font-weight:800}
+.topbar{background:rgba(6,13,36,.92);border-bottom:1px solid rgba(255,255,255,.07);
+  border-radius:0;backdrop-filter:none}
+.brand{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.brand-tour{color:var(--gold)}
+.brand-logo{width:32px;height:32px;border-radius:9px;box-shadow:none}
+.card{background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.032));
+  border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:18px;margin:12px 0;
+  box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.card h2{font-size:19px}
+.card.violet{background:linear-gradient(160deg,#1E1B4B,#312E81);border-color:rgba(255,255,255,.12)}
+.muted{color:var(--muted)}
+/* Boutons plats, sobres, professionnels */
+.btn{border-radius:13px;padding:12px 18px;font-size:15px;font-weight:700;letter-spacing:.01em;
+  box-shadow:none;transition:transform .12s ease,background .15s ease,border-color .15s ease}
+.btn:hover{transform:none;filter:none}
+.btn:active{transform:scale(.985)}
+.btn-gold,.intro-main-btn{background:linear-gradient(180deg,#F6BE55,#EFA62E);color:#1A1206;box-shadow:none}
+.btn-blue{background:#2563EB;color:#fff;box-shadow:none}
+.btn-green,.btn-share{background:#059669;color:#fff;box-shadow:none}
+.btn-share-copy{background:rgba(255,255,255,.07);color:#E7EDFB;border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.btn-red{background:#DC2626;color:#fff;box-shadow:none}
+.btn-orange{background:#EA7A1E;color:#fff;box-shadow:none}
+.btn-violet{background:#6D28D9;color:#fff;box-shadow:none}
+.btn-ghost,.btn-outline,.intro-btn-light{background:rgba(255,255,255,.06);color:#E7EDFB;
+  border:1px solid rgba(255,255,255,.16);box-shadow:none}
+.btn-light{background:#EEF2FF;color:#3730A3;box-shadow:none}
+.btn-small{padding:8px 13px;font-size:13.5px;border-radius:10px}
+.btn-download{border-radius:999px;padding:8px 14px;font-size:13px}
+#countryBtn{border-radius:999px;padding:8px 13px;font-size:13px;
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#E7EDFB}
+.btn-arrow{background:rgba(26,18,6,.9);color:#F6BE55;box-shadow:none;animation:none}
+.intro-main-btn::after{display:none}
+/* Champs */
+.input,select.input{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);
+  border-radius:12px;padding:12px 14px;font-size:15px;color:#fff}
+.input:focus{border-color:#3B82F6;box-shadow:0 0 0 3px rgba(59,130,246,.25);outline:none}
+.input::placeholder{color:#6E7DA3}
+label{font-weight:600;font-size:13.5px;color:#C7D2EC}
+/* Badges et chips : teintes douces, plus de dégradés criards */
+.badge{box-shadow:none;font-weight:700;padding:4px 11px}
+.b-green{background:rgba(16,185,129,.18);color:#34D399}
+.b-orange{background:rgba(245,158,11,.18);color:#FBBF24}
+.b-red{background:rgba(239,68,68,.18);color:#F87171}
+.b-blue{background:rgba(59,130,246,.18);color:#60A5FA}
+.b-violet{background:rgba(139,92,246,.2);color:#A78BFA}
+.b-cyan{background:rgba(34,211,238,.16);color:#22D3EE}
+.b-pink{background:rgba(236,72,153,.18);color:#F472B6}
+.b-grey{background:rgba(148,163,184,.2);color:#CBD5E1}
+.chip{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#E7EDFB;
+  box-shadow:none;font-weight:600;padding:7px 14px 7px 8px;font-size:13.5px}
+.chip:hover{transform:none;filter:none;background:rgba(255,255,255,.1)}
+.chip-ic{background:rgba(255,255,255,.1);border:0;width:24px;height:24px;font-size:13px}
+.w-badge{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  box-shadow:none;font-weight:600;padding:6px 13px 6px 7px;font-size:13.5px}
+.w-badge-ic{background:rgba(255,255,255,.12);border:0;width:24px;height:24px;font-size:13px;box-shadow:none}
+/* Statistiques du tableau de bord : fond sombre, chiffre coloré */
+.stat{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:14px 10px;color:var(--muted);font-size:13px;font-weight:600}
+.stat b{font-size:27px;font-weight:800;color:#fff;letter-spacing:-.02em}
+.grid .stat:nth-child(1) b{color:#FBBF24}.grid .stat:nth-child(2) b{color:#60A5FA}
+.grid .stat:nth-child(3) b{color:#34D399}.grid .stat:nth-child(4) b{color:#F87171}
+/* Hero / accueil */
+.hero h1{font-size:clamp(27px,6.4vw,40px);line-height:1.12;font-weight:800}
+.hero h1.hero-gold{color:var(--gold)}
+.strip{height:3px;border-radius:99px;opacity:.85;
+  background:linear-gradient(90deg,#2563EB,#F2B33D)}
+.benefits li{background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.1)!important;
+  border-radius:14px;font-weight:600;font-size:15px;color:#E7EDFB}
+.ben-ic{background:rgba(255,255,255,.09);border:0;box-shadow:none}
+/* Choix client / commerce : cartes sobres avec accent */
+.choice{background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.035));
+  border:1px solid rgba(255,255,255,.11);border-radius:18px;box-shadow:none;color:#fff}
+.choice:hover{transform:none}
+.choice-client{border-left:3px solid #3B82F6}
+.choice-biz{border-left:3px solid #8B5CF6}
+.choice strong{font-size:17.5px}
+.choice small{color:var(--muted)}
+.choice-ic{background:rgba(255,255,255,.08);border:0;box-shadow:none;width:48px;height:48px;font-size:22px;border-radius:14px}
+.choice-arrow{background:rgba(255,255,255,.08);border:0;box-shadow:none;width:34px;height:34px;font-size:17px;color:#C7D2EC}
+/* Introduction : fond profond, étapes sobres */
+body.intro-mode{background:linear-gradient(165deg,#08122E 0%,#0A183F 55%,#101736 100%)}
+.welcome-panel,.intro-page-1,.intro-page-2,.intro-page-3,.intro-page-4{
+  background:linear-gradient(165deg,#08122E 0%,#0A183F 55%,#101736 100%)}
+.welcome-panel::before{background:linear-gradient(90deg,#2563EB,#F2B33D);height:3px}
+.intro-hero-logo{border:1px solid rgba(255,255,255,.18);box-shadow:0 18px 44px rgba(0,0,0,.45)}
+.intro-step{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.11);
+  border-radius:16px;box-shadow:none}
+.intro-step small{color:var(--muted)}
+.intro-step-ic{background:rgba(255,255,255,.09);border:0;box-shadow:none;border-radius:14px}
+.intro-step-num{background:#F2B33D;color:#1A1206;box-shadow:none}
+.intro-ic{box-shadow:none;border-radius:18px}
+.intro-form{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:16px}
+.intro-note,.sec-card{background:rgba(16,185,129,.1);border:1px solid rgba(52,211,153,.35);color:#D1FAE5}
+.sec-card p,.intro-note{color:#A7F3D0}
+.intro-link{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);box-shadow:none;font-weight:600}
+.intro-dot{box-shadow:none;background:rgba(255,255,255,.25)}
+.intro-dot.active{background:#F2B33D;box-shadow:none}
+/* Onglets segmentés */
+.tabs{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:13px;padding:4px;gap:4px}
+.tab{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:10px 8px;font-weight:700}
+.tab.active{background:#2563EB;color:#fff;box-shadow:none}
+/* Services, file, suggestions */
+.service{border:1px solid rgba(255,255,255,.11);background:rgba(255,255,255,.035);border-radius:14px}
+.service.selected{border-color:#3B82F6;background:rgba(37,99,235,.14)}
+.suggestions{background:#0E1936;border:1px solid rgba(255,255,255,.12);border-radius:14px;
+  box-shadow:0 18px 44px rgba(0,0,0,.5)}
+.suggestion{border-bottom:1px solid rgba(255,255,255,.07)}
+.ticket-big{color:#fff;font-weight:800;letter-spacing:.01em}
+.code-big{color:#F2B33D}
+.queue-row{border-bottom:1px solid rgba(255,255,255,.08)}
+.panel-card{background:#0C1734;border-top:1px solid rgba(255,255,255,.12)}
+.country-item{border-bottom:1px solid rgba(255,255,255,.07)}
+.lock-msg{background:rgba(245,158,11,.12);border:1px solid rgba(251,191,36,.4);color:#FDE68A}
+/* Formules */
+.plan-card{border:1px solid rgba(255,255,255,.12)}
+.plan-premium{border-color:rgba(242,179,61,.65);
+  background:linear-gradient(180deg,rgba(242,179,61,.1),rgba(255,255,255,.03))}
+.plan-price{color:#fff}.plan-price small{color:var(--muted)}
+.plan-home-case{background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);border-radius:14px}
+.plan-home-case span{color:#F2B33D}
+.plan-home-case.premium{border-color:rgba(242,179,61,.65);
+  background:linear-gradient(180deg,rgba(242,179,61,.1),rgba(255,255,255,.03))}
+/* Navigation du bas : pilule sombre, actif discret */
+.bottom-nav{background:rgba(9,17,42,.94);border:1px solid rgba(255,255,255,.11);
+  box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.bottom-nav a{color:#8B99BC;font-weight:600}
+.bottom-nav a.active{background:rgba(242,179,61,.16);color:#F6BE55;box-shadow:none}
+.toast{background:#131F42;border:1px solid rgba(255,255,255,.14);box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.footer{color:#66779E}.footer a{color:#93A1C0}
+.photo-avatar{border:2px solid rgba(255,255,255,.25);box-shadow:none}
+.photo-avatar-empty{background:#1E293B}
+@media print{body{background:#fff}.card{background:#fff;color:#14213d;box-shadow:none}}
