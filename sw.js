@@ -1,4 +1,4 @@
-const CACHE = "montour-v33";
+const CACHE = "montour-v34";
 const ASSETS = ["./", "./index.html", "./styles.css?v=33", "./app.js?v=33", "./config.js?v=33",
   "./manifest.webmanifest?v=33", "./icons/icon-180.png?v=33", "./icons/icon-192.png?v=33", "./icons/icon-512.png?v=33"];
 self.addEventListener("install", e => {
