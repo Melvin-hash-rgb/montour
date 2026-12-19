@@ -21,9 +21,9 @@
 <meta name="twitter:title" content="MonTour — Plus jamais une longue file d'attente">
 <meta name="twitter:description" content="Prenez votre ticket d'attente par QR code, voyez votre place en direct et revenez quand votre tour approche.">
 <meta name="twitter:image" content="icons/icon-512.png">
-<link rel="manifest" href="manifest.webmanifest?v=31">
-<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=31">
-<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=31">
+<link rel="manifest" href="manifest.webmanifest?v=32">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png?v=32">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/icon-180.png?v=32">
 <style>
 html,body{margin:0;background:#0a1940}
 #montourSplash{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:linear-gradient(160deg,#0a1940,#1b2a6b 55%,#4c1d95);color:#fff;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px;transition:opacity .35s}
@@ -35,13 +35,13 @@ html,body{margin:0;background:#0a1940}
 #montourSplash .sp-msg{font-size:16px;opacity:.92;max-width:320px;line-height:1.45}
 #montourSplash button{display:none;background:#fbbf24;color:#0a1940;border:0;border-radius:999px;padding:12px 26px;font-size:16px;font-weight:700}
 </style>
-<link rel="stylesheet" href="styles.css?v=31" media="print" onload="this.media='all'">
-<noscript><link rel="stylesheet" href="styles.css?v=31"></noscript>
-<link rel="preload" as="script" href="app.js?v=31">
+<link rel="stylesheet" href="styles.css?v=32" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="styles.css?v=32"></noscript>
+<link rel="preload" as="script" href="app.js?v=32">
 </head>
 <body>
 <div id="montourSplash" role="status" aria-label="MonTour">
-  <img src="icons/icon-192.png?v=31" alt="MonTour">
+  <img src="icons/icon-192.png?v=32" alt="MonTour">
   <div class="sp-title">Mon<span>Tour</span></div>
   <div class="sp-spin"></div>
   <div class="sp-msg" id="splashMsg">Chargement de MonTour…</div>
@@ -52,7 +52,7 @@ setTimeout(function(){var m=document.getElementById('splashMsg');if(m)m.textCont
 setTimeout(function(){var m=document.getElementById('splashMsg'),b=document.getElementById('splashRetry');if(m)m.textContent='La connexion est très lente. Vérifiez votre internet, puis réessayez.';if(b)b.style.display='block';},20000);
 </script>
 <header class="topbar">
-  <a class="brand" href="./"><img class="brand-logo" src="icons/icon-192.png?v=31" alt=""><span>Mon<span class="brand-tour">Tour</span></span></a>
+  <a class="brand" href="./"><img class="brand-logo" src="icons/icon-192.png?v=32" alt=""><span>Mon<span class="brand-tour">Tour</span></span></a>
   <div class="top-actions">
     <button id="installBtn" class="btn btn-gold btn-download" type="button">⬇ <span data-i18n="downloadApp">Télécharger l'application</span></button>
     <button id="countryBtn" class="btn btn-ghost btn-small" type="button">🌍</button>
@@ -84,8 +84,8 @@ setTimeout(function(){var m=document.getElementById('splashMsg'),b=document.getE
   </div>
 </div>
 <div id="toast" class="toast hidden"></div>
-<script defer src="config.js?v=31"></script>
+<script defer src="config.js?v=32"></script>
 <script async src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
-<script defer src="app.js?v=31"></script>
+<script defer src="app.js?v=32"></script>
 </body>
 </html>

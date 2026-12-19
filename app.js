@@ -1271,6 +1271,14 @@ function viewCreated(code, name){
     catch(e) { prompt("", link); } };
   $("#pdfBtn").onclick = () => downloadPosterPdf(code, name, link);
 }
+function saveBlobOutside(blob, fileName){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url; a.download = fileName;
+  a.target = "_blank"; a.rel = "noopener";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
 function downloadPosterPdf(code, name, link){
   // PDF A4 minimal, QR en image JPEG intégrée (canvas → JPEG → XObject).
   const img = new Image();
@@ -1312,10 +1320,21 @@ BT /F1 30 Tf 235 200 Td (${escPdf(code)}) Tj ET
     for (let i=1;i<7;i++) tail += String(all[i]).padStart(10,"0") + " 00000 n \n";
     tail += `trailer\n<< /Size 7 /Root 1 0 R >>\nstartxref\n${xrefPos}\n%%EOF`;
     const blob = new Blob([head, mid, new TextEncoder().encode(tail)], { type:"application/pdf" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob); a.download = `montour-affiche-${code}.pdf`;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 4000);
+    const fileName = `montour-affiche-${code}.pdf`;
+    /* Sortir de l'application : sur téléphone, on remet le vrai fichier PDF
+       au système (partage Android/iOS) pour l'enregistrer dans Mes fichiers,
+       Drive ou l'envoyer. Un simple lien blob reste piégé dans l'app
+       installée et s'ouvre en visionneuse interne. */
+    const file = new File([blob], fileName, { type:"application/pdf" });
+    const isTouch = window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+    if (isTouch && navigator.share && navigator.canShare && navigator.canShare({ files:[file] })) {
+      navigator.share({ files:[file], title:"MonTour" }).catch(err => {
+        if (err && err.name === "AbortError") return; // annulé par l'utilisateur
+        saveBlobOutside(blob, fileName);
+      });
+      return;
+    }
+    saveBlobOutside(blob, fileName);
   };
   img.src = qrDataUrl(link);
 }
